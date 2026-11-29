@@ -266,7 +266,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h2 id="5-write-the-realistic-profile-realistic-aircraft-only">5. Write the realistic profile (realistic aircraft only)</h2>
 <p>Write <code>Data/Profile.json</code> in the vehicle folder. It holds all the realistic flight data; the editor writes it into assets unchanged, and the game reads the assets. The example's numbers come from the existing Bf 109 F-2 data; write your aircraft's own numbers in the same structure.</p>
 <pre><code class="lang-json">{
-  &quot;schema&quot;: &quot;realistic-aircraft/7&quot;,
+  &quot;schema&quot;: &quot;realistic-aircraft/8&quot;,
   &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;, &quot;datasetVersion&quot;: &quot;&quot;,
               &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
                                &quot;contactTable&quot;: &quot;&quot;, &quot;cockpitTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
@@ -491,7 +491,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 ]
 </code></pre>
 </details>
-<pre><code class="lang-text">ok Tutorial-BF-109F-2: profile assets read back, 866 values identical to Assets/_TutorialAircraft/BF-109F-2/Data/Profile.json
+<pre><code class="lang-text">ok Tutorial-BF-109F-2: profile assets read back, 861 values identical to Assets/_TutorialAircraft/BF-109F-2/Data/Profile.json
   Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Profile.asset
   Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_FlightModel.asset
   Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Contacts.asset
@@ -541,7 +541,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
   todo  not packed: run Pack (…_pre.prefab)
   todo  no thumbnail: run Thumbnail
-  profile generic BF-109F-2 schema 7, engines 1, parts 23, airframe contact points 20
+  profile generic BF-109F-2 schema 8, engines 1, parts 23, airframe contact points 20
   AeroLib Load = 1 from the profile assets, airframe contact points 20
   rest pose: pitch 12.99 deg, CG height 1.506 m
   wheel-fit offset (0.0000, 0.0000, 0.0000)
