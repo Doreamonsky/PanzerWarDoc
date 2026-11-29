@@ -8009,6 +8009,46 @@
     },
     {
       "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-hand-flight-model.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-hand-flight-model.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-hand-flight-model.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-hand-flight-model.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-hand-profile.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-hand-profile.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-hand-profile.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-hand-profile.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
       "source_relative_path": "manual/mod/imgs/aircraft-import-profile.en.png",
       "output": {
         "resource": {
