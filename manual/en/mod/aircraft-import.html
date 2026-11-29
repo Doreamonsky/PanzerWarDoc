@@ -94,7 +94,8 @@
     &quot;short&quot;: &quot;Tutorial-BF-109F-2&quot;,
     &quot;importManifest&quot;: &quot;${demo}/${short}.import.manifest.json&quot;,
     &quot;buildManifest&quot;: &quot;${demo}/${short}.build.manifest.json&quot;,
-    &quot;artPrefab&quot;: &quot;${demo}/Art/BF-109F-2.prefab&quot;
+    &quot;artPrefab&quot;: &quot;${demo}/Art/BF-109F-2.prefab&quot;,
+    &quot;hand&quot;: &quot;${demo}/Data/Hand&quot;
   },
   &quot;calls&quot;: [
     {
@@ -146,7 +147,7 @@
 </tr>
 <tr>
 <td>Realistic flight</td>
-<td>In addition a realistic profile <code>Data/Profile.json</code> (section 5)</td>
+<td>In addition the realistic data: build the data assets in the editor, or write <code>Data/Profile.json</code> for the import tools to turn into assets (section 5)</td>
 </tr>
 </tbody>
 </table>
@@ -263,7 +264,176 @@
 python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
 </code></pre>
 <p><code>check</code> only reads: it lists each file as <code>new</code>, <code>same</code> or <code>differs</code> and reports what the spec still lacks; fix missing source files first. <code>stage</code> copies the model, textures and material table into <code>Art/</code>. A file that exists with different content is kept unless you pass <code>--overwrite</code>; <code>.meta</code> files and GUIDs stay. Then copy the spec into the vehicle folder (<code>Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json</code>), use that copy from now on, and switch back to Unity so it imports the new files.</p>
-<h2 id="5-write-the-realistic-profile-realistic-aircraft-only">5. Write the realistic profile (realistic aircraft only)</h2>
+<h2 id="5-prepare-the-realistic-data-realistic-aircraft-only">5. Prepare the realistic data (realistic aircraft only)</h2>
+<p>The realistic data ends up in five assets: the profile, the flight model, the contact table, the engine and the propeller; the game reads only these assets. There are two ways to prepare them, and one aircraft uses one of them:</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>How</th>
+<th>When the profile format changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Build the assets in the editor</td>
+<td>Create the five assets from the Create menu, link them and fill in the values in the Inspector</td>
+<td>Bring the assets to the new format by hand</td>
+</tr>
+<tr>
+<td>B. Write <code>Data/Profile.json</code> and import it</td>
+<td>Write one JSON file in the profile structure; Profile in section 9 writes the assets</td>
+<td>Update the JSON to the new format and run Profile again</td>
+</tr>
+</tbody>
+</table>
+<p>When the folder holds a <code>Data/Profile.json</code>, Profile rewrites the five assets from it and Validate compares the assets with the JSON value by value. So an aircraft made with scheme A has no such file and never runs Profile. The data assets of the aircraft built into the game are licensed; do not copy them into your mod. Skip this section for an arcade-only aircraft.</p>
+<h3 id="scheme-a-build-the-assets-in-the-editor">Scheme A: build the assets in the editor</h3>
+<ol>
+<li>Create a <code>Data</code> folder in the vehicle folder. In the Project window right-click <strong>Create → Aircraft → Realistic</strong> and create <strong>Aircraft Profile - 拟真飞机档案</strong>, <strong>Flight Model - 拟真飞行模型</strong>, <strong>Contact Table - 拟真飞机接触表</strong>, <strong>Engine - 发动机</strong> and <strong>Propeller - 螺旋桨</strong>. A multi-engine aircraft may have one engine asset per engine or share one.</li>
+<li>Select the profile asset: set <strong>Schema Version</strong> to the SDK's current version (8 when this was written), <strong>Source → Source Kind</strong> to <code>generic</code>, and drag the new assets into <strong>Flight Model</strong> and <strong>Contact Table</strong>.</li>
+</ol>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateFolder&quot;,
+      &quot;args&quot;: [
+        &quot;${demo}/Data&quot;,
+        &quot;Hand&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;(String)&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateAsset&quot;,
+      &quot;args&quot;: [
+        &quot;@static:UnityEngine.ScriptableObject/CreateInstance(ShanghaiWindy.Core.RealisticAircraftProfile)&quot;,
+        &quot;${hand}/Profile.asset&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateAsset&quot;,
+      &quot;args&quot;: [
+        &quot;@static:UnityEngine.ScriptableObject/CreateInstance(ShanghaiWindy.Core.RealisticFlightModel)&quot;,
+        &quot;${hand}/FlightModel.asset&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateAsset&quot;,
+      &quot;args&quot;: [
+        &quot;@static:UnityEngine.ScriptableObject/CreateInstance(ShanghaiWindy.Core.RealisticContactTable)&quot;,
+        &quot;${hand}/Contacts.asset&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateAsset&quot;,
+      &quot;args&quot;: [
+        &quot;@static:UnityEngine.ScriptableObject/CreateInstance(ShanghaiWindy.Core.RealisticEngineData)&quot;,
+        &quot;${hand}/Engine.asset&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateAsset&quot;,
+      &quot;args&quot;: [
+        &quot;@static:UnityEngine.ScriptableObject/CreateInstance(ShanghaiWindy.Core.RealisticPropellerData)&quot;,
+        &quot;${hand}/Propeller.asset&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;inspect_set&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;asset:${hand}/Profile.asset/schemaVersion&quot;,
+      &quot;value&quot;: &quot;8&quot;
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;inspect_set&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;asset:${hand}/Profile.asset/source/kind&quot;,
+      &quot;value&quot;: &quot;generic&quot;
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;inspect_set&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;asset:${hand}/Profile.asset/flightModel&quot;,
+      &quot;value&quot;: &quot;@asset:${hand}/FlightModel.asset&quot;
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;inspect_set&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;asset:${hand}/Profile.asset/contacts&quot;,
+      &quot;value&quot;: &quot;@asset:${hand}/Contacts.asset&quot;
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p><img src="../../mod/imgs/aircraft-import-hand-profile.en.png" alt="Scheme A: a new profile asset with its schema version and source set, linked to the flight model and contact table"></p>
+<ol start="3">
+<li>Select the flight model asset and add one entry per engine under <strong>Powerplant → Engine Installations</strong>: <strong>Mount</strong> holds the engine's position on the airframe, its thrust axis and direction of rotation; drag the matching assets into <strong>Engine</strong> and <strong>Propeller</strong>. One engine or propeller asset may serve several installations and several aircraft.</li>
+</ol>
+<p><img src="../../mod/imgs/aircraft-import-hand-flight-model.en.png" alt="Scheme A: a new flight model asset; engines and propellers are linked under Engine Installations"></p>
+<ol start="4">
+<li>Fill in the values field by field; every Inspector label names its unit, and coordinates use body axes: x forward, y left, z up. If any of the following fails, the aircraft falls back to arcade in a realistic room and the log says why:
+<ul>
+<li>three moments of inertia in the mass block; eight values in each of the polar's four Mach correction rows; four engine fuel consumption values;</li>
+<li>17 tyre contact points per gear leg, from retracted to extended (fixed gear: the same point 17 times); at most 61 airframe contact points;</li>
+<li>one to eight engine installations, each with an engine and a propeller asset; a power curve with strictly increasing RPM; one to four supercharger gears.</li>
+</ul>
+</li>
+<li>Hooks below needs scheme B, so measure the gear points on the model yourself (section 6). For realistic flight the spec's <code>wheels.hook</code> must stay within 2 cm of the flight model's extended contact points; the axis conversion is at the end of scheme B.</li>
+<li>Once section 7 has built the aircraft, link the profile asset to FlightTextData as in section 9.</li>
+</ol>
+<h3 id="scheme-b-write-dataprofilejson-and-import-it">Scheme B: write <code>Data/Profile.json</code> and import it</h3>
 <p>Write <code>Data/Profile.json</code> in the vehicle folder. It holds all the realistic flight data; the editor writes it into assets unchanged, and the game reads the assets. The example's numbers come from the existing Bf 109 F-2 data; write your aircraft's own numbers in the same structure.</p>
 <pre><code class="lang-json">{
   &quot;schema&quot;: &quot;realistic-aircraft/8&quot;,
@@ -288,7 +458,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <li>Write 0 for numbers you do not use, but keep the key. These may stay 0: the wing span (the flight controls assume 10 m), <code>reference.standingHeightM</code> and <code>standingPitchDeg</code> (measured from the contact points when the aircraft loads).</li>
 <li>Each gear leg in <code>landingGear</code> has a <code>wheelContactPath</code>: 17 tyre contact points from retracted to extended, the first retracted and the last extended. For fixed gear write the same point 17 times.</li>
 <li><code>contacts</code> maps contact points and collision parts to model nodes: <code>parts</code> has one entry per collision part (damage part name, role <code>Airframe</code> / <code>Internal</code> / <code>Leg</code>, model node, bounds), and <code>wheelPoints</code>, <code>airframePoints</code> and <code>propellerTips</code> point at model nodes and engines.</li>
-<li>The Inspector of the assets generated in section 9 labels every field, so you can read the meaning of each one there.</li>
+<li>The Inspector of the assets generated in section 9 labels every field, so you can read the meaning of each one there; they are the same fields scheme A fills in.</li>
 </ul>
 <p>With the profile written, let the editor read the contact points of the three legs and the parked attitude:</p>
 <details class="tutorial-mcp">
@@ -315,7 +485,7 @@ R: deployed [0.7712651, -1.047472, -1.723064]  retracted [-0.01839, -1.885, -0.2
 C: deployed [-5.20217, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
 rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </code></pre>
-<p>The output is in body axes. With <code>frame: &quot;unity&quot;</code> convert to <code>(-y, z, x)</code>: the left leg's extended point <code>[0.771, 1.047, -1.723]</code> becomes <code>[-1.047, -1.723, 0.771]</code>. Keep the parked pitch and CG height for the test flight. For an arcade-only aircraft skip this section and measure the gear points on the model yourself (section 6).</p>
+<p>The output is in body axes. With <code>frame: &quot;unity&quot;</code> convert to <code>(-y, z, x)</code>: the left leg's extended point <code>[0.771, 1.047, -1.723]</code> becomes <code>[-1.047, -1.723, 0.771]</code>. Keep the parked pitch and CG height for the test flight.</p>
 <h2 id="6-write-the-spec-body">6. Write the spec body</h2>
 <p>After the header, add the body:</p>
 <table>
@@ -469,8 +639,9 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <p>The display name, rank, nation and spawn policy in <strong>VehicleInfo</strong> all come from the spec's <code>info</code>:</p>
 <p><img src="../../mod/imgs/aircraft-import-vehicle-info.en.png" alt="VehicleInfo: display name, rank, nation and spawn policy"></p>
 <p>Write values you tune here back into the spec (<code>arcade</code>, <code>info</code>, <code>flightData</code>); the next build rewrites these assets from the spec.</p>
-<h2 id="9-write-the-realistic-profile-into-assets">9. Write the realistic profile into assets</h2>
-<p>For a realistic aircraft run Profile. It writes <code>Data/Profile.json</code> into five assets, reads them back from disk and compares them value by value with the JSON:</p>
+<h2 id="9-link-the-realistic-data-assets">9. Link the realistic data assets</h2>
+<p><strong>Scheme A</strong>: select <code>Tutorial-BF-109F-2_FlightTextData</code> (section 8) and drag the profile asset into <strong>Realistic Aircraft Profile</strong>. Do not run Profile below.</p>
+<p><strong>Scheme B</strong>: run Profile. It writes <code>Data/Profile.json</code> into five assets, reads them back from disk, compares them value by value with the JSON, and puts the profile asset into FlightTextData's <strong>Realistic Aircraft Profile</strong>:</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -498,11 +669,11 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
   Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Engine.asset
   Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Propeller.asset
 </code></pre>
-<p>The profile asset records the source and references the flight model and the contact table:</p>
+<p>The imported profile asset records the source and references the flight model and the contact table:</p>
 <p><img src="../../mod/imgs/aircraft-import-profile.en.png" alt="Realistic profile asset: a generic source that references the flight model and contact table"></p>
 <p>The flight model asset unfolds block by block. Every gear leg needs 17 tyre contact points:</p>
 <p><img src="../../mod/imgs/aircraft-import-flight-model.en.png" alt="Flight model asset: 17 tyre contact points for each gear leg"></p>
-<p>To change realistic values, edit <code>Data/Profile.json</code> and run Profile again. Validation fails while the assets and the JSON disagree.</p>
+<p>To change realistic values, scheme A edits the assets directly; scheme B edits <code>Data/Profile.json</code> and runs Profile again, and validation fails while the assets and the JSON disagree.</p>
 <h2 id="10-damage-visuals">10. Damage visuals</h2>
 <p>How parts look when damaged and what falls off when they break is set by the <strong>Vehicle Damage Visual Mono</strong> component on the art prefab root. The build generates it from the node names of section 2, whatever the model's source:</p>
 <ul>
@@ -551,6 +722,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <li><code>ISSUE</code> lines block packing; fix them one by one and validate again: missing assets, materials outside the table, a profile that disagrees with its assets, wheels more than 2 cm off the profile's contact points, not exactly one driver module, damage visuals that reference missing nodes …</li>
 <li><code>todo</code> lines are steps not yet done. <code>not registered in …SharedNestBuild.asset</code> only concerns aircraft built into the client; a mod aircraft goes through the mod build pipeline (section 12), so ignore that line.</li>
 <li>The other lines are facts: whether the realistic data loads (<code>AeroLib Load = 1</code>), the parked attitude, the wheel-fit offset, the module count.</li>
+<li>A scheme A aircraft also gets a <code>Data/Profile.json is missing</code> note: with no JSON to compare, the asset-against-JSON check is skipped and the other checks run as usual.</li>
 </ul>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -598,7 +770,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <li>Arcade flight: the aircraft spawns, takes off, retracts and extends the gear, fires and can be shot down.</li>
 <li>Realistic flight: set <strong>Aircraft Flight Model</strong> to <strong>Realistic</strong> in the mode settings. Parked on the ground, the pitch should be close to the parked pitch Hooks printed (12.99° in the example), with all three wheels down and the airframe clear of the ground. Then try taxiing, braking, take-off, gear retraction, landing, and the looks of damaged and broken-off parts.</li>
 </ol>
-<p>After changing the model, the material table or the spec, rebuild from the matching step, then Validate and Pack. After changing only the profile, run Profile and Pack again.</p>
+<p>After changing the model, the material table or the spec, rebuild from the matching step, then Validate and Pack. After changing only the realistic data, scheme A packs again right after editing the assets; scheme B runs Profile, then Pack.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
 <thead>
@@ -647,6 +819,10 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <tr>
 <td>Realistic spawn floats, sinks or tips over</td>
 <td>Compare with the parked attitude from Hooks; check the profile's contact points and <code>contacts</code></td>
+</tr>
+<tr>
+<td>In a realistic room the aircraft flies arcade and the log says <code>profile schema …; the runtime reads …</code></td>
+<td>The profile asset's schema version is not the current one: scheme A brings the assets to the new format by hand, scheme B updates the JSON and runs Profile</td>
 </tr>
 </tbody>
 </table>
