@@ -10,7 +10,7 @@
     "baseUrl": "https://doc.game.windyverse.net/",
     "changefreq": "weekly"
   },
-  "source_base_path": "D:/Projects/Panzer-War-Client/Temp/ManualRelease/20261119T034534Z/source/Docs/Manual",
+  "source_base_path": "D:/Projects/Panzer-War-Client/Docs/Manual",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -2136,6 +2136,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "manual/en/mod/aircraft-import.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/en/mod/aircraft-import.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "manual/en/mod/amphibious-vehicles.md",
       "output": {
         ".html": {
@@ -3573,6 +3583,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/mod/3d-decals-and-items.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/mod/aircraft-import.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/mod/aircraft-import.html"
         }
       },
       "version": ""
@@ -7903,6 +7923,126 @@
       "output": {
         "resource": {
           "relative_path": "manual/mod/imgs/afebfaf65525_1674390401029-d97e4d14-ab82-420e-9263-fab30a943f72.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-damage-visual.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-damage-visual.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-damage-visual.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-damage-visual.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-data.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-data.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-data.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-data.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-model.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-model.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-model.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-model.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-text.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-text.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-flight-text.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-flight-text.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-profile.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-profile.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-profile.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-profile.zh-CN.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-vehicle-info.en.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-vehicle-info.en.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "manual/mod/imgs/aircraft-import-vehicle-info.zh-CN.png",
+      "output": {
+        "resource": {
+          "relative_path": "manual/mod/imgs/aircraft-import-vehicle-info.zh-CN.png"
         }
       },
       "version": ""
