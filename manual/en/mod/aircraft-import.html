@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Import an aircraft from scratch: model, data and import | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Import an aircraft from scratch: model, data and import | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../index.html">
+                <img id="logo" class="svg" src="../../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/aircraft-import/en.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../../tools/tutorials.css">
+<h1 id="import-an-aircraft-from-scratch-model-data-and-import">Import an aircraft from scratch: model, data and import</h1>
+<p><a href="../../mod/aircraft-import.html">中文</a> | <strong>English</strong></p>
+<p>Run this command at the repository root to replay the examples through the local Unity MCP. The command also captures screenshots in both languages.</p>
+<pre><code class="lang-sh">python Docs/Manual/manual/tools/tutorials.py run aircraft-import --capture
+</code></pre>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<p>Prepare the teaching sample. The recipe provides <code>${variables}</code>.</p>
+<pre><code class="lang-json">{
+  &quot;variables&quot;: {
+    &quot;demo&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2&quot;,
+    &quot;short&quot;: &quot;Tutorial-BF-109F-2&quot;,
+    &quot;importManifest&quot;: &quot;${demo}/${short}.import.manifest.json&quot;,
+    &quot;buildManifest&quot;: &quot;${demo}/${short}.build.manifest.json&quot;,
+    &quot;artPrefab&quot;: &quot;${demo}/Art/BF-109F-2.prefab&quot;
+  },
+  &quot;calls&quot;: [
+    {
+      &quot;tool&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;path&quot;: &quot;asset:${demo}/${short}.asset/vehicleName&quot;
+      },
+      &quot;expect&quot;: {
+        &quot;contains&quot;: &quot;Tutorial-BF-109F-2&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+</details>
+<p>This tutorial turns an aircraft model from your modelling tool into a game vehicle: prepare the model and the material table, write the spec file, write the realistic flight data if you want it, then let the import tools generate every asset, validate, pack and test-fly it. The example imports the Bf 109 F-2 as an ordinary modelling source (<code>generic</code>) under the vehicle name <code>Tutorial-BF-109F-2</code> in <code>Assets/_TutorialAircraft/BF-109F-2</code>. Follow the same steps with your own name and folder.</p>
+<p>What each import tool does:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Where it runs</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aircraft.py</code> lives in the <code>Tools~</code> folder of the import tool package and is written <code>aircraft.py</code> below; run the commands at the SDK project root and point <code>--project</code> at the project. The editor actions run on the debug server built into the SDK editor (<strong># MCP Agent Debug Server</strong> in the GM window, port 19840 by default); call them with <code>editor_run</code> from an MCP client, for example:</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-text">editor_run(id=&quot;AircraftImport&quot;, action=&quot;Validate&quot;, params={&quot;manifest&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.build.manifest.json&quot;})
+</code></pre>
+<p>Pass every parameter on every call; nothing carries over from the previous one. The fold-out after each editor step below holds the example's complete calls.</p>
+<h2 id="1-two-flight-models-decide-what-to-prepare">1. Two flight models decide what to prepare</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>What you prepare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arcade flight and module damage</td>
+<td>Model, textures, material table, spec file</td>
+</tr>
+<tr>
+<td>Realistic flight</td>
+<td>In addition a realistic profile <code>Data/Profile.json</code> (section 5)</td>
+</tr>
+</tbody>
+</table>
+<p>An aircraft without a realistic profile flies arcade only; in a realistic room it falls back to arcade and the log says why. Get the arcade aircraft working first, then add the profile: both use the same assets.</p>
+<h2 id="2-prepare-the-model-in-your-modelling-tool">2. Prepare the model in your modelling tool</h2>
+<p>Export the model as FBX and check the following before you hand it to the import tools.</p>
+<p><strong>Axes and scale</strong></p>
+<ul>
+<li>Work in metres. In Unity +Z points forward, +Y up and +X right; for axis problems see <a href="blender-axis-fix.html">Blender axis fix</a>.</li>
+<li>The model has a single root node. Put the origin at the aircraft's reference point (near the centre of gravity); every hook and gear point is measured from it.</li>
+</ul>
+<p><strong>Hierarchy and names</strong></p>
+<ul>
+<li>Node names are unique across the whole model; a duplicate name makes the build fail.</li>
+<li>Parts that take damage are named after a part slot with the suffix <code>_D0</code>. The slots are <code>CF</code> (fuselage), <code>Tail1</code>/<code>Tail2</code>, <code>Keel1</code>/<code>Keel2</code>, <code>Rudder1</code>/<code>Rudder2</code>, <code>StabL</code>/<code>StabR</code>, <code>VatorL</code>/<code>VatorR</code>, <code>WingLIn</code>/<code>WingLMid</code>/<code>WingLOut</code>, <code>WingRIn</code>/<code>WingRMid</code>/<code>WingROut</code>, <code>AroneL</code>/<code>AroneR</code>, <code>Flap01</code>–<code>Flap04</code>, <code>FlapR</code>, <code>Engine1</code>–<code>Engine4</code>, <code>Tank1</code>–<code>Tank4</code>, <code>Oil</code>, <code>Nose</code>, <code>GearL2</code>/<code>GearR2</code>/<code>GearC2</code> and <code>Turret1B</code>–<code>Turret6B</code>. Other names (such as <code>Cockpit_D0</code> or <code>Pilot1_D0</code>) work too; they only take part in the game's own module damage.</li>
+<li>Ailerons, elevators, rudders and flaps are separate nodes with the pivot on the hinge line, and one of the node's local axes within 45° of the hinge.</li>
+<li>Landing gear: <code>Gear&lt;L|R|C&gt;2_D0</code> is the leg, <code>Gear&lt;L|R|C&gt;3_D0</code> the strut or door, <code>Gear&lt;L|R|C&gt;1_D0</code> the wheel, each pivoting on its own axis.</li>
+<li>Propeller: <code>Prop&lt;n&gt;_D0</code> is the still blades and the hub axis; <code>PropRot&lt;n&gt;_D0</code> is the disc shown at high RPM.</li>
+</ul>
+<p><strong>Damaged looks and collision pieces</strong></p>
+<ul>
+<li><code>_D0</code> is the intact look, <code>_D1</code>, <code>_D2</code> and <code>_D3</code> are increasingly damaged looks, and <code>&lt;slot&gt;_CAP</code> is the cap shown where a part breaks off. Export them as usual and list them as hidden in the material table (section 3); the build generates the damage visuals from these names (section 10).</li>
+<li>Under every part that becomes a damage module, add collision pieces named <code>&lt;part&gt;__col_&lt;n&gt;</code>. Each piece is convex and closed, and the pieces of one part add up to at most 255 triangles. The build turns them into the hitbox and the realistic flight colliders.</li>
+<li>The gear may be modelled extended or retracted; the spec says which with <code>gear.rest</code> (section 6).</li>
+</ul>
+<p>The example's hierarchy (excerpt):</p>
+<pre><code class="lang-text">BF-109F-2
+└── CF_D0                      fuselage
+    ├── CF_D0__col_1 …         collision pieces
+    ├── WingLIn_D0
+    │   ├── GearL3_D0          left gear strut
+    │   │   └── GearL2_D0      left gear leg
+    │   │       └── GearL1_D0  left wheel
+    │   └── WingLMid_D0
+    │       ├── WingLOut_D0    left outer wing
+    │       │   ├── AroneL_D0  left aileron
+    │       │   ├── WingLOut_D1 / _D2 / _D3
+    │       │   └── WingLOut_D0__col_1 …
+    │       └── WingLOut_CAP   break-off cap
+    ├── Engine1_D0
+    │   └── Prop1_D0 / PropRot1_D0
+    └── Tail1_D0
+        └── GearC3_D0 …
+</code></pre>
+<h2 id="3-write-the-material-table">3. Write the material table</h2>
+<p>Put <code>&lt;model name&gt;.model.json</code> in the source folder with one row per FBX material; <code>name</code> must match the material name in the FBX exactly:</p>
+<pre><code class="lang-json">{
+  &quot;materials&quot;: [
+    { &quot;name&quot;: &quot;Airframe&quot;, &quot;texture&quot;: &quot;Textures/Airframe.png&quot;,
+      &quot;normal&quot;: &quot;Textures/Airframe_Normal.png&quot;, &quot;mask&quot;: &quot;Textures/Airframe_Mask.png&quot;,
+      &quot;wrap&quot;: [&quot;clamp&quot;, &quot;clamp&quot;], &quot;alphaMode&quot;: &quot;OPAQUE&quot;, &quot;baseColorFactor&quot;: [1, 1, 1, 1] },
+    { &quot;name&quot;: &quot;GlassCanopy&quot;, &quot;texture&quot;: &quot;Textures/Transparency.png&quot;,
+      &quot;wrap&quot;: [&quot;clamp&quot;, &quot;clamp&quot;], &quot;alphaMode&quot;: &quot;BLEND&quot;, &quot;baseColorFactor&quot;: [1, 1, 1, 1] }
+  ],
+  &quot;hidden&quot;: [&quot;CF_D1&quot;, &quot;CF_D2&quot;, &quot;CF_D3&quot;, &quot;WingLOut_D1&quot;, &quot;WingLOut_CAP&quot;, &quot;PropRot1_D0&quot;]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texture</code></td>
+<td>Base colour map, relative to the vehicle folder's <code>Art/</code>. Textures sit in the source folder's <code>Textures/</code>, so write <code>Textures/&lt;file&gt;.png</code></td>
+</tr>
+<tr>
+<td><code>normal</code>, <code>mask</code></td>
+<td>Optional. The normal map is OpenGL (+Y); the mask holds metallic in R, ambient occlusion in G and smoothness in A</td>
+</tr>
+<tr>
+<td><code>wrap</code></td>
+<td><code>repeat</code> or <code>clamp</code> for each direction</td>
+</tr>
+<tr>
+<td><code>alphaMode</code></td>
+<td><code>OPAQUE</code>, <code>MASK</code> or <code>BLEND</code>. The last two go to the transparency tier, with the opacity taken from the fourth value of <code>baseColorFactor</code></td>
+</tr>
+<tr>
+<td><code>smoothness</code></td>
+<td>Optional smoothness of a transparent material; by default 0.8 for names starting with <code>Glass</code> and 0.2 otherwise</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>Nodes hidden at start: damaged looks, caps, the spinning disc</td>
+</tr>
+</tbody>
+</table>
+<p>A material missing from the table is not allowed (it shows pink in Unity); validation stops it.</p>
+<h2 id="4-write-the-spec-header-check-and-copy-the-sources">4. Write the spec header, check and copy the sources</h2>
+<p>Keep the sources in a folder outside the project: the FBX, <code>Textures/</code>, the material table and the spec file <code>&lt;vehicle name&gt;.aircraft.json</code>. Start the spec with the header only:</p>
+<pre><code class="lang-json">{
+  &quot;schema&quot;: 1,
+  &quot;vehicleName&quot;: &quot;Tutorial-BF-109F-2&quot;,
+  &quot;folder&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2&quot;,
+  &quot;source&quot;: {
+    &quot;kind&quot;: &quot;generic&quot;,
+    &quot;model&quot;: &quot;D:/MyAircraft/BF-109F-2/BF-109F-2.fbx&quot;,
+    &quot;textures&quot;: &quot;D:/MyAircraft/BF-109F-2/Textures&quot;,
+    &quot;modelInfo&quot;: &quot;D:/MyAircraft/BF-109F-2/BF-109F-2.model.json&quot;
+  },
+  &quot;frame&quot;: &quot;unity&quot;
+}
+</code></pre>
+<ul>
+<li><code>vehicleName</code> must not match any existing vehicle. <code>folder</code> is the vehicle folder in the project.</li>
+<li><code>frame: &quot;unity&quot;</code> means every point in the spec is in the model root's local space (metres, +Z forward, +Y up, +X right).</li>
+<li>A misspelt or extra key is an error.</li>
+</ul>
+<pre><code class="lang-powershell">python aircraft.py check D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p><code>check</code> only reads: it lists each file as <code>new</code>, <code>same</code> or <code>differs</code> and reports what the spec still lacks; fix missing source files first. <code>stage</code> copies the model, textures and material table into <code>Art/</code>. A file that exists with different content is kept unless you pass <code>--overwrite</code>; <code>.meta</code> files and GUIDs stay. Then copy the spec into the vehicle folder (<code>Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json</code>), use that copy from now on, and switch back to Unity so it imports the new files.</p>
+<h2 id="5-write-the-realistic-profile-realistic-aircraft-only">5. Write the realistic profile (realistic aircraft only)</h2>
+<p>Write <code>Data/Profile.json</code> in the vehicle folder. It holds all the realistic flight data; the editor writes it into assets unchanged, and the game reads the assets. The example's numbers come from the existing Bf 109 F-2 data; write your aircraft's own numbers in the same structure.</p>
+<pre><code class="lang-json">{
+  &quot;schema&quot;: &quot;realistic-aircraft/7&quot;,
+  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;, &quot;datasetVersion&quot;: &quot;&quot;,
+              &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
+                               &quot;contactTable&quot;: &quot;&quot;, &quot;cockpitTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
+              &quot;importer&quot;: &quot;hand-written&quot; },
+  &quot;airframe&quot;:    { &quot;polar&quot;: {}, &quot;mass&quot;: {}, &quot;geometry&quot;: {}, &quot;surfaces&quot;: {}, &quot;drag&quot;: {}, &quot;controlResponse&quot;: {},
+                   &quot;performance&quot;: {}, &quot;capabilities&quot;: {}, &quot;reference&quot;: {}, &quot;damage&quot;: {} },
+  &quot;powerplant&quot;:  { &quot;fuelLoadKg&quot;: 300, &quot;boostFluidLoadKg&quot;: 0, &quot;engines&quot;: [ { &quot;mount&quot;: {}, &quot;engine&quot;: {}, &quot;propeller&quot;: {} } ] },
+  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {} },
+  &quot;contacts&quot;:    { &quot;wheelPoints&quot;: [], &quot;airframePoints&quot;: [], &quot;propellerTips&quot;: [], &quot;parts&quot;: [],
+                   &quot;cockpitNode&quot;: &quot;Cockpit_D0&quot;, &quot;legCollisionParents&quot;: [] },
+  &quot;cockpit&quot;:     { &quot;flapPositions&quot;: 3 }
+}
+</code></pre>
+<p>This only shows the blocks; in the real file no field of any block may be missing.</p>
+<ul>
+<li><code>schema</code> is the SDK's current profile version. If it is wrong, Profile in section 9 names the version it expects.</li>
+<li><code>source.kind</code> is <code>generic</code>; leave <code>inputHashes</code> as empty strings.</li>
+<li>Numbers use body axes: x forward, y left, z up, in metres. A field's suffix is its unit (<code>Kg</code>, <code>Mps</code>, <code>Deg</code>, <code>M2</code> …).</li>
+<li>Write 0 for numbers you do not use, but keep the key. These may stay 0: the wing span (the flight controls assume 10 m), <code>reference.standingHeightM</code> and <code>standingPitchDeg</code> (measured from the contact points when the aircraft loads).</li>
+<li>Each gear leg in <code>landingGear</code> has a <code>wheelContactPath</code>: 17 tyre contact points from retracted to extended, the first retracted and the last extended. For fixed gear write the same point 17 times.</li>
+<li><code>contacts</code> maps contact points and collision parts to model nodes: <code>parts</code> has one entry per collision part (damage part name, role <code>Airframe</code> / <code>Internal</code> / <code>Leg</code>, model node, bounds), and <code>wheelPoints</code>, <code>airframePoints</code> and <code>propellerTips</code> point at model nodes and engines.</li>
+<li>The Inspector of the assets generated in section 9 labels every field, so you can read the meaning of each one there.</li>
+</ul>
+<p>With the profile written, let the editor read the contact points of the three legs and the parked attitude:</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Hooks&quot;,
+      &quot;params&quot;: {
+        &quot;folder&quot;: &quot;${demo}&quot;
+      }
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;rest pose on the deployed points&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-text">L: deployed [0.7712651, 1.047472, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
+R: deployed [0.7712651, -1.047472, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
+C: deployed [-5.20217, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
+rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
+</code></pre>
+<p>The output is in body axes. With <code>frame: &quot;unity&quot;</code> convert to <code>(-y, z, x)</code>: the left leg's extended point <code>[0.771, 1.047, -1.723]</code> becomes <code>[-1.047, -1.723, 0.771]</code>. Keep the parked pitch and CG height for the test flight. For an arcade-only aircraft skip this section and measure the gear points on the model yourself (section 6).</p>
+<h2 id="6-write-the-spec-body">6. Write the spec body</h2>
+<p>After the header, add the body:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What goes in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inactive</code></td>
+<td>Nodes saved inactive and shown by the game at runtime, usually the spinning disc <code>PropRot1_D0</code></td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>Hooks, <code>{name, at}</code>, created as empty nodes under the art prefab and used as fire points</td>
+</tr>
+<tr>
+<td><code>gear</code></td>
+<td>Retraction: <code>seconds</code> per cycle, <code>rest</code> the model's bind pose (<code>up</code> or <code>down</code>), and per leg the wheel, the contact point at both ends and the nodes that turn</td>
+</tr>
+<tr>
+<td><code>surfaces</code></td>
+<td>Control surfaces: node, group (<code>WingCenter</code> flap, <code>WingOuter</code> aileron, <code>HStab</code> elevator, <code>VStab</code> rudder), maximum deflection <code>max</code> in degrees, trailing-edge direction <code>te</code> for positive input</td>
+</tr>
+<tr>
+<td><code>wings</code>, <code>fuselage</code>, <code>cg</code></td>
+<td>Boxes for the arcade aerodynamics and the centre of gravity, in model-root space</td>
+</tr>
+<tr>
+<td><code>engines</code></td>
+<td>Hub node <code>pivot</code>, spinning disc <code>fastProp</code>, engine sound asset, thrust curve <code>[[knots, thrust share] …]</code>, engine fields</td>
+</tr>
+<tr>
+<td><code>wheels</code></td>
+<td>Per wheel: <code>hook</code> the extended contact point, radius, suspension travel, spring, damper, mass, brake and visual node</td>
+</tr>
+<tr>
+<td><code>modules</code>, <code>extraModules</code>, <code>hitPoints</code></td>
+<td>Damage modules: one per part with type and HP; internal parts without collision pieces (such as a fuel tank) go to <code>extraModules</code>; <code>hitPoints</code> is the hitbox total</td>
+</tr>
+<tr>
+<td><code>bullets</code>, <code>weapons</code></td>
+<td>Bullet data and weapons: calibre, velocity, damage, penetration; the weapon's fire points, capacity and rate of fire</td>
+</tr>
+<tr>
+<td><code>arcade</code>, <code>cacheData</code>, <code>info</code>, <code>flightData</code></td>
+<td>Arcade flight parameters (FlightTextData fields), camera and bot reference points, vehicle info (VehicleInfo fields), FlightData fields</td>
+</tr>
+</tbody>
+</table>
+<p>Parts of the example (metres, degrees, seconds):</p>
+<pre><code class="lang-json">&quot;inactive&quot;: [&quot;PropRot1_D0&quot;],
+&quot;points&quot;: [ { &quot;name&quot;: &quot;MG151&quot;, &quot;at&quot;: [0.0003, 0.0054, 2.8971] } ],
+&quot;gear&quot;: {
+  &quot;seconds&quot;: 4.0, &quot;rest&quot;: &quot;up&quot;,
+  &quot;legs&quot;: [
+    { &quot;leg&quot;: &quot;L&quot;, &quot;wheel&quot;: &quot;GearL1_D0&quot;,
+      &quot;deployed&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;retracted&quot;: [-1.885, -0.289, -0.018],
+      &quot;chunks&quot;: [ { &quot;chunk&quot;: &quot;GearL3_D0&quot;, &quot;angle&quot;: -77.5 }, { &quot;chunk&quot;: &quot;GearL2_D0&quot;, &quot;angle&quot;: -33.5 } ],
+      &quot;ease&quot;: &quot;cosine&quot;, &quot;window&quot;: [0, 0.8] }
+  ]
+},
+&quot;surfaces&quot;: [ { &quot;name&quot;: &quot;Aileron-L&quot;, &quot;chunk&quot;: &quot;AroneL_D0&quot;, &quot;group&quot;: &quot;WingOuter&quot;, &quot;max&quot;: 30, &quot;te&quot;: &quot;down&quot; } ],
+&quot;wheels&quot;: [ { &quot;name&quot;: &quot;wheel-L&quot;, &quot;hook&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;radius&quot;: 0.327,
+              &quot;suspension&quot;: 0.15, &quot;spring&quot;: 27000, &quot;damper&quot;: 3500, &quot;mass&quot;: 20, &quot;brake&quot;: 8000, &quot;visual&quot;: &quot;GearL1_D0&quot; } ],
+&quot;modules&quot;: [
+  { &quot;chunk&quot;: &quot;CF_D0&quot;, &quot;type&quot;: &quot;MainStructure&quot;, &quot;hp&quot;: 120 },
+  { &quot;chunk&quot;: &quot;Engine1_D0&quot;, &quot;type&quot;: &quot;Engine&quot;, &quot;hp&quot;: 45, &quot;armor&quot;: 8, &quot;engine&quot;: 0 },
+  { &quot;chunk&quot;: &quot;Pilot1_D0&quot;, &quot;type&quot;: &quot;Crew&quot;, &quot;hp&quot;: 30, &quot;driver&quot;: true, &quot;shell&quot;: false }
+]
+</code></pre>
+<ul>
+<li><strong>Gear</strong>: <code>deployed</code> and <code>retracted</code> are the wheel's contact point at the extended and retracted ends. <code>chunks[].angle</code> turns a node from the model's bind pose to the other end, and <code>window</code> is the part of the extension during which the leg moves (0 retracted, 1 extended). The build searches the axis; nodes outside the wheel chain (doors, covers) need an <code>axis</code>.</li>
+<li><strong>Surface direction <code>te</code></strong>: for positive roll the right aileron goes <code>up</code> and the left <code>down</code>; pushing the stick moves the elevator <code>down</code>; right rudder moves the rudder <code>right</code>; flaps go <code>down</code>.</li>
+<li><strong>Wheels</strong>: <code>hook</code> is the extended contact point. For realistic flight it must stay within 2 cm of the profile's contact point.</li>
+<li><strong>Modules</strong>: <code>type</code> is a module type (<code>MainStructure</code>, <code>WingSurface</code>, <code>SurfaceControlRope</code>, <code>Engine</code>, <code>HeatSink</code>, <code>OilPipline</code>, <code>Crew</code>, <code>DriverControl</code>, <code>WheelOrTrack</code> …). Exactly one module has <code>driver: true</code>, or the first hit counts as shot down. Internal parts such as the cockpit, pilot and radiator take <code>shell: false</code>. <code>engine</code> is the engine index.</li>
+<li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code> and <code>spawnPolicy</code> (<code>PlayerPick</code>). Leave <code>assetGuid</code> empty: the first build generates it, and it must not change after release.</li>
+</ul>
+<p>Run <code>check</code> again; it lists what in the body still blocks the build.</p>
+<h2 id="7-generate-the-assets">7. Generate the assets</h2>
+<p>The build runs in two passes with a read of the model's node tree in between:</p>
+<pre><code class="lang-powershell">python aircraft.py plan-import Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p>Apply the import manifest in the editor. It sets the texture and model import settings and creates the materials and transparency data:</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftBuild&quot;,
+      &quot;action&quot;: &quot;Apply&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${importManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok applied&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-powershell">python aircraft.py inspect-args Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p>Add <code>&quot;out&quot;: &quot;&lt;path outside the project&gt;/inspect.json&quot;</code> to the printed parameters, run <code>editor_run(id=&quot;AircraftInspect&quot;, action=&quot;Model&quot;, params=…)</code>, then write the build manifest:</p>
+<pre><code class="lang-powershell">python aircraft.py plan-build Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project . --inspect &lt;path outside the project&gt;/inspect.json
+</code></pre>
+<p>Read the <code>plan-build</code> output line by line:</p>
+<pre><code class="lang-text">gear L: deployed hook error 0.001 m, axes -x -z, retracted 0.0000
+wheel GearC1_D0: render centre (0.000, -0.187, -5.201), hook + radius (0.000, -0.185, -5.202), off 0.003 m
+hitbox: 19 shells, 24 modules
+surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
+</code></pre>
+<ul>
+<li>The hook error in a <code>gear</code> line should be millimetres; above 1 cm it prints a WARN. Usually the two end points are swapped, <code>rest</code> is wrong, an angle has the wrong sign, or a door lacks an <code>axis</code>.</li>
+<li><code>alignment</code> in a <code>surface</code> line should be close to 1. A WARN means the surface pivot is not on the hinge; fix the model.</li>
+<li><code>off</code> in a <code>wheel</code> line is the distance from the wheel's render centre to the contact point plus radius, a few centimetres at most.</li>
+<li>The shell and module counts of <code>hitbox</code> must match the spec. Resolve every WARN line.</li>
+</ul>
+<p>Apply the build manifest. It writes the art prefab, the gear animation, the hitbox, the dynamics prefab, the bullets and the data assets:</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftBuild&quot;,
+      &quot;action&quot;: &quot;Apply&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;hitbox: 19 shells, 24 modules&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p>Do not edit the generated assets by hand. After changing the spec run <code>plan-build</code> again and apply it; after changing the model or the material table start again from <code>plan-import</code>. Every rebuild keeps the asset GUIDs.</p>
+<h2 id="8-check-the-generated-assets-in-the-inspector">8. Check the generated assets in the Inspector</h2>
+<p>Select <code>Tutorial-BF-109F-2_FlightData</code>. The build filled in all three references; the pack and test-drive buttons are below:</p>
+<p><img src="../../mod/imgs/aircraft-import-flight-data.en.png" alt="FlightData: the build creates the dynamics prefab, flight parameters and hitbox"></p>
+<p><strong>FlightTextData</strong> holds the arcade parameters and the weapons. <strong>Realistic Aircraft Profile</strong> points at the profile asset from section 9:</p>
+<p><img src="../../mod/imgs/aircraft-import-flight-text.en.png" alt="FlightTextData: the realistic profile reference and arcade parameters"></p>
+<p>The display name, rank, nation and spawn policy in <strong>VehicleInfo</strong> all come from the spec's <code>info</code>:</p>
+<p><img src="../../mod/imgs/aircraft-import-vehicle-info.en.png" alt="VehicleInfo: display name, rank, nation and spawn policy"></p>
+<p>Write values you tune here back into the spec (<code>arcade</code>, <code>info</code>, <code>flightData</code>); the next build rewrites these assets from the spec.</p>
+<h2 id="9-write-the-realistic-profile-into-assets">9. Write the realistic profile into assets</h2>
+<p>For a realistic aircraft run Profile. It writes <code>Data/Profile.json</code> into five assets, reads them back from disk and compares them value by value with the JSON:</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Profile&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;profile assets read back&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-text">ok Tutorial-BF-109F-2: profile assets read back, 866 values identical to Assets/_TutorialAircraft/BF-109F-2/Data/Profile.json
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Profile.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_FlightModel.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Contacts.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Engine.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Propeller.asset
+</code></pre>
+<p>The profile asset records the source and references the flight model and the contact table:</p>
+<p><img src="../../mod/imgs/aircraft-import-profile.en.png" alt="Realistic profile asset: a generic source that references the flight model and contact table"></p>
+<p>The flight model asset unfolds block by block. Every gear leg needs 17 tyre contact points:</p>
+<p><img src="../../mod/imgs/aircraft-import-flight-model.en.png" alt="Flight model asset: 17 tyre contact points for each gear leg"></p>
+<p>To change realistic values, edit <code>Data/Profile.json</code> and run Profile again. Validation fails while the assets and the JSON disagree.</p>
+<h2 id="10-damage-visuals">10. Damage visuals</h2>
+<p>How parts look when damaged and what falls off when they break is set by the <strong>Vehicle Damage Visual Mono</strong> component on the art prefab root. The build generates it from the node names of section 2, whatever the model's source:</p>
+<ul>
+<li>A part-slot module shows <code>_D1</code> at Slight and Middle, <code>_D2</code> at Critical and <code>_D3</code> at Serious and Destroyed; a missing level falls back to the highest lower one. Only <code>_D0</code>'s own rendering is turned off, so the parts under it stay visible.</li>
+<li>A module that is no part slot (such as the pilot) switches to its highest damaged look only when Destroyed.</li>
+<li>Except for the fuselage <code>CF</code>, a part-slot module that is cut (<strong>Cut Signal</strong>) hides <code>_D0</code>, shows <code>&lt;slot&gt;_CAP</code> and drops <code>_D0</code> as debris. The debris mass is the part's share of the collision-piece volume of the whole aircraft, with the <strong>Subtree Convex</strong> collider.</li>
+<li>The build turns on the renderer of every hidden node it may show; the node itself stays inactive.</li>
+</ul>
+<p>The <code>plan-build</code> output lists the result; for the example:</p>
+<pre><code class="lang-text">damage visuals: 22 module(s), 18 with states, 20 cut (10 with a cap), 0 kept from the last build, 46 hidden renderer(s) switched on for showing
+</code></pre>
+<p><img src="../../mod/imgs/aircraft-import-damage-visual.en.png" alt="Damage visuals the build generates from the node names: on a cut the tail hides, shows its cap and drops as debris"></p>
+<p>To adjust the generated result by hand (add VFX, change the trigger, show one more cap), edit that entry in the Inspector and tick <strong>Keep On Rebuild</strong>; the next build carries it over unchanged, together with <strong>Wreck VFX</strong>, <strong>Max Debris</strong> and <strong>Rest Seconds</strong>. When you make a hidden node show, enable its <strong>Mesh Renderer</strong> yourself and keep the node inactive. <strong>Validate</strong> at the bottom of the component takes the hitbox prefab and checks the module names against it.</p>
+<h2 id="11-validate-pack-and-thumbnail">11. Validate, pack and thumbnail</h2>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Validate&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;validation passed&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p>The example's output (excerpt):</p>
+<pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
+  todo  not packed: run Pack (…_pre.prefab)
+  todo  no thumbnail: run Thumbnail
+  profile generic BF-109F-2 schema 7, engines 1, parts 23, airframe contact points 20
+  AeroLib Load = 1 from the profile assets, airframe contact points 20
+  rest pose: pitch 12.99 deg, CG height 1.506 m
+  wheel-fit offset (0.0000, 0.0000, 0.0000)
+  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
+</code></pre>
+<ul>
+<li><code>ISSUE</code> lines block packing; fix them one by one and validate again: missing assets, materials outside the table, a profile that disagrees with its assets, wheels more than 2 cm off the profile's contact points, not exactly one driver module, damage visuals that reference missing nodes …</li>
+<li><code>todo</code> lines are steps not yet done. <code>not registered in …SharedNestBuild.asset</code> only concerns aircraft built into the client; a mod aircraft goes through the mod build pipeline (section 12), so ignore that line.</li>
+<li>The other lines are facts: whether the realistic data loads (<code>AeroLib Load = 1</code>), the parked attitude, the wheel-fit offset, the module count.</li>
+</ul>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Pack&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 600
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok packed&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Thumbnail&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok thumbnail&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<ul>
+<li>Pack validates first and refuses on any ISSUE. It bakes the hitbox, the realistic flight chunk colliders and the model into <code>&lt;assetGuid&gt;_pre.prefab</code>, and writes shared materials and meshes to <code>Assets/Cooked/SharedMaterials</code> and <code>Assets/Cooked/SharedMesh</code>.</li>
+<li>Pack checks the ground clearance of every collision part in the parked attitude and fails when one sits too low. The log lists each part's clearance; the example's lowest is <code>Tail1 0.41</code> (metres).</li>
+<li>Thumbnail renders the list picture <code>&lt;vehicle name&gt;_DynamicsData.png</code> in a temporary scene and reopens your scene afterwards.</li>
+</ul>
+<h2 id="12-put-it-in-a-mod-package-and-fly-it">12. Put it in a mod package and fly it</h2>
+<ol>
+<li>Create the mod package as in section 10 of <a href="vehicle-basics.html#create-mod-package-%E6%89%93%E5%8C%85%E6%A8%A1%E7%BB%84">Build your first tank</a>, drag the <strong>VehicleInfo</strong> of <code>Tutorial-BF-109F-2</code> into the pipeline's <strong>Linked Objects</strong>, pick the platform, build and package.</li>
+<li>Test in the SDK first: select <strong>FlightData</strong> and click <strong>试驾载具 - Drive Vehicle In Editor</strong>, or <strong>重打包资源并试驾载具 - Repack &amp; Drive Vehicle In Editor</strong> after changing parameters.</li>
+<li>Arcade flight: the aircraft spawns, takes off, retracts and extends the gear, fires and can be shot down.</li>
+<li>Realistic flight: set <strong>Aircraft Flight Model</strong> to <strong>Realistic</strong> in the mode settings. Parked on the ground, the pitch should be close to the parked pitch Hooks printed (12.99° in the example), with all three wheels down and the airframe clear of the ground. Then try taxiing, braking, take-off, gear retraction, landing, and the looks of damaged and broken-off parts.</li>
+</ol>
+<p>After changing the model, the material table or the spec, rebuild from the matching step, then Validate and Pack. After changing only the profile, run Profile and Pack again.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code> / <code>stage</code>: <code>source file missing</code></td>
+<td>The source paths in the spec; relative paths resolve from the spec file's folder</td>
+</tr>
+<tr>
+<td><code>plan-build</code> refuses: <code>node … not in …</code> / <code>not unique</code></td>
+<td>Node name case, and duplicate node names in the model</td>
+</tr>
+<tr>
+<td><code>WARN gear …: hook misses</code></td>
+<td><code>deployed</code> / <code>retracted</code> swapped, wrong <code>rest</code>, an angle with the wrong sign, or a door without <code>axis</code></td>
+</tr>
+<tr>
+<td><code>WARN surface …: no local axis</code></td>
+<td>The surface node's pivot or rotation is not on the hinge; fix the model</td>
+</tr>
+<tr>
+<td>Pink or missing materials</td>
+<td>The material table lacks the row, or <code>name</code> differs from the FBX material name</td>
+</tr>
+<tr>
+<td><code>WheelColliders are … m off …</code></td>
+<td><code>wheels.hook</code> is not the extended contact point, or <code>frame</code> does not match the points' space</td>
+</tr>
+<tr>
+<td>Profile: <code>… is &quot;realistic-aircraft/…&quot;; this reader takes …</code></td>
+<td>The profile's <code>schema</code> is not the current version; use the one the error names</td>
+</tr>
+<tr>
+<td><code>the profile assets differ from …/Profile.json</code></td>
+<td><code>Profile.json</code> changed and Profile was not run again</td>
+</tr>
+<tr>
+<td><code>ISSUE …: … has its renderer off, showing it shows nothing</code></td>
+<td>A hidden node you added to the damage visuals has its Mesh Renderer off (section 10)</td>
+</tr>
+<tr>
+<td>Realistic spawn floats, sinks or tips over</td>
+<td>Compare with the parked attitude from Hooks; check the profile's contact points and <code>contacts</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/en/mod/aircraft-import.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

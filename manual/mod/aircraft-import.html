@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>从零导入一架飞机：模型、数据与导入 | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="从零导入一架飞机：模型、数据与导入 | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/aircraft-import/zh-CN.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../tools/tutorials.css">
+<h1 id="从零导入一架飞机模型数据与导入">从零导入一架飞机：模型、数据与导入</h1>
+<p><strong>中文</strong> | <a href="../en/mod/aircraft-import.html">English</a></p>
+<p>在仓库根目录运行以下命令，用本机 Unity MCP 回放本页示例。 命令也会重拍两种语言的配图。</p>
+<pre><code class="lang-sh">python Docs/Manual/manual/tools/tutorials.py run aircraft-import --capture
+</code></pre>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<p>准备教学样例。<code>${变量}</code> 由配方提供。</p>
+<pre><code class="lang-json">{
+  &quot;variables&quot;: {
+    &quot;demo&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2&quot;,
+    &quot;short&quot;: &quot;Tutorial-BF-109F-2&quot;,
+    &quot;importManifest&quot;: &quot;${demo}/${short}.import.manifest.json&quot;,
+    &quot;buildManifest&quot;: &quot;${demo}/${short}.build.manifest.json&quot;,
+    &quot;artPrefab&quot;: &quot;${demo}/Art/BF-109F-2.prefab&quot;
+  },
+  &quot;calls&quot;: [
+    {
+      &quot;tool&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;path&quot;: &quot;asset:${demo}/${short}.asset/vehicleName&quot;
+      },
+      &quot;expect&quot;: {
+        &quot;contains&quot;: &quot;Tutorial-BF-109F-2&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+</details>
+<p>本教程把一架飞机从建模软件里的模型做成游戏载具：准备模型和材质表，写规格文件，按需要写拟真飞行数据，再用导入工具生成全部资产、校验、打包和试飞。示例把 Bf 109 F-2 当作普通建模来源（<code>generic</code>）导入，载具名 <code>Tutorial-BF-109F-2</code>，目录 <code>Assets/_TutorialAircraft/BF-109F-2</code>。你的飞机按同样的步骤换成自己的名字和目录。</p>
+<p>导入工具的分工：</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>在哪里运行</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aircraft.py</code> 在导入工具包的 <code>Tools~</code> 目录，下文写作 <code>aircraft.py</code>，命令都在 SDK 工程根目录运行，并用 <code>--project</code> 指向工程。编辑器动作由 SDK 编辑器自带的调试服务器执行（GM 窗口的 <strong># MCP Agent 调试服务器</strong>，默认端口 19840），通过 MCP 客户端调用 <code>editor_run</code>，例如：</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-text">editor_run(id=&quot;AircraftImport&quot;, action=&quot;Validate&quot;, params={&quot;manifest&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.build.manifest.json&quot;})
+</code></pre>
+<p>每次调用都要带全参数，上一次的参数不会保留。下文每个编辑器步骤后面的折叠块里是示例用到的完整调用。</p>
+<h2 id="1-两种飞行模型决定要准备什么">1. 两种飞行模型，决定要准备什么</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>需要准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>街机飞行和模块伤害</td>
+<td>模型、贴图、材质表、规格文件</td>
+</tr>
+<tr>
+<td>拟真飞行</td>
+<td>另外再写一份拟真档案 <code>Data/Profile.json</code>（第 5 节）</td>
+</tr>
+</tbody>
+</table>
+<p>没有拟真档案的飞机只能街机飞行；房间选拟真时它会退回街机，并在日志里写明原因。先把街机飞机做通，再补拟真档案，两者用同一套资产。</p>
+<h2 id="2-在建模软件里准备模型">2. 在建模软件里准备模型</h2>
+<p>模型导出成 FBX，交给导入工具前检查下面几项。</p>
+<p><strong>坐标与尺度</strong></p>
+<ul>
+<li>单位用米。导出后在 Unity 里 +Z 朝前、+Y 朝上、+X 朝右，轴向问题见 <a href="blender-axis-fix.html">Blender 轴向修正</a>。</li>
+<li>模型只有一个根节点。原点放在飞机的参考点（重心附近），飞机的所有挂点、起落架点都相对它量。</li>
+</ul>
+<p><strong>层级与命名</strong></p>
+<ul>
+<li>节点名在整个模型里唯一，重名会让构建直接失败。</li>
+<li>会受损的部件按部件槽命名并加 <code>_D0</code> 后缀。槽名有：<code>CF</code>（机身）、<code>Tail1</code>/<code>Tail2</code>、<code>Keel1</code>/<code>Keel2</code>、<code>Rudder1</code>/<code>Rudder2</code>、<code>StabL</code>/<code>StabR</code>、<code>VatorL</code>/<code>VatorR</code>、<code>WingLIn</code>/<code>WingLMid</code>/<code>WingLOut</code>、<code>WingRIn</code>/<code>WingRMid</code>/<code>WingROut</code>、<code>AroneL</code>/<code>AroneR</code>、<code>Flap01</code>–<code>Flap04</code>、<code>FlapR</code>、<code>Engine1</code>–<code>Engine4</code>、<code>Tank1</code>–<code>Tank4</code>、<code>Oil</code>、<code>Nose</code>、<code>GearL2</code>/<code>GearR2</code>/<code>GearC2</code>、<code>Turret1B</code>–<code>Turret6B</code>。不在表里的名字（例如 <code>Cockpit_D0</code>、<code>Pilot1_D0</code>）也可以用，它们只参与游戏自己的模块伤害。</li>
+<li>副翼、升降舵、方向舵、襟翼各是独立节点，枢轴放在铰链线上，节点自己的某根局部轴和铰链方向相差 45° 以内。</li>
+<li>起落架：<code>Gear&lt;L|R|C&gt;2_D0</code> 是腿，<code>Gear&lt;L|R|C&gt;3_D0</code> 是支柱或盖板，<code>Gear&lt;L|R|C&gt;1_D0</code> 是轮子，枢轴放在转轴上。</li>
+<li>螺旋桨：<code>Prop&lt;n&gt;_D0</code> 是静止的桨，同时是桨毂转轴；<code>PropRot&lt;n&gt;_D0</code> 是高速旋转时显示的桨盘。</li>
+</ul>
+<p><strong>受损外观与碰撞片段</strong></p>
+<ul>
+<li><code>_D0</code> 是完好外观，<code>_D1</code>、<code>_D2</code>、<code>_D3</code> 是逐级受损的外观，<code>&lt;槽名&gt;_CAP</code> 是部件断开后的断面盖。这些节点照常导出，在材质表里列为隐藏（第 3 节），构建按这些名字生成损伤外观（第 10 节）。</li>
+<li>每个要做伤害模块的部件下面放碰撞片段，命名 <code>&lt;部件名&gt;__col_&lt;n&gt;</code>。每片都是凸的、封闭的，一个部件的片段合计不超过 255 个三角形。构建把它们合成伤害盒和拟真飞行的碰撞体。</li>
+<li>起落架可以按放下或收起的姿态建模，规格里用 <code>gear.rest</code> 说明（第 6 节）。</li>
+</ul>
+<p>示例的层级（节选）：</p>
+<pre><code class="lang-text">BF-109F-2
+└── CF_D0                      机身
+    ├── CF_D0__col_1 …         碰撞片段
+    ├── WingLIn_D0
+    │   ├── GearL3_D0          左起落架支柱
+    │   │   └── GearL2_D0      左起落架腿
+    │   │       └── GearL1_D0  左轮
+    │   └── WingLMid_D0
+    │       ├── WingLOut_D0    左外翼
+    │       │   ├── AroneL_D0  左副翼
+    │       │   ├── WingLOut_D1 / _D2 / _D3
+    │       │   └── WingLOut_D0__col_1 …
+    │       └── WingLOut_CAP   断面盖
+    ├── Engine1_D0
+    │   └── Prop1_D0 / PropRot1_D0
+    └── Tail1_D0
+        └── GearC3_D0 …
+</code></pre>
+<h2 id="3-写材质表">3. 写材质表</h2>
+<p>在源目录放一份 <code>&lt;模型名&gt;.model.json</code>，FBX 里每个材质一行，<code>name</code> 必须和 FBX 里的材质名完全一致：</p>
+<pre><code class="lang-json">{
+  &quot;materials&quot;: [
+    { &quot;name&quot;: &quot;Airframe&quot;, &quot;texture&quot;: &quot;Textures/Airframe.png&quot;,
+      &quot;normal&quot;: &quot;Textures/Airframe_Normal.png&quot;, &quot;mask&quot;: &quot;Textures/Airframe_Mask.png&quot;,
+      &quot;wrap&quot;: [&quot;clamp&quot;, &quot;clamp&quot;], &quot;alphaMode&quot;: &quot;OPAQUE&quot;, &quot;baseColorFactor&quot;: [1, 1, 1, 1] },
+    { &quot;name&quot;: &quot;GlassCanopy&quot;, &quot;texture&quot;: &quot;Textures/Transparency.png&quot;,
+      &quot;wrap&quot;: [&quot;clamp&quot;, &quot;clamp&quot;], &quot;alphaMode&quot;: &quot;BLEND&quot;, &quot;baseColorFactor&quot;: [1, 1, 1, 1] }
+  ],
+  &quot;hidden&quot;: [&quot;CF_D1&quot;, &quot;CF_D2&quot;, &quot;CF_D3&quot;, &quot;WingLOut_D1&quot;, &quot;WingLOut_CAP&quot;, &quot;PropRot1_D0&quot;]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texture</code></td>
+<td>基本色贴图，路径相对于载具目录的 <code>Art/</code>，贴图都放在源目录的 <code>Textures/</code> 里，所以写 <code>Textures/&lt;文件名&gt;.png</code></td>
+</tr>
+<tr>
+<td><code>normal</code>、<code>mask</code></td>
+<td>可选。法线图用 OpenGL 方向（+Y），遮罩图 R 是金属度、G 是环境光遮蔽、A 是光滑度</td>
+</tr>
+<tr>
+<td><code>wrap</code></td>
+<td>两个方向各写 <code>repeat</code> 或 <code>clamp</code></td>
+</tr>
+<tr>
+<td><code>alphaMode</code></td>
+<td><code>OPAQUE</code>、<code>MASK</code> 或 <code>BLEND</code>。后两种进透明层，透明度取 <code>baseColorFactor</code> 的第 4 个数</td>
+</tr>
+<tr>
+<td><code>smoothness</code></td>
+<td>可选，透明材质的光滑度；不写时名字以 <code>Glass</code> 开头的用 0.8，其余用 0.2</td>
+</tr>
+<tr>
+<td><code>hidden</code></td>
+<td>初始隐藏的节点：受损外观、断面盖、旋转桨盘</td>
+</tr>
+</tbody>
+</table>
+<p>材质表外的材质不允许出现（Unity 里显示为粉色），校验会拦下。</p>
+<h2 id="4-写规格头部检查并复制源文件">4. 写规格头部，检查并复制源文件</h2>
+<p>源文件放在工程外的一个目录：FBX、<code>Textures/</code>、材质表和规格文件 <code>&lt;载具名&gt;.aircraft.json</code>。规格先只写头部：</p>
+<pre><code class="lang-json">{
+  &quot;schema&quot;: 1,
+  &quot;vehicleName&quot;: &quot;Tutorial-BF-109F-2&quot;,
+  &quot;folder&quot;: &quot;Assets/_TutorialAircraft/BF-109F-2&quot;,
+  &quot;source&quot;: {
+    &quot;kind&quot;: &quot;generic&quot;,
+    &quot;model&quot;: &quot;D:/MyAircraft/BF-109F-2/BF-109F-2.fbx&quot;,
+    &quot;textures&quot;: &quot;D:/MyAircraft/BF-109F-2/Textures&quot;,
+    &quot;modelInfo&quot;: &quot;D:/MyAircraft/BF-109F-2/BF-109F-2.model.json&quot;
+  },
+  &quot;frame&quot;: &quot;unity&quot;
+}
+</code></pre>
+<ul>
+<li><code>vehicleName</code> 不能和任何已有载具重名。<code>folder</code> 是工程里的载具目录。</li>
+<li><code>frame: &quot;unity&quot;</code> 表示规格里的点都用模型根节点的局部坐标（米，+Z 前、+Y 上、+X 右）。</li>
+<li>拼错或多出的键会直接报错。</li>
+</ul>
+<pre><code class="lang-powershell">python aircraft.py check D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p><code>check</code> 只读，列出每个文件是 <code>new</code>、<code>same</code> 还是 <code>differs</code>，并报出规格还缺什么；源文件缺失必须先补。<code>stage</code> 把模型、贴图、材质表复制进 <code>Art/</code>，已有且内容不同的文件默认保留，要换成新导出时加 <code>--overwrite</code>，<code>.meta</code> 和 GUID 不变。之后把规格复制到载具目录（<code>Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json</code>），以后都用这份，并回到 Unity 让它导入新文件。</p>
+<h2 id="5-写拟真档案拟真飞机才需要">5. 写拟真档案（拟真飞机才需要）</h2>
+<p>在载具目录写 <code>Data/Profile.json</code>。它是拟真飞行的全部数据，编辑器把它原样写成资产，游戏运行时读资产。示例的数值来自已有的 Bf 109 F-2 数据，你的飞机按同样结构写自己的数值。</p>
+<pre><code class="lang-json">{
+  &quot;schema&quot;: &quot;realistic-aircraft/7&quot;,
+  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;, &quot;datasetVersion&quot;: &quot;&quot;,
+              &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
+                               &quot;contactTable&quot;: &quot;&quot;, &quot;cockpitTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
+              &quot;importer&quot;: &quot;hand-written&quot; },
+  &quot;airframe&quot;:    { &quot;polar&quot;: {}, &quot;mass&quot;: {}, &quot;geometry&quot;: {}, &quot;surfaces&quot;: {}, &quot;drag&quot;: {}, &quot;controlResponse&quot;: {},
+                   &quot;performance&quot;: {}, &quot;capabilities&quot;: {}, &quot;reference&quot;: {}, &quot;damage&quot;: {} },
+  &quot;powerplant&quot;:  { &quot;fuelLoadKg&quot;: 300, &quot;boostFluidLoadKg&quot;: 0, &quot;engines&quot;: [ { &quot;mount&quot;: {}, &quot;engine&quot;: {}, &quot;propeller&quot;: {} } ] },
+  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {} },
+  &quot;contacts&quot;:    { &quot;wheelPoints&quot;: [], &quot;airframePoints&quot;: [], &quot;propellerTips&quot;: [], &quot;parts&quot;: [],
+                   &quot;cockpitNode&quot;: &quot;Cockpit_D0&quot;, &quot;legCollisionParents&quot;: [] },
+  &quot;cockpit&quot;:     { &quot;flapPositions&quot;: 3 }
+}
+</code></pre>
+<p>上面只列出块的层次，实际文件里每个块的字段一个都不能少。</p>
+<ul>
+<li><code>schema</code> 写 SDK 当前的档案版本。版本不对时，第 9 节的 Profile 会报出它要的版本。</li>
+<li><code>source.kind</code> 写 <code>generic</code>，<code>inputHashes</code> 留空串。</li>
+<li>数值用机体轴：x 向前、y 向左、z 向上，单位米。字段名的后缀就是单位（<code>Kg</code>、<code>Mps</code>、<code>Deg</code>、<code>M2</code>……）。</li>
+<li>用不到的数写 0，但键要留着。可以留 0 的有翼展（飞控按 10 m 处理）、<code>reference.standingHeightM</code> 和 <code>standingPitchDeg</code>（装载时按接地点量出）。</li>
+<li><code>landingGear</code> 的每条腿有一张 <code>wheelContactPath</code>：起落架从收起到放下的 17 个轮胎接地点，第一项是收起位置，最后一项是放下位置。固定起落架 17 项写成相同的点。</li>
+<li><code>contacts</code> 说明接触点和碰撞部件属于模型的哪个节点：<code>parts</code> 每个碰撞部件一项（部件名、用途 <code>Airframe</code> / <code>Internal</code> / <code>Leg</code>、模型节点、包围盒），<code>wheelPoints</code>、<code>airframePoints</code> 和 <code>propellerTips</code> 指向模型节点和发动机。</li>
+<li>每个字段的含义可以在第 9 节生成的资产 Inspector 上看到，那里的标签就是字段说明。</li>
+</ul>
+<p>写好档案后，让编辑器读出三条腿的接地点和停机姿态：</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Hooks&quot;,
+      &quot;params&quot;: {
+        &quot;folder&quot;: &quot;${demo}&quot;
+      }
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;rest pose on the deployed points&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-text">L: deployed [0.7712651, 1.047472, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
+R: deployed [0.7712651, -1.047472, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
+C: deployed [-5.20217, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
+rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
+</code></pre>
+<p>打印的是机体轴。规格用 <code>frame: &quot;unity&quot;</code> 时换算成 <code>(-y, z, x)</code>，例如左腿放下点 <code>[0.771, 1.047, -1.723]</code> 写成 <code>[-1.047, -1.723, 0.771]</code>。停机俯仰和重心高度留着，试飞时对照。只做街机飞机时跳过本节，起落架点在模型里自己量（第 6 节）。</p>
+<h2 id="6-写规格主体">6. 写规格主体</h2>
+<p>头部之后补上主体。每一部分的写法：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>写什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inactive</code></td>
+<td>保存为未激活、由游戏在运行时显示的节点，通常是旋转桨盘 <code>PropRot1_D0</code></td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>挂点，<code>{name, at}</code>，在美术预制体下生成空节点，用作开火点</td>
+</tr>
+<tr>
+<td><code>gear</code></td>
+<td>起落架收放：<code>seconds</code> 收放时长，<code>rest</code> 模型的绑定姿态（<code>up</code> 或 <code>down</code>），每条腿的轮子、两端接地点和要转动的节点</td>
+</tr>
+<tr>
+<td><code>surfaces</code></td>
+<td>舵面：节点、分组（<code>WingCenter</code> 襟翼、<code>WingOuter</code> 副翼、<code>HStab</code> 升降舵、<code>VStab</code> 方向舵）、最大偏角 <code>max</code>（度）、正输入时后缘方向 <code>te</code></td>
+</tr>
+<tr>
+<td><code>wings</code>、<code>fuselage</code>、<code>cg</code></td>
+<td>街机气动用的盒子和重心位置，模型根局部坐标</td>
+</tr>
+<tr>
+<td><code>engines</code></td>
+<td>桨毂节点 <code>pivot</code>、旋转桨盘 <code>fastProp</code>、发动机声音资产、推力曲线 <code>[[节, 推力比例]…]</code>、发动机字段</td>
+</tr>
+<tr>
+<td><code>wheels</code></td>
+<td>每个轮子：<code>hook</code> 放下的接地点，半径、悬挂行程、弹簧、阻尼、质量、刹车、显示节点</td>
+</tr>
+<tr>
+<td><code>modules</code>、<code>extraModules</code>、<code>hitPoints</code></td>
+<td>伤害模块：每个部件一项，类型和血量；没有碰撞片段的内部件（例如油箱）写进 <code>extraModules</code>；<code>hitPoints</code> 是伤害盒总血量</td>
+</tr>
+<tr>
+<td><code>bullets</code>、<code>weapons</code></td>
+<td>子弹数据和武器：口径、初速、伤害、穿深，武器的开火点、弹量、射速</td>
+</tr>
+<tr>
+<td><code>arcade</code>、<code>cacheData</code>、<code>info</code>、<code>flightData</code></td>
+<td>街机飞行参数（FlightTextData 字段）、相机和机器人参考点、载具信息（VehicleInfo 字段）、FlightData 字段</td>
+</tr>
+</tbody>
+</table>
+<p>示例中的几段（单位：米、度、秒）：</p>
+<pre><code class="lang-json">&quot;inactive&quot;: [&quot;PropRot1_D0&quot;],
+&quot;points&quot;: [ { &quot;name&quot;: &quot;MG151&quot;, &quot;at&quot;: [0.0003, 0.0054, 2.8971] } ],
+&quot;gear&quot;: {
+  &quot;seconds&quot;: 4.0, &quot;rest&quot;: &quot;up&quot;,
+  &quot;legs&quot;: [
+    { &quot;leg&quot;: &quot;L&quot;, &quot;wheel&quot;: &quot;GearL1_D0&quot;,
+      &quot;deployed&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;retracted&quot;: [-1.885, -0.289, -0.018],
+      &quot;chunks&quot;: [ { &quot;chunk&quot;: &quot;GearL3_D0&quot;, &quot;angle&quot;: -77.5 }, { &quot;chunk&quot;: &quot;GearL2_D0&quot;, &quot;angle&quot;: -33.5 } ],
+      &quot;ease&quot;: &quot;cosine&quot;, &quot;window&quot;: [0, 0.8] }
+  ]
+},
+&quot;surfaces&quot;: [ { &quot;name&quot;: &quot;Aileron-L&quot;, &quot;chunk&quot;: &quot;AroneL_D0&quot;, &quot;group&quot;: &quot;WingOuter&quot;, &quot;max&quot;: 30, &quot;te&quot;: &quot;down&quot; } ],
+&quot;wheels&quot;: [ { &quot;name&quot;: &quot;wheel-L&quot;, &quot;hook&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;radius&quot;: 0.327,
+              &quot;suspension&quot;: 0.15, &quot;spring&quot;: 27000, &quot;damper&quot;: 3500, &quot;mass&quot;: 20, &quot;brake&quot;: 8000, &quot;visual&quot;: &quot;GearL1_D0&quot; } ],
+&quot;modules&quot;: [
+  { &quot;chunk&quot;: &quot;CF_D0&quot;, &quot;type&quot;: &quot;MainStructure&quot;, &quot;hp&quot;: 120 },
+  { &quot;chunk&quot;: &quot;Engine1_D0&quot;, &quot;type&quot;: &quot;Engine&quot;, &quot;hp&quot;: 45, &quot;armor&quot;: 8, &quot;engine&quot;: 0 },
+  { &quot;chunk&quot;: &quot;Pilot1_D0&quot;, &quot;type&quot;: &quot;Crew&quot;, &quot;hp&quot;: 30, &quot;driver&quot;: true, &quot;shell&quot;: false }
+]
+</code></pre>
+<ul>
+<li><strong>起落架</strong>：<code>deployed</code> 和 <code>retracted</code> 是轮子接地点在放下和收起两端的位置。<code>chunks[].angle</code> 是节点从模型的绑定姿态转到另一端的角度，<code>window</code> 是这条腿在放下过程中运动的区间（0 收起，1 放下）。转轴由构建自动搜索；不在轮子链上的节点（舱门、盖板）要写 <code>axis</code>。</li>
+<li><strong>舵面方向 <code>te</code></strong>：正向滚转时右副翼 <code>up</code>、左副翼 <code>down</code>；推杆时升降舵 <code>down</code>；右舵时方向舵 <code>right</code>；襟翼 <code>down</code>。</li>
+<li><strong>轮子</strong>：<code>hook</code> 写放下的接地点，拟真飞行时它和档案里的接地点相差不能超过 2 cm。</li>
+<li><strong>模块</strong>：<code>type</code> 取模块类型（<code>MainStructure</code>、<code>WingSurface</code>、<code>SurfaceControlRope</code>、<code>Engine</code>、<code>HeatSink</code>、<code>OilPipline</code>、<code>Crew</code>、<code>DriverControl</code>、<code>WheelOrTrack</code>……）。恰好一个模块写 <code>driver: true</code>，否则第一次命中就会被判击落。座舱、驾驶员、散热器这类内部件写 <code>shell: false</code>。<code>engine</code> 是发动机序号。</li>
+<li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>），<code>assetGuid</code> 留空，首次构建时自动生成，发布后不要再改。</li>
+</ul>
+<p>写完再跑一次 <code>check</code>，它会列出主体里还有哪些问题挡着构建。</p>
+<h2 id="7-生成资产">7. 生成资产</h2>
+<p>构建分两步，中间要先读一次模型节点树：</p>
+<pre><code class="lang-powershell">python aircraft.py plan-import Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p>在编辑器里执行导入清单，它设置贴图和模型的导入方式，生成材质和透明层参数：</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftBuild&quot;,
+      &quot;action&quot;: &quot;Apply&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${importManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok applied&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-powershell">python aircraft.py inspect-args Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project .
+</code></pre>
+<p>把打印出的参数加上 <code>&quot;out&quot;: &quot;&lt;工程外的路径&gt;/inspect.json&quot;</code>，执行 <code>editor_run(id=&quot;AircraftInspect&quot;, action=&quot;Model&quot;, params=…)</code>，再生成构建清单：</p>
+<pre><code class="lang-powershell">python aircraft.py plan-build Assets/_TutorialAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.json --project . --inspect &lt;工程外的路径&gt;/inspect.json
+</code></pre>
+<p>逐行读 <code>plan-build</code> 的输出：</p>
+<pre><code class="lang-text">gear L: deployed hook error 0.001 m, axes -x -z, retracted 0.0000
+wheel GearC1_D0: render centre (0.000, -0.187, -5.201), hook + radius (0.000, -0.185, -5.202), off 0.003 m
+hitbox: 19 shells, 24 modules
+surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
+</code></pre>
+<ul>
+<li><code>gear</code> 行的挂点误差应在毫米级，超过 1 cm 会打 WARN：多半是两端的点写反、<code>rest</code> 不对、角度符号反了，或者舱门没写 <code>axis</code>。</li>
+<li><code>surface</code> 行的 <code>alignment</code> 应接近 1。打 WARN 说明舵面节点的枢轴没对准铰链，要改模型。</li>
+<li><code>wheel</code> 行的 <code>off</code> 是轮子渲染中心到“接地点加半径”的距离，几厘米以内。</li>
+<li><code>hitbox</code> 的外壳数和模块数要和规格对得上。每一行 WARN 都要处理掉。</li>
+</ul>
+<p>执行构建清单，生成美术预制体、起落架动画、伤害盒、气动预制体、子弹和数据资产：</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftBuild&quot;,
+      &quot;action&quot;: &quot;Apply&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;hitbox: 19 shells, 24 modules&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p>生成的资产不要手改。改了规格就重新 <code>plan-build</code> 再执行，改了模型或材质表从 <code>plan-import</code> 重做。每次重建都保留资产的 GUID。</p>
+<h2 id="8-在-inspector-里检查生成的资产">8. 在 Inspector 里检查生成的资产</h2>
+<p>选中 <code>Tutorial-BF-109F-2_FlightData</code>。三个引用都由构建填好，下方是打包和试驾按钮：</p>
+<p><img src="imgs/aircraft-import-flight-data.zh-CN.png" alt="FlightData：气动预制体、飞行参数和伤害盒都由构建生成"></p>
+<p><strong>FlightTextData</strong> 里是街机参数和武器，<strong>拟真飞机数据</strong> 一栏指向第 9 节生成的档案资产：</p>
+<p><img src="imgs/aircraft-import-flight-text.zh-CN.png" alt="FlightTextData：拟真档案引用和街机参数"></p>
+<p><strong>VehicleInfo</strong> 里的显示名、等级、国家和出生方式都来自规格的 <code>info</code>：</p>
+<p><img src="imgs/aircraft-import-vehicle-info.zh-CN.png" alt="VehicleInfo：显示名、等级、国家和出生方式"></p>
+<p>在这里调好的数要写回规格（<code>arcade</code>、<code>info</code>、<code>flightData</code>），下一次构建会按规格重写这些资产。</p>
+<h2 id="9-把拟真档案写成资产">9. 把拟真档案写成资产</h2>
+<p>拟真飞机执行 Profile，它把 <code>Data/Profile.json</code> 写成五个资产，写完从磁盘读回，和 JSON 逐值比较：</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Profile&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;profile assets read back&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<pre><code class="lang-text">ok Tutorial-BF-109F-2: profile assets read back, 866 values identical to Assets/_TutorialAircraft/BF-109F-2/Data/Profile.json
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Profile.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_FlightModel.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Contacts.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Engine.asset
+  Assets/_TutorialAircraft/BF-109F-2/Data/BF-109F-2_Propeller.asset
+</code></pre>
+<p>档案资产记录来源，并引用飞行模型和接触表：</p>
+<p><img src="imgs/aircraft-import-profile.zh-CN.png" alt="拟真档案资产：来源写 generic，引用飞行模型和接触表"></p>
+<p>飞行模型资产按块展开。每条起落架腿都要有 17 个轮胎接地点：</p>
+<p><img src="imgs/aircraft-import-flight-model.zh-CN.png" alt="飞行模型资产：每条起落架腿 17 个轮胎接地点"></p>
+<p>改拟真数值时改 <code>Data/Profile.json</code>，再执行一次 Profile。资产和 JSON 不一致时，校验不会通过。</p>
+<h2 id="10-损伤外观">10. 损伤外观</h2>
+<p>部件受损时换外观、断开时掉落残骸，由美术预制体根节点上的 <strong>Vehicle Damage Visual Mono</strong> 组件决定。构建按第 2 节的节点命名生成它，任何来源的模型都一样：</p>
+<ul>
+<li>部件槽模块在 Slight、Middle 时显示 <code>_D1</code>，Critical 时显示 <code>_D2</code>，Serious 和 Destroyed 时显示 <code>_D3</code>；缺哪一级就用比它低的最高一级。换外观时只关 <code>_D0</code> 自己的渲染，挂在它下面的部件照常显示。</li>
+<li>不是部件槽的模块（例如驾驶员）只在 Destroyed 时换成最高一级受损外观。</li>
+<li>除机身 <code>CF</code> 外，部件槽模块断开（<strong>Cut Signal</strong>）时隐藏 <code>_D0</code>，显示 <code>&lt;槽名&gt;_CAP</code>，并把 <code>_D0</code> 掉成一块残骸。残骸的质量按这个部件的碰撞片段体积占全机的比例分配，碰撞体用 <strong>Subtree Convex</strong>。</li>
+<li>会被显示的隐藏节点，构建会打开它们的渲染器，节点本身仍未激活。</li>
+</ul>
+<p><code>plan-build</code> 的输出列出生成结果，示例是：</p>
+<pre><code class="lang-text">damage visuals: 22 module(s), 18 with states, 20 cut (10 with a cap), 0 kept from the last build, 46 hidden renderer(s) switched on for showing
+</code></pre>
+<p><img src="imgs/aircraft-import-damage-visual.zh-CN.png" alt="构建按节点命名生成的损伤外观：尾段断开时隐藏、显示断面盖并掉落残骸"></p>
+<p>要在生成结果上手工调整（加特效、改断开时机、多显示一个盖子），在 Inspector 里改那一项并勾选 <strong>重新生成时保留</strong>，下次构建会原样带过来；<strong>残骸特效</strong>、<strong>同时存在的残骸上限</strong> 和 <strong>残骸静止多久后消失</strong> 也会保留。手工让一个隐藏节点显示时，要自己勾选它的 <strong>Mesh Renderer</strong>，节点本身保持未激活。组件底部的 <strong>校验</strong> 可以拖入伤害盒预制体，核对模块名。</p>
+<h2 id="11-校验打包和缩略图">11. 校验、打包和缩略图</h2>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Validate&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;validation passed&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p>示例的输出（节选）：</p>
+<pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
+  todo  not packed: run Pack (…_pre.prefab)
+  todo  no thumbnail: run Thumbnail
+  profile generic BF-109F-2 schema 7, engines 1, parts 23, airframe contact points 20
+  AeroLib Load = 1 from the profile assets, airframe contact points 20
+  rest pose: pitch 12.99 deg, CG height 1.506 m
+  wheel-fit offset (0.0000, 0.0000, 0.0000)
+  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
+</code></pre>
+<ul>
+<li><code>ISSUE</code> 行会阻止打包，逐条修好再校验：缺资产、表外材质、档案和资产不一致、轮子偏离档案接地点 2 cm 以上、驾驶员模块不是恰好一个、损伤外观引用了缺失的节点……</li>
+<li><code>todo</code> 行是还没做的步骤。<code>not registered in …SharedNestBuild.asset</code> 只针对客户端内置载具，模组飞机通过模组构建管线打包（第 12 节），这一行可以不管。</li>
+<li>其余是事实行：拟真数据能否装载（<code>AeroLib Load = 1</code>）、停机姿态、轮子拟合偏移、模块数。</li>
+</ul>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Pack&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 600
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok packed&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;editor_run&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;AircraftImport&quot;,
+      &quot;action&quot;: &quot;Thumbnail&quot;,
+      &quot;params&quot;: {
+        &quot;manifest&quot;: &quot;${buildManifest}&quot;
+      },
+      &quot;timeoutSeconds&quot;: 300
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;ok thumbnail&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<ul>
+<li>Pack 先跑一遍校验，有 ISSUE 就拒绝。它把伤害盒、拟真飞行的分块碰撞体和模型烘焙进 <code>&lt;assetGuid&gt;_pre.prefab</code>，共享材质和网格写到 <code>Assets/Cooked/SharedMaterials</code>、<code>Assets/Cooked/SharedMesh</code>。</li>
+<li>Pack 会按停机姿态检查每个碰撞部件的离地高度，太贴地会失败。日志列出每个部件的离地高度，示例最低是 <code>Tail1 0.41</code>（米）。</li>
+<li>Thumbnail 在临时场景里渲染列表用的缩略图 <code>&lt;载具名&gt;_DynamicsData.png</code>，完成后回到原来的场景。</li>
+</ul>
+<h2 id="12-打进模组包并试飞">12. 打进模组包并试飞</h2>
+<ol>
+<li>按<a href="vehicle-basics.html#create-mod-package-%E6%89%93%E5%8C%85%E6%A8%A1%E7%BB%84">从零制作你的第一辆坦克</a>的第 10 节创建模组包，把 <code>Tutorial-BF-109F-2</code> 的 <strong>VehicleInfo</strong> 拖进构建管线的 <strong>Linked Objects</strong>，选平台、构建、打包。</li>
+<li>先在 SDK 里试驾：选中 <strong>FlightData</strong>，点 <strong>试驾载具 - Drive Vehicle In Editor</strong>，或者改完参数后点 <strong>重打包资源并试驾载具</strong>。</li>
+<li>街机飞行：飞机能出生、起飞、收放起落架、开火，能被击落。</li>
+<li>拟真飞行：在模式设置里把 <strong>飞机气动模型</strong> 设成 <strong>拟真</strong>。飞机停在地面时的俯仰应接近 Hooks 打印的停机俯仰（示例 12.99°），三个轮子着地、机身不碰地。再试滑行、刹车、起飞、收放起落架、着陆，以及部件受损后的外观和断开。</li>
+</ol>
+<p>改了模型、材质表或规格，从对应的步骤重新构建，再 Validate、Pack。改了档案只要重新执行 Profile 和 Pack。</p>
+<h2 id="常见问题">常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code> / <code>stage</code>：<code>source file missing</code></td>
+<td>规格里的源路径；相对路径按规格文件所在目录解析</td>
+</tr>
+<tr>
+<td><code>plan-build</code> 拒绝：<code>node … not in …</code> / <code>not unique</code></td>
+<td>节点名大小写，模型里是否有重名节点</td>
+</tr>
+<tr>
+<td><code>WARN gear …: hook misses</code></td>
+<td><code>deployed</code> / <code>retracted</code> 写反、<code>rest</code> 不对、角度符号反了，或舱门没写 <code>axis</code></td>
+</tr>
+<tr>
+<td><code>WARN surface …: no local axis</code></td>
+<td>舵面节点的枢轴或旋转没对准铰链，要改模型</td>
+</tr>
+<tr>
+<td>粉色或缺失的材质</td>
+<td>材质表少了这一行，或者 <code>name</code> 和 FBX 里的材质名不一致</td>
+</tr>
+<tr>
+<td><code>WheelColliders are … m off …</code></td>
+<td><code>wheels.hook</code> 没用放下的接地点，或者 <code>frame</code> 和点的坐标系不一致</td>
+</tr>
+<tr>
+<td>Profile：<code>… is &quot;realistic-aircraft/…&quot;; this reader takes …</code></td>
+<td>档案的 <code>schema</code> 不是当前版本，按报错里的版本改</td>
+</tr>
+<tr>
+<td><code>the profile assets differ from …/Profile.json</code></td>
+<td>改了 <code>Profile.json</code> 以后没有重新执行 Profile</td>
+</tr>
+<tr>
+<td><code>ISSUE …: … has its renderer off, showing it shows nothing</code></td>
+<td>手工加进损伤外观的隐藏节点没有启用 Mesh Renderer（第 10 节）</td>
+</tr>
+<tr>
+<td>拟真出生后悬空、下沉或翻倒</td>
+<td>对照 Hooks 的停机姿态，检查档案的接地点和 <code>contacts</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/mod/aircraft-import.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>
