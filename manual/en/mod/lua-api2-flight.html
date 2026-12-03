@@ -111,11 +111,16 @@
 }
 </code></pre>
 </details>
-<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines and control surfaces of any aircraft. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3.</p>
+<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines, control surfaces, wheels and part damage. They can be called for any aircraft; how much they give depends on its flight model and on whether it is simulated here. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3.</p>
 <h2 id="1-check-the-flight-model-and-what-can-be-read">1. Check the flight model and what can be read</h2>
 <p><code>FlightAPI.GetFlightModel(vehicle)</code> returns <code>FlightModelKind.ArcadeFixedWing</code>, <code>ArcadeHelicopter</code> or <code>Realistic</code>. The same aircraft flies a different model in a realistic room, so check after the battle has started.</p>
-<p><code>FlightAPI.IsSimulated(vehicle)</code> tells whether the flight model runs on this machine. It is <code>true</code> for the local player's and local AI aircraft, and <code>false</code> for remote copies, garage displays and wrecks. While it is <code>false</code> only attitude, speed, height, angle of attack, sideslip, gear, flaps and rpm can be read. The rest returns <code>0</code> or <code>false</code>.</p>
-<p>Angles are in degrees. Nose up, right wing down and nose right are positive on every axis. Functions with several results return a boolean first: check it before using the others. Engine indices start from 0.</p>
+<p><code>FlightAPI.IsSimulated(vehicle)</code> tells whether the flight model runs on this machine. It is <code>true</code> for the local player's and local AI aircraft, and <code>false</code> for remote copies, garage displays and wrecks. While it is <code>false</code> forces, load, controls and engine gauges return <code>0</code> or <code>false</code>. A remote aircraft still gives:</p>
+<ul>
+<li>Any remote aircraft: attitude, speed, altitude, height above ground, angle of attack and sideslip.</li>
+<li>A remote realistic aircraft: also gear, flaps, surfaces, engine rpm, whether it is on the ground, its wheels, and the damage of its engines, tanks and airframe parts.</li>
+<li>A remote arcade aircraft's gear, flaps, surfaces, rpm and throttle are not sent and stay as it spawned. Neither is a remote realistic aircraft's throttle.</li>
+</ul>
+<p>Angles are in degrees. Nose up, right wing down and nose right are positive on every axis. Functions with several results return a boolean first: check it before using the others. Engine and wheel indices start from 0.</p>
 <h2 id="2-outputs">2. Outputs</h2>
 <table>
 <thead>
@@ -143,7 +148,19 @@
 </tr>
 <tr>
 <td>Engines</td>
-<td><code>GetEngineCount</code>, <code>GetEngineState</code>, <code>GetEngineRpm</code>, <code>GetEngineThrottle</code>, <code>GetEngineThrust</code>, <code>GetEngineGauges</code> (manifold pressure, oil, water, propeller pitch), <code>IsBoostOn</code>, <code>GetFuel</code>, <code>GetRadiator</code>, <code>GetRotor</code> (collective, rotor thrust, engine power)</td>
+<td><code>GetEngineCount</code>, <code>GetEngineState</code>, <code>GetEngineRpm</code>, <code>GetEngineThrottle</code>, <code>GetEngineThrust</code>, <code>GetEngineGauges</code> (manifold pressure, oil, water, propeller pitch), <code>GetEnginePower</code> (power, torque), <code>GetPropeller</code> (rpm, radius, feathered, broken), <code>GetSupercharger</code> (gear), <code>IsBoostOn</code>, <code>GetBoostFluid</code>, <code>GetFuel</code>, <code>GetRadiator</code>, <code>GetRotor</code> (collective, rotor thrust, engine power)</td>
+</tr>
+<tr>
+<td>Wheels</td>
+<td><code>GetWheelCount</code>, <code>GetWheelKind</code>, <code>GetWheelRadius</code>, <code>GetWheelPosition</code> (world), <code>IsWheelOnGround</code>, <code>IsWheelAttached</code>, <code>GetWheelSuspension</code> (extension, strut travel, load), <code>GetWheelMotion</code> (rolling speed, rpm, steering angle), <code>GetWheelBrake</code>, <code>IsTailwheelLocked</code></td>
+</tr>
+<tr>
+<td>Surfaces and equipment</td>
+<td><code>GetSurfaceAngle</code> (angle and the most it turns), <code>IsSurfaceLost</code> (control lost), <code>HasEquipment</code></td>
+</tr>
+<tr>
+<td>Damage</td>
+<td><code>GetEngineCondition</code> (readiness, cylinders, oil leak), <code>GetEngineSmoke</code>, <code>GetFuelTankState</code>, <code>GetPartDamage</code>, <code>IsPartLost</code></td>
 </tr>
 <tr>
 <td>Controls</td>
@@ -151,14 +168,125 @@
 </tr>
 <tr>
 <td>Events</td>
-<td><code>OnGearChanged</code>, <code>OnFlapsChanged</code>, <code>OnEngineRunningChanged</code>, <code>OnNearStallChanged</code>, <code>OnHoverChanged</code></td>
+<td><code>OnGearChanged</code>, <code>OnFlapsChanged</code>, <code>OnEngineRunningChanged</code>, <code>OnNearStallChanged</code>, <code>OnHoverChanged</code>, <code>OnPartDamaged</code>, <code>OnPartLost</code></td>
 </tr>
 </tbody>
 </table>
-<p>Load limits, engine gauges, fuel, trim and the radiator exist only on realistic aircraft. Arcade aircraft return <code>false</code> for them.</p>
 <p><code>GetEngineState</code> returns a <code>FlightEngineState</code>: <code>None</code> (no such engine), <code>Off</code>, <code>Starting</code>, <code>Running</code>, <code>Dead</code> (stopped by damage) or <code>Seized</code>.</p>
-<h2 id="3-one-off-commands">3. One-off commands</h2>
-<p>Every command returns a boolean, <code>false</code> when it was not done. Check <code>FlightAPI.CanControl(vehicle)</code> first.</p>
+<p>A fixed-wing aircraft always has 3 wheels: 0 left main, 1 right main, 2 nose or tail, the tyres of one leg counting as one. A helicopter has the wheel colliders of its model, 0 on skids. <code>GetWheelKind</code> returns a <code>FlightWheelKind</code>: <code>LeftMain</code>, <code>RightMain</code>, <code>Nose</code>, <code>Tail</code>, or <code>None</code> when there is no such wheel. Strut travel is 0 where the aircraft rests, compressed positive.</p>
+<p><code>GetPartDamage</code>, <code>IsPartLost</code> and the two part events use <code>FlightAirframePart</code>, such as <code>WingLeftOuter</code>, <code>Rudder1</code>, <code>GearLeft</code> or <code>Tank1</code>. A type has only some of them, and a part it lacks reads as intact. <code>GetSurfaceAngle</code> and <code>IsSurfaceLost</code> use <code>FlightSurface</code>, <code>HasEquipment</code> uses <code>FlightEquipment</code>.</p>
+<h2 id="3-what-each-flight-model-gives">3. What each flight model gives</h2>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Arcade fixed wing</th>
+<th>Arcade helicopter</th>
+<th>Realistic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attitude, speed, airflow, load, forces, mass</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Stall warning, critical angle of attack, wing data, boost, thrust per engine</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Rotor</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Engine rpm, state and throttle lever</td>
+<td>yes</td>
+<td>yes, the lever is the collective</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Propeller</td>
+<td>rpm</td>
+<td>no</td>
+<td>rpm, radius, feathered, broken</td>
+</tr>
+<tr>
+<td>Fuel, engine gauges and power, supercharger, boost fluid, trim, radiator, load and speed limits</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Damage of engines, tanks and airframe parts, and its events</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Wheels</td>
+<td>3</td>
+<td>its wheel colliders</td>
+<td>3, which can break</td>
+</tr>
+<tr>
+<td>Wheel brakes</td>
+<td>the same on both mains</td>
+<td>1 while held</td>
+<td>per side, with differential braking and the nose-over limit</td>
+</tr>
+<tr>
+<td>Surface angles</td>
+<td>yes</td>
+<td>only where the model has surfaces</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>SetThrottle</code></td>
+<td>0 to 120</td>
+<td>50 holds the height, more climbs faster</td>
+<td>0 to 110</td>
+</tr>
+<tr>
+<td><code>SetGearDown</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes, not up on the ground</td>
+</tr>
+<tr>
+<td><code>SetFlaps</code></td>
+<td>yes</td>
+<td>no</td>
+<td>yes; only up and down where <code>HasEquipment(vehicle, FlightEquipment.CombatFlaps)</code> is <code>false</code></td>
+</tr>
+<tr>
+<td><code>SetHover</code></td>
+<td>height hold</td>
+<td>hover</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Held axes and brake</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Aim direction</td>
+<td>yes</td>
+<td>yes</td>
+<td>with mouse aim on</td>
+</tr>
+</tbody>
+</table>
+<p>What a model lacks returns <code>0</code> or <code>false</code> and never raises an error. <code>InternalModuleAPI</code> reads the module damage of arcade aircraft. <code>GetAirspeedKmh</code> is what the flight HUD shows: the speed along the nose in arcade, the indicated airspeed in realistic flight. Use <code>GetTrueAirspeedKmh</code> to compare the two. <code>GetThrottle</code> of a helicopter flown by an AI is the speed it asks for, in % of its top speed.</p>
+<h2 id="4-one-off-commands">4. One-off commands</h2>
+<p>Every command returns a boolean: <code>true</code> when it was sent down the same path as the player's keys, <code>false</code> when it was not done. Equipment a realistic aircraft lacks does not move. Check <code>FlightAPI.CanControl(vehicle)</code> first.</p>
 <table>
 <thead>
 <tr>
@@ -198,7 +326,7 @@
 </tbody>
 </table>
 <p>A command is given once; the player can change it afterwards as usual.</p>
-<h2 id="4-hold-controls">4. Hold controls</h2>
+<h2 id="5-hold-controls">5. Hold controls</h2>
 <p><code>FlightAPI.HoldControls(self.script, vehicle)</code> returns a <code>FlightControlHold</code>, or <code>nil</code> when the aircraft cannot be controlled.</p>
 <ul>
 <li><code>hold:SetAxis(FlightAxis.Roll, value)</code> holds an axis between -1 and 1. The axis no longer follows the player or the mouse aim. Holding 0 keeps it centred; give it back with <code>hold:ReleaseAxis(FlightAxis.Roll)</code>.</li>
@@ -208,7 +336,7 @@
 </ul>
 <p>Values stay held, there is no need to set them every frame. The last value also stays when the script stops updating, so let go of what you no longer need. The handle lets go by itself when the player leaves the aircraft, the aircraft is removed or the behaviour is destroyed, and <code>hold.IsActive</code> is <code>false</code> from then on. When several scripts hold the same axis, the newest handle wins.</p>
 <p>To add a control law on top of the player's input, read <code>GetPlayerStick</code>, do the math and write the result with <code>SetAxis</code>.</p>
-<h2 id="5-example-level-flight-helper">5. Example: level flight helper</h2>
+<h2 id="6-example-level-flight-helper">6. Example: level flight helper</h2>
 <p>The script shows airspeed, height above ground, angle of attack and load at the top left, and adds <code>STALL</code> during the stall warning. F8 makes the aircraft fly level on its current heading; F8 again gives it back. When the aim works, the built-in flight control steers; otherwise a simple damped controller flies the roll and pitch axes. The key is registered only while the aircraft can be controlled and is removed on leaving it, so several aircraft of the same type never register the same name.</p>
 <pre><code class="lang-lua">Behavior()
 Property = {}
@@ -396,7 +524,7 @@ return LevelFlight
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
       &quot;args&quot;: [
-        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
+        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nassert(api.GetWheelCount(nil) == 0 and api.GetWheelKind(nil, 0) == CS.ShanghaiWindy.Core.API.FlightWheelKind.None)\nassert(api.GetWheelPosition(nil, 0) == false and api.GetWheelBrake(nil, 0) == 0)\nassert(api.GetSurfaceAngle(nil, CS.ShanghaiWindy.Core.API.FlightSurface.Flap) == false)\nassert(api.GetPartDamage(nil, CS.ShanghaiWindy.Core.API.FlightAirframePart.GearLeft) == 0)\nassert(api.OnPartLost(nil, nil, function() end) == nil and api.GetPropeller(nil, 0) == false)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
         &quot;manual-lua-api2-flight&quot;,
         &quot;null&quot;
       ]
@@ -408,6 +536,46 @@ return LevelFlight
 ]
 </code></pre>
 </details>
+<h2 id="7-migrating-older-scripts">7. Migrating older scripts</h2>
+<p>The 8 functions from before version 3 (<code>IsOnGround</code>, <code>IsGearDown</code>, <code>GetAirspeedKmh</code>, <code>GetAltitude</code>, <code>GetThrottle</code>, <code>IsEngineRunning</code>, <code>GetFlightFireList</code>, <code>OnGearChanged</code>) keep their names, parameters and results, so older scripts need no change. Some values differ:</p>
+<ul>
+<li><code>GetThrottle</code> of a realistic AI aircraft now follows its real throttle. It used to stay as it spawned.</li>
+<li><code>GetAirspeedKmh</code> of a remote realistic aircraft now follows its real speed.</li>
+<li><code>IsOnGround</code> of a remote realistic aircraft now looks for ground under its wheels.</li>
+<li>A helicopter the player flies holds its height at throttle 50 and climbs faster above it.</li>
+</ul>
+<p>Scripts that reach into the game's own types have to use the API instead:</p>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CurrentRPM</code>, <code>GetRPM()</code>, <code>CurrentEngineState</code>, <code>GetEngineForce()</code> of <code>Engine</code></td>
+<td><code>GetEngineRpm</code>, <code>GetEngineState</code>, <code>GetEngineThrust</code></td>
+</tr>
+<tr>
+<td><code>Aircraft</code>, <code>Aerofoil</code>, <code>SemiRealisticAeroCompute</code></td>
+<td>removed, use the outputs on this page</td>
+</tr>
+<tr>
+<td>Writing <code>flightSimulation.throttle</code>, <code>pitch</code>, <code>roll</code>, <code>yaw</code></td>
+<td>display only in realistic flight, use <code>SetThrottle</code> and <code>HoldControls</code></td>
+</tr>
+<tr>
+<td><code>isGearDown.Set</code>, <code>flapType.Set</code></td>
+<td>written back in realistic flight, use <code>SetGearDown</code> and <code>SetFlaps</code></td>
+</tr>
+<tr>
+<td>Adding force to the aircraft's rigidbody</td>
+<td>overwritten in realistic flight, no replacement yet</td>
+</tr>
+</tbody>
+</table>
+<p>New scripts check <code>(GAME_API_VERSION or 1) &gt;= 3</code> first: these functions do not exist in older clients.</p>
 
 </article>
           </div>
