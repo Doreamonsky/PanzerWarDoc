@@ -125,6 +125,9 @@ Flight-related API</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightControlHold.html">FlightControlHold</a></h4>
       <section>脚本按住的飞机操纵，由 FlightAPI.HoldControls 取得。按住的值一直有效，不用每帧重设；同一操纵被几个句柄按住时，最后取得的句柄优先。
 Aircraft controls a script holds, from FlightAPI.HoldControls. A held value stays until changed, there is no need to set it every frame; when several handles hold the same control the newest handle wins.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightReleasedStore.html">FlightReleasedStore</a></h4>
+      <section>离开挂点、正在飞的一件挂载物，由 FlightAPI.OnStoreReleased 给出。落地或消失后 IsFlying 为 false，位置和速度停在最后的值。
+A store on its way after it left its hardpoint, from FlightAPI.OnStoreReleased. When it has hit or is gone IsFlying is false and the position and velocity stay at their last values.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FontAPI.html">FontAPI</a></h4>
       <section>字体 API
 Font API</section>
@@ -228,12 +231,24 @@ Equipment an aircraft may have.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightFuelTankState.html">FlightFuelTankState</a></h4>
       <section>拟真飞机的油箱漏油和着火的程度。
 How badly a realistic aircraft's fuel tank leaks or burns.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightHardpointState.html">FlightHardpointState</a></h4>
+      <section>一个挂点的状态。
+State of a hardpoint.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightModelKind.html">FlightModelKind</a></h4>
       <section>飞机由哪套气动飞行。
 Which flight model flies an aircraft.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightReleaseMode.html">FlightReleaseMode</a></h4>
+      <section>按一下炸弹或火箭扳机投下多少挂载物。
+How much one press of the bomb or rocket trigger lets go of the stores.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightStoreKind.html">FlightStoreKind</a></h4>
+      <section>挂载物的种类。
+Kind of a store.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightSurface.html">FlightSurface</a></h4>
       <section>飞机的操纵面种类。
 A kind of control surface of an aircraft.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightTrigger.html">FlightTrigger</a></h4>
+      <section>飞机的扳机，决定一组武器由哪个键释放。
+A trigger of an aircraft: which key lets a weapon group go.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightWheelKind.html">FlightWheelKind</a></h4>
       <section>飞机的机轮种类。
 Which wheel of an aircraft a wheel is.</section>

@@ -10,7 +10,7 @@
     "baseUrl": "https://doc.game.windyverse.net/",
     "changefreq": "weekly"
   },
-  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/430635720526/scratchpad/site/Docs/Manual",
+  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/430635720526/scratchpad/site4/Docs/Manual",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -429,6 +429,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightHardpointState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightHardpointState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightHardpointState",
+      "Summary": "一个挂点的状态。\nState of a hardpoint."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.API.FlightModelKind.yml",
       "output": {
         ".html": {
@@ -443,6 +457,48 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightReleaseMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightReleaseMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightReleaseMode",
+      "Summary": "按一下炸弹或火箭扳机投下多少挂载物。\nHow much one press of the bomb or rocket trigger lets go of the stores."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightReleasedStore.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightReleasedStore.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightReleasedStore",
+      "Summary": "离开挂点、正在飞的一件挂载物，由 FlightAPI.OnStoreReleased 给出。落地或消失后 IsFlying 为 false，位置和速度停在最后的值。\nA store on its way after it left its hardpoint, from FlightAPI.OnStoreReleased. When it has hit or is gone IsFlying is false and the position and velocity stay at their last values."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightStoreKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightStoreKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightStoreKind",
+      "Summary": "挂载物的种类。\nKind of a store."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.API.FlightSurface.yml",
       "output": {
         ".html": {
@@ -454,6 +510,20 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.API.FlightSurface",
       "Summary": "飞机的操纵面种类。\nA kind of control surface of an aircraft."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightTrigger.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightTrigger.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightTrigger",
+      "Summary": "飞机的扳机，决定一组武器由哪个键释放。\nA trigger of an aircraft: which key lets a weapon group go."
     },
     {
       "type": "ManagedReference",
@@ -1297,6 +1367,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaHardpointEventDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaHardpointEventDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.Delegate.OnLuaHardpointEventDelegate",
+      "Summary": "挂点状态变化的回调。\nCallback when a hardpoint changes state."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaHitEventDelegate.yml",
       "output": {
         ".html": {
@@ -1378,6 +1462,20 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.Delegate.OnLuaRadarThreatEventDelegate",
       "Summary": "雷达告警（RWR）收到威胁时的回调。\nCallback when the radar warning receiver gets a threat."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaReleasedStoreEventDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaReleasedStoreEventDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.Delegate.OnLuaReleasedStoreEventDelegate",
+      "Summary": "挂载物离开挂点的回调。\nCallback when a store leaves its hardpoint."
     },
     {
       "type": "ManagedReference",

@@ -111,7 +111,7 @@
 }
 </code></pre>
 </details>
-<p><code>FlightAPI</code> 覆盖三套气动：街机固定翼、街机直升机和拟真（AeroLib）。输出接口读姿态、迎角、过载、受力、发动机、操纵面、机轮和部件损伤，对任何飞机都能调用，读得到多少看气动和飞机是不是在本机计算。输入接口只对本地玩家正在驾驶的飞机有效。本页接口需要 <code>GAME_API_VERSION</code> 达到 3。</p>
+<p><code>FlightAPI</code> 覆盖三套气动：街机固定翼、街机直升机和拟真（AeroLib）。输出接口读姿态、迎角、过载、受力、发动机、操纵面、机轮、部件损伤和挂载，对任何飞机都能调用，读得到多少看气动和飞机是不是在本机计算。输入接口只对本地玩家正在驾驶的飞机有效。本页接口需要 <code>GAME_API_VERSION</code> 达到 3。</p>
 <h2 id="1-先判断气动和数据范围">1. 先判断气动和数据范围</h2>
 <p><code>FlightAPI.GetFlightModel(vehicle)</code> 返回 <code>FlightModelKind.ArcadeFixedWing</code>、<code>ArcadeHelicopter</code> 或 <code>Realistic</code>。同一架飞机在拟真房间和普通房间里用的气动不同，进战斗后再判断。</p>
 <p><code>FlightAPI.IsSimulated(vehicle)</code> 表示气动是否在本机计算。本地玩家和本机 AI 的飞机为 <code>true</code>，联机的远程副本、车库展示和残骸为 <code>false</code>。为 <code>false</code> 时受力、过载、操纵和发动机仪表返回 <code>0</code> 或 <code>false</code>，远程飞机还能读的是：</p>
@@ -271,6 +271,30 @@
 <td>无</td>
 </tr>
 <tr>
+<td>挂点、挂载物</td>
+<td>有挂载数据的飞机</td>
+<td>无</td>
+<td>有挂载数据的飞机</td>
+</tr>
+<tr>
+<td>挂载物对飞行的影响</td>
+<td>质量、阻力</td>
+<td>无</td>
+<td>质量、滚转惯量、阻力、过载上限、单侧力矩</td>
+</tr>
+<tr>
+<td>重新挂弹</td>
+<td>全打完后等装填时间</td>
+<td>按武器装填</td>
+<td>在地面停住 10 秒</td>
+</tr>
+<tr>
+<td><code>PressTrigger</code></td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
 <td>按住三轴和刹车</td>
 <td>有</td>
 <td>有</td>
@@ -336,7 +360,101 @@
 </ul>
 <p>值会一直按住，不用每帧重设。脚本停止更新时最后一个值仍然按着，不再需要时记得松开。玩家离开飞机、飞机被移除或行为销毁时自动松开，此后 <code>hold.IsActive</code> 为 <code>false</code>。几个脚本按住同一个轴时，最后取得的句柄优先。</p>
 <p>想在玩家输入上叠加控制律，就读 <code>GetPlayerStick</code>，算完再用 <code>SetAxis</code> 写回。</p>
-<h2 id="6-示例平飞助手">6. 示例：平飞助手</h2>
+<h2 id="6-挂载和投放">6. 挂载和投放</h2>
+<p>挂点是飞机上能挂炸弹、火箭、导弹或副油箱的位置，序号从 0 开始，同一型号不变。没有挂载数据的飞机 <code>GetHardpointCount</code> 为 0，它自带的炸弹和火箭只能用武器组和扳机。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方案</td>
+<td><code>GetLoadouts</code>、<code>GetActiveLoadout</code>、<code>GetLoadoutName</code></td>
+</tr>
+<tr>
+<td>挂点</td>
+<td><code>GetHardpointCount</code>、<code>GetHardpointId</code>、<code>GetHardpointState</code>、<code>GetHardpointPose</code>（世界位置和朝向）、<code>GetStores</code>（现在还挂着什么）</td>
+</tr>
+<tr>
+<td>挂载物</td>
+<td><code>GetLoadedStore</code>、<code>GetStoreName</code>、<code>GetStoreInfo</code>（种类、质量、直径、阻力面积、燃油）、<code>GetStoreMotor</code>（推力、燃烧时间、点火延迟、离轨速度、燃尽质量）、<code>GetStoreWarhead</code>（伤害、穿深、爆炸半径、TNT 当量）</td>
+</tr>
+<tr>
+<td>对飞机的影响</td>
+<td><code>GetStoresLoad</code>（挂着的总质量和阻力面积）、<code>GetDropTankFuel</code>（拟真副油箱余油）</td>
+</tr>
+<tr>
+<td>武器组</td>
+<td><code>GetWeaponGroupCount</code>、<code>GetWeaponGroup</code>（扳机、挂载物、剩余、满载、是否选中）、<code>GetReleaseMode</code>、<code>GetRearm</code>（重新挂弹）</td>
+</tr>
+<tr>
+<td>瞄准</td>
+<td><code>PredictBombImpact</code>（选中的炸弹现在投下的落点和时间）、<code>CanReleaseHardpoint</code></td>
+</tr>
+<tr>
+<td>事件</td>
+<td><code>OnHardpointChanged</code>（挂点、新状态）、<code>OnStoreReleased</code>（离开的挂载物）</td>
+</tr>
+</tbody>
+</table>
+<p><code>GetHardpointState</code> 返回 <code>FlightHardpointState</code>：<code>Mounted</code>（挂着）、<code>Released</code>（投放或发射了）、<code>Jettisoned</code>（抛弃，不起爆）、<code>Lost</code>（所在部件断了），当前方案不挂东西的挂点为 <code>None</code>。挂载物的参数投掉之后也能读。</p>
+<p>投放命令只对本地玩家正在驾驶的飞机有效，与按键走同一条路，返回 <code>true</code> 表示真的有东西离开。装填中、武器受损和负过载时与玩家一样放不出来。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PressTrigger(vehicle, FlightTrigger.Bomb)</code></td>
+<td>按一下扳机：<code>Bomb</code>、<code>Rocket</code> 或 <code>FuelTank</code>。放选中的那组，打空了自动换组。机炮不受理。</td>
+</tr>
+<tr>
+<td><code>SelectWeaponGroup(vehicle, group)</code></td>
+<td>选炸弹或火箭扳机用哪一组。</td>
+</tr>
+<tr>
+<td><code>SetReleaseMode(vehicle, FlightReleaseMode.Pair)</code></td>
+<td>单发 <code>Single</code>、成对 <code>Pair</code>、齐射 <code>Salvo</code>，只影响挂载物。</td>
+</tr>
+<tr>
+<td><code>ReleaseHardpoint(vehicle, hardpoint)</code></td>
+<td>从指定挂点投放或发射，不管选中的组和投放方式。</td>
+</tr>
+<tr>
+<td><code>JettisonHardpoint(vehicle, hardpoint)</code></td>
+<td>抛弃一个挂点，不起爆，副油箱也用它。</td>
+</tr>
+<tr>
+<td><code>JettisonAll(vehicle)</code></td>
+<td>抛弃全部。</td>
+</tr>
+</tbody>
+</table>
+<p><code>OnStoreReleased</code> 的回调参数是一个 <code>FlightReleasedStore</code>。投放、发射和抛弃都会通知，别人的飞机也会，看不见的敌机除外。可以一直读它的 <code>Position</code>、<code>Rotation</code>、<code>Velocity</code>、<code>Age</code> 和 <code>IsMotorBurning</code>，直到 <code>IsFlying</code> 变成 <code>false</code>，此后位置停在命中点。<code>IsArmed</code> 区分投放和抛弃，<code>StoreId</code>、<code>Kind</code>、<code>Hardpoint</code> 说明它是什么、从哪来。</p>
+<pre><code class="lang-lua">function Plane:OnVehicleReady(vehicle)
+    self.vehicle = vehicle
+    FlightAPI.OnStoreReleased(self.script, vehicle, function(store)
+        self.tracked = store
+    end)
+end
+
+-- 落点进入目标 15 米内时投下选中的炸弹
+function Plane:ReleaseOnTarget(target)
+    local ok, point = FlightAPI.PredictBombImpact(self.vehicle)
+    if ok and (point - target).magnitude &lt; 15 then
+        FlightAPI.PressTrigger(self.vehicle, FlightTrigger.Bomb)
+    end
+end
+</code></pre>
+<p>飞机自带的武器归哪个扳机由飞机作者定。</p>
+<p><code>PredictBombImpact</code> 沿下落轨迹逐段探测地面，每次调用都重新算，不需要时不要每帧调用。命中和伤害用 <code>WeaponAPI.OnHit</code>，武器从 <code>FlightAPI.GetFlightFireList</code> 取。</p>
+<h2 id="7-示例平飞助手">7. 示例：平飞助手</h2>
 <p>脚本在屏幕左上显示空速、离地高度、迎角和过载，失速告警时加上 <code>STALL</code>。按 F8 让飞机保持当前航向平飞，再按一次交还。瞄准方向有效时交给自带飞控，否则用横滚和俯仰两个轴做一个简单的阻尼控制。按键只在能控制这架飞机时注册，离开飞机就注销，场上有多架同类飞机也不会重名。</p>
 <pre><code class="lang-lua">Behavior()
 Property = {}
@@ -524,7 +642,7 @@ return LevelFlight
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
       &quot;args&quot;: [
-        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nassert(api.GetWheelCount(nil) == 0 and api.GetWheelKind(nil, 0) == CS.ShanghaiWindy.Core.API.FlightWheelKind.None)\nassert(api.GetWheelPosition(nil, 0) == false and api.GetWheelBrake(nil, 0) == 0)\nassert(api.GetSurfaceAngle(nil, CS.ShanghaiWindy.Core.API.FlightSurface.Flap) == false)\nassert(api.GetPartDamage(nil, CS.ShanghaiWindy.Core.API.FlightAirframePart.GearLeft) == 0)\nassert(api.OnPartLost(nil, nil, function() end) == nil and api.GetPropeller(nil, 0) == false)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
+        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nassert(api.GetWheelCount(nil) == 0 and api.GetWheelKind(nil, 0) == CS.ShanghaiWindy.Core.API.FlightWheelKind.None)\nassert(api.GetWheelPosition(nil, 0) == false and api.GetWheelBrake(nil, 0) == 0)\nassert(api.GetSurfaceAngle(nil, CS.ShanghaiWindy.Core.API.FlightSurface.Flap) == false)\nassert(api.GetPartDamage(nil, CS.ShanghaiWindy.Core.API.FlightAirframePart.GearLeft) == 0)\nassert(api.OnPartLost(nil, nil, function() end) == nil and api.GetPropeller(nil, 0) == false)\nlocal state = CS.ShanghaiWindy.Core.API.FlightHardpointState\nassert(api.GetHardpointCount(nil) == 0 and api.GetHardpointState(nil, 0) == state.None and api.GetHardpointPose(nil, 0) == false)\nassert(api.GetStoreInfo(nil, 0) == false and api.GetWeaponGroupCount(nil) == 0 and api.PredictBombImpact(nil) == false)\nassert(api.PressTrigger(nil, CS.ShanghaiWindy.Core.API.FlightTrigger.Bomb) == false and api.JettisonAll(nil) == false)\nassert(api.OnStoreReleased(nil, nil, function() end) == nil and api.OnHardpointChanged(nil, nil, function() end) == nil)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
         &quot;manual-lua-api2-flight&quot;,
         &quot;null&quot;
       ]
@@ -536,7 +654,7 @@ return LevelFlight
 ]
 </code></pre>
 </details>
-<h2 id="7-旧脚本迁移">7. 旧脚本迁移</h2>
+<h2 id="8-旧脚本迁移">8. 旧脚本迁移</h2>
 <p>版本 3 之前的 8 个接口（<code>IsOnGround</code>、<code>IsGearDown</code>、<code>GetAirspeedKmh</code>、<code>GetAltitude</code>、<code>GetThrottle</code>、<code>IsEngineRunning</code>、<code>GetFlightFireList</code>、<code>OnGearChanged</code>）名字、参数和返回值都没有变，旧脚本不用改。读到的值有这些变化：</p>
 <ul>
 <li>拟真 AI 飞机的 <code>GetThrottle</code> 现在跟着真实油门走，以前停在出生时的值。</li>
