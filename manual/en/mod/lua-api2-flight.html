@@ -111,7 +111,7 @@
 }
 </code></pre>
 </details>
-<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines, control surfaces, wheels and part damage. They can be called for any aircraft; how much they give depends on its flight model and on whether it is simulated here. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3.</p>
+<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines, control surfaces, wheels, part damage and stores. They can be called for any aircraft; how much they give depends on its flight model and on whether it is simulated here. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3.</p>
 <h2 id="1-check-the-flight-model-and-what-can-be-read">1. Check the flight model and what can be read</h2>
 <p><code>FlightAPI.GetFlightModel(vehicle)</code> returns <code>FlightModelKind.ArcadeFixedWing</code>, <code>ArcadeHelicopter</code> or <code>Realistic</code>. The same aircraft flies a different model in a realistic room, so check after the battle has started.</p>
 <p><code>FlightAPI.IsSimulated(vehicle)</code> tells whether the flight model runs on this machine. It is <code>true</code> for the local player's and local AI aircraft, and <code>false</code> for remote copies, garage displays and wrecks. While it is <code>false</code> forces, load, controls and engine gauges return <code>0</code> or <code>false</code>. A remote aircraft still gives:</p>
@@ -271,6 +271,30 @@
 <td>no</td>
 </tr>
 <tr>
+<td>Hardpoints and stores</td>
+<td>with stores data</td>
+<td>no</td>
+<td>with stores data</td>
+</tr>
+<tr>
+<td>What stores do to the flight</td>
+<td>mass, drag</td>
+<td>no</td>
+<td>mass, roll inertia, drag, load limit, one-sided moment</td>
+</tr>
+<tr>
+<td>Rearming</td>
+<td>the reload time after the last round</td>
+<td>by each weapon</td>
+<td>standing on the ground for 10 s</td>
+</tr>
+<tr>
+<td><code>PressTrigger</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
 <td>Held axes and brake</td>
 <td>yes</td>
 <td>yes</td>
@@ -336,7 +360,101 @@
 </ul>
 <p>Values stay held, there is no need to set them every frame. The last value also stays when the script stops updating, so let go of what you no longer need. The handle lets go by itself when the player leaves the aircraft, the aircraft is removed or the behaviour is destroyed, and <code>hold.IsActive</code> is <code>false</code> from then on. When several scripts hold the same axis, the newest handle wins.</p>
 <p>To add a control law on top of the player's input, read <code>GetPlayerStick</code>, do the math and write the result with <code>SetAxis</code>.</p>
-<h2 id="6-example-level-flight-helper">6. Example: level flight helper</h2>
+<h2 id="6-stores-and-release">6. Stores and release</h2>
+<p>A hardpoint is a place on the aircraft for a bomb, rocket, missile or drop tank. Indices start from 0 and stay the same for a type. An aircraft without stores data has a <code>GetHardpointCount</code> of 0; its own bombs and rockets only have weapon groups and triggers.</p>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loadouts</td>
+<td><code>GetLoadouts</code>, <code>GetActiveLoadout</code>, <code>GetLoadoutName</code></td>
+</tr>
+<tr>
+<td>Hardpoints</td>
+<td><code>GetHardpointCount</code>, <code>GetHardpointId</code>, <code>GetHardpointState</code>, <code>GetHardpointPose</code> (world position and rotation), <code>GetStores</code> (what still hangs)</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td><code>GetLoadedStore</code>, <code>GetStoreName</code>, <code>GetStoreInfo</code> (kind, mass, diameter, drag area, fuel), <code>GetStoreMotor</code> (thrust, burn time, ignition delay, launch speed, burnout mass), <code>GetStoreWarhead</code> (damage, penetration, blast radius, TNT equivalent)</td>
+</tr>
+<tr>
+<td>Effect on the aircraft</td>
+<td><code>GetStoresLoad</code> (mass and drag area of what hangs), <code>GetDropTankFuel</code> (fuel left in realistic drop tanks)</td>
+</tr>
+<tr>
+<td>Weapon groups</td>
+<td><code>GetWeaponGroupCount</code>, <code>GetWeaponGroup</code> (trigger, store, rounds, capacity, whether chosen), <code>GetReleaseMode</code>, <code>GetRearm</code> (rearming)</td>
+</tr>
+<tr>
+<td>Aiming</td>
+<td><code>PredictBombImpact</code> (where the chosen bombs would hit now, and when), <code>CanReleaseHardpoint</code></td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>OnHardpointChanged</code> (hardpoint, new state), <code>OnStoreReleased</code> (the store that left)</td>
+</tr>
+</tbody>
+</table>
+<p><code>GetHardpointState</code> returns a <code>FlightHardpointState</code>: <code>Mounted</code>, <code>Released</code> (or launched), <code>Jettisoned</code> (unarmed), <code>Lost</code> (the part it hung on broke off), or <code>None</code> for a hardpoint the loadout leaves empty. The figures of a store can still be read after it has gone.</p>
+<p>Release commands work only on the aircraft the local player is flying and go down the same path as the keys; <code>true</code> means that something left. Reloading, weapon damage and negative load hold them as they do the player's.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PressTrigger(vehicle, FlightTrigger.Bomb)</code></td>
+<td>Press a trigger once: <code>Bomb</code>, <code>Rocket</code> or <code>FuelTank</code>. The chosen group goes, an empty one gives way. Guns are refused.</td>
+</tr>
+<tr>
+<td><code>SelectWeaponGroup(vehicle, group)</code></td>
+<td>Choose the group of the bomb or rocket trigger.</td>
+</tr>
+<tr>
+<td><code>SetReleaseMode(vehicle, FlightReleaseMode.Pair)</code></td>
+<td><code>Single</code>, <code>Pair</code> or <code>Salvo</code>; it only concerns stores.</td>
+</tr>
+<tr>
+<td><code>ReleaseHardpoint(vehicle, hardpoint)</code></td>
+<td>Release or launch from one hardpoint, whatever is chosen.</td>
+</tr>
+<tr>
+<td><code>JettisonHardpoint(vehicle, hardpoint)</code></td>
+<td>Jettison one hardpoint unarmed, drop tanks too.</td>
+</tr>
+<tr>
+<td><code>JettisonAll(vehicle)</code></td>
+<td>Jettison everything.</td>
+</tr>
+</tbody>
+</table>
+<p>The callback of <code>OnStoreReleased</code> gets a <code>FlightReleasedStore</code>. Released, launched and jettisoned stores all count, on other players' aircraft too except enemies that are not seen. Its <code>Position</code>, <code>Rotation</code>, <code>Velocity</code>, <code>Age</code> and <code>IsMotorBurning</code> can be read until <code>IsFlying</code> becomes <code>false</code>, then the position stays where it hit. <code>IsArmed</code> tells a release from a jettison; <code>StoreId</code>, <code>Kind</code> and <code>Hardpoint</code> tell what it is and where it came from.</p>
+<pre><code class="lang-lua">function Plane:OnVehicleReady(vehicle)
+    self.vehicle = vehicle
+    FlightAPI.OnStoreReleased(self.script, vehicle, function(store)
+        self.tracked = store
+    end)
+end
+
+-- Drop the chosen bombs when they would hit within 15 m of the target
+function Plane:ReleaseOnTarget(target)
+    local ok, point = FlightAPI.PredictBombImpact(self.vehicle)
+    if ok and (point - target).magnitude &lt; 15 then
+        FlightAPI.PressTrigger(self.vehicle, FlightTrigger.Bomb)
+    end
+end
+</code></pre>
+<p>The author of an aircraft decides which trigger its own weapons use.</p>
+<p><code>PredictBombImpact</code> follows the fall and probes the ground on the way, anew with every call: do not call it every frame without need. Hits and damage come from <code>WeaponAPI.OnHit</code>, with the weapons of <code>FlightAPI.GetFlightFireList</code>.</p>
+<h2 id="7-example-level-flight-helper">7. Example: level flight helper</h2>
 <p>The script shows airspeed, height above ground, angle of attack and load at the top left, and adds <code>STALL</code> during the stall warning. F8 makes the aircraft fly level on its current heading; F8 again gives it back. When the aim works, the built-in flight control steers; otherwise a simple damped controller flies the roll and pitch axes. The key is registered only while the aircraft can be controlled and is removed on leaving it, so several aircraft of the same type never register the same name.</p>
 <pre><code class="lang-lua">Behavior()
 Property = {}
@@ -524,7 +642,7 @@ return LevelFlight
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
       &quot;args&quot;: [
-        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nassert(api.GetWheelCount(nil) == 0 and api.GetWheelKind(nil, 0) == CS.ShanghaiWindy.Core.API.FlightWheelKind.None)\nassert(api.GetWheelPosition(nil, 0) == false and api.GetWheelBrake(nil, 0) == 0)\nassert(api.GetSurfaceAngle(nil, CS.ShanghaiWindy.Core.API.FlightSurface.Flap) == false)\nassert(api.GetPartDamage(nil, CS.ShanghaiWindy.Core.API.FlightAirframePart.GearLeft) == 0)\nassert(api.OnPartLost(nil, nil, function() end) == nil and api.GetPropeller(nil, 0) == false)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
+        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nassert(api.GetWheelCount(nil) == 0 and api.GetWheelKind(nil, 0) == CS.ShanghaiWindy.Core.API.FlightWheelKind.None)\nassert(api.GetWheelPosition(nil, 0) == false and api.GetWheelBrake(nil, 0) == 0)\nassert(api.GetSurfaceAngle(nil, CS.ShanghaiWindy.Core.API.FlightSurface.Flap) == false)\nassert(api.GetPartDamage(nil, CS.ShanghaiWindy.Core.API.FlightAirframePart.GearLeft) == 0)\nassert(api.OnPartLost(nil, nil, function() end) == nil and api.GetPropeller(nil, 0) == false)\nlocal state = CS.ShanghaiWindy.Core.API.FlightHardpointState\nassert(api.GetHardpointCount(nil) == 0 and api.GetHardpointState(nil, 0) == state.None and api.GetHardpointPose(nil, 0) == false)\nassert(api.GetStoreInfo(nil, 0) == false and api.GetWeaponGroupCount(nil) == 0 and api.PredictBombImpact(nil) == false)\nassert(api.PressTrigger(nil, CS.ShanghaiWindy.Core.API.FlightTrigger.Bomb) == false and api.JettisonAll(nil) == false)\nassert(api.OnStoreReleased(nil, nil, function() end) == nil and api.OnHardpointChanged(nil, nil, function() end) == nil)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
         &quot;manual-lua-api2-flight&quot;,
         &quot;null&quot;
       ]
@@ -536,7 +654,7 @@ return LevelFlight
 ]
 </code></pre>
 </details>
-<h2 id="7-migrating-older-scripts">7. Migrating older scripts</h2>
+<h2 id="8-migrating-older-scripts">8. Migrating older scripts</h2>
 <p>The 8 functions from before version 3 (<code>IsOnGround</code>, <code>IsGearDown</code>, <code>GetAirspeedKmh</code>, <code>GetAltitude</code>, <code>GetThrottle</code>, <code>IsEngineRunning</code>, <code>GetFlightFireList</code>, <code>OnGearChanged</code>) keep their names, parameters and results, so older scripts need no change. Some values differ:</p>
 <ul>
 <li><code>GetThrottle</code> of a realistic AI aircraft now follows its real throttle. It used to stay as it spawned.</li>
