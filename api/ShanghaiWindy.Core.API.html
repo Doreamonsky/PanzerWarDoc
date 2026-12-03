@@ -122,6 +122,9 @@ Custom Option UI</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightAPI.html">FlightAPI</a></h4>
       <section>飞行器相关 API
 Flight-related API</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightControlHold.html">FlightControlHold</a></h4>
+      <section>脚本按住的飞机操纵，由 FlightAPI.HoldControls 取得。按住的值一直有效，不用每帧重设；同一操纵被几个句柄按住时，最后取得的句柄优先。
+Aircraft controls a script holds, from FlightAPI.HoldControls. A held value stays until changed, there is no need to set it every frame; when several handles hold the same control the newest handle wins.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.FontAPI.html">FontAPI</a></h4>
       <section>字体 API
 Font API</section>
@@ -207,6 +210,15 @@ Weapon API, shared by tank, aircraft and infantry weapons.</section>
     <h3 id="enums">
 Enums
 </h3>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightAxis.html">FlightAxis</a></h4>
+      <section>飞机的操纵轴。
+A control axis of an aircraft.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightEngineState.html">FlightEngineState</a></h4>
+      <section>飞机发动机的状态。
+State of an aircraft engine.</section>
+      <h4><a class="xref" href="ShanghaiWindy.Core.API.FlightModelKind.html">FlightModelKind</a></h4>
+      <section>飞机由哪套气动飞行。
+Which flight model flies an aircraft.</section>
       <h4><a class="xref" href="ShanghaiWindy.Core.API.VehicleContext.html">VehicleContext</a></h4>
       <section>载具实例所处的场合。
 Where a vehicle instance lives.</section>

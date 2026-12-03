@@ -1285,6 +1285,45 @@ references:
   commentId: T:ShanghaiWindy.Core.API.FlightAPI
   fullName: ShanghaiWindy.Core.API.FlightAPI
   nameWithType: FlightAPI
+- uid: ShanghaiWindy.Core.API.FlightAPI.CanControl(ShanghaiWindy.Core.BaseInitSystem)
+  name: CanControl(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_CanControl_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.CanControl(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.CanControl(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.CanControl(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.CanControl*
+  name: CanControl
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_CanControl_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.CanControl
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.CanControl
+  nameWithType: FlightAPI.CanControl
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAimDirection(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetAimDirection(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAimDirection_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetAimDirection(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAimDirection(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetAimDirection(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAimDirection*
+  name: GetAimDirection
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAimDirection_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetAimDirection
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAimDirection
+  nameWithType: FlightAPI.GetAimDirection
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAirDensity(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetAirDensity(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAirDensity_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetAirDensity(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAirDensity(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetAirDensity(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAirDensity*
+  name: GetAirDensity
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAirDensity_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetAirDensity
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAirDensity
+  nameWithType: FlightAPI.GetAirDensity
 - uid: ShanghaiWindy.Core.API.FlightAPI.GetAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)
   name: GetAirspeedKmh(BaseInitSystem)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAirspeedKmh_ShanghaiWindy_Core_BaseInitSystem_
@@ -1311,6 +1350,212 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.GetAltitude
   nameWithType: FlightAPI.GetAltitude
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetAngleOfAttack(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetAngleOfAttack(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack*
+  name: GetAngleOfAttack
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAngleOfAttack_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack
+  nameWithType: FlightAPI.GetAngleOfAttack
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAttitude(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetAttitude(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAttitude_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetAttitude(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetAttitude(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAttitude(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetAttitude(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetAttitude(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetAttitude(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetAttitude*
+  name: GetAttitude
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetAttitude_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetAttitude
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetAttitude
+  nameWithType: FlightAPI.GetAttitude
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetBodyRates(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetBodyRates(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetBodyRates_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetBodyRates(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetBodyRates(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetBodyRates(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetBodyRates(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetBodyRates(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetBodyRates(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetBodyRates*
+  name: GetBodyRates
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetBodyRates_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetBodyRates
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetBodyRates
+  nameWithType: FlightAPI.GetBodyRates
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetBrake(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetBrake(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetBrake_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetBrake(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetBrake(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetBrake(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetBrake*
+  name: GetBrake
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetBrake_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetBrake
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetBrake
+  nameWithType: FlightAPI.GetBrake
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name: GetCriticalAngleOfAttack(BaseInitSystem, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetCriticalAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name.vb: GetCriticalAngleOfAttack(BaseInitSystem, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem, Single, Single)
+  nameWithType: FlightAPI.GetCriticalAngleOfAttack(BaseInitSystem, out float, out float)
+  nameWithType.vb: FlightAPI.GetCriticalAngleOfAttack(BaseInitSystem, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack*
+  name: GetCriticalAngleOfAttack
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetCriticalAngleOfAttack_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack
+  nameWithType: FlightAPI.GetCriticalAngleOfAttack
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetDynamicPressure(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetDynamicPressure_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetDynamicPressure(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure*
+  name: GetDynamicPressure
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetDynamicPressure_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure
+  nameWithType: FlightAPI.GetDynamicPressure
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineCount(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetEngineCount(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineCount_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineCount(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineCount(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetEngineCount(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineCount*
+  name: GetEngineCount
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineCount_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineCount
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineCount
+  nameWithType: FlightAPI.GetEngineCount
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@)
+  name: GetEngineGauges(BaseInitSystem, int, out float, out float, out float, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineGauges_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@)
+  name.vb: GetEngineGauges(BaseInitSystem, Integer, Single, Single, Single, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem, int, out float, out float, out float, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem, Integer, Single, Single, Single, Single, Single, Single)
+  nameWithType: FlightAPI.GetEngineGauges(BaseInitSystem, int, out float, out float, out float, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetEngineGauges(BaseInitSystem, Integer, Single, Single, Single, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges*
+  name: GetEngineGauges
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineGauges_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges
+  nameWithType: FlightAPI.GetEngineGauges
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name: GetEngineRpm(BaseInitSystem, int)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineRpm_ShanghaiWindy_Core_BaseInitSystem_System_Int32_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name.vb: GetEngineRpm(BaseInitSystem, Integer)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem, int)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem, Integer)
+  nameWithType: FlightAPI.GetEngineRpm(BaseInitSystem, int)
+  nameWithType.vb: FlightAPI.GetEngineRpm(BaseInitSystem, Integer)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm*
+  name: GetEngineRpm
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineRpm_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm
+  nameWithType: FlightAPI.GetEngineRpm
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name: GetEngineState(BaseInitSystem, int)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineState_ShanghaiWindy_Core_BaseInitSystem_System_Int32_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name.vb: GetEngineState(BaseInitSystem, Integer)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem, int)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem, Integer)
+  nameWithType: FlightAPI.GetEngineState(BaseInitSystem, int)
+  nameWithType.vb: FlightAPI.GetEngineState(BaseInitSystem, Integer)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineState*
+  name: GetEngineState
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineState_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineState
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineState
+  nameWithType: FlightAPI.GetEngineState
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name: GetEngineThrottle(BaseInitSystem, int)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineThrottle_ShanghaiWindy_Core_BaseInitSystem_System_Int32_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name.vb: GetEngineThrottle(BaseInitSystem, Integer)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem, int)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem, Integer)
+  nameWithType: FlightAPI.GetEngineThrottle(BaseInitSystem, int)
+  nameWithType.vb: FlightAPI.GetEngineThrottle(BaseInitSystem, Integer)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle*
+  name: GetEngineThrottle
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineThrottle_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle
+  nameWithType: FlightAPI.GetEngineThrottle
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name: GetEngineThrust(BaseInitSystem, int)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineThrust_ShanghaiWindy_Core_BaseInitSystem_System_Int32_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem,System.Int32)
+  name.vb: GetEngineThrust(BaseInitSystem, Integer)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem, int)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem, Integer)
+  nameWithType: FlightAPI.GetEngineThrust(BaseInitSystem, int)
+  nameWithType.vb: FlightAPI.GetEngineThrust(BaseInitSystem, Integer)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust*
+  name: GetEngineThrust
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetEngineThrust_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust
+  nameWithType: FlightAPI.GetEngineThrust
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetFlapPosition(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlapPosition_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetFlapPosition(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition*
+  name: GetFlapPosition
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlapPosition_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlapPosition
+  nameWithType: FlightAPI.GetFlapPosition
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlaps(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetFlaps(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlaps_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetFlaps(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlaps(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetFlaps(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlaps*
+  name: GetFlaps
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlaps_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetFlaps
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlaps
+  nameWithType: FlightAPI.GetFlaps
 - uid: ShanghaiWindy.Core.API.FlightAPI.GetFlightFireList(ShanghaiWindy.Core.FlightInitSystem)
   name: GetFlightFireList(FlightInitSystem)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlightFireList_ShanghaiWindy_Core_FlightInitSystem_
@@ -1324,6 +1569,244 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlightFireList
   nameWithType: FlightAPI.GetFlightFireList
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlightModel(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetFlightModel(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlightModel_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetFlightModel(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlightModel(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetFlightModel(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFlightModel*
+  name: GetFlightModel
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFlightModel_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetFlightModel
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFlightModel
+  nameWithType: FlightAPI.GetFlightModel
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)
+  name: GetForces(BaseInitSystem, out float, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetForces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)
+  name.vb: GetForces(BaseInitSystem, Single, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single, Single)
+  nameWithType: FlightAPI.GetForces(BaseInitSystem, out float, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetForces(BaseInitSystem, Single, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetForces*
+  name: GetForces
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetForces_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetForces
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetForces
+  nameWithType: FlightAPI.GetForces
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name: GetFuel(BaseInitSystem, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFuel_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name.vb: GetFuel(BaseInitSystem, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem, Single, Single)
+  nameWithType: FlightAPI.GetFuel(BaseInitSystem, out float, out float)
+  nameWithType.vb: FlightAPI.GetFuel(BaseInitSystem, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetFuel*
+  name: GetFuel
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetFuel_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetFuel
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetFuel
+  nameWithType: FlightAPI.GetFuel
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetGearPosition(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetGearPosition(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetGearPosition_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetGearPosition(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetGearPosition(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetGearPosition(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetGearPosition(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetGearPosition(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetGearPosition(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetGearPosition*
+  name: GetGearPosition
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetGearPosition_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetGearPosition
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetGearPosition
+  nameWithType: FlightAPI.GetGearPosition
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetHeightAboveGround(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetHeightAboveGround_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetHeightAboveGround(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround*
+  name: GetHeightAboveGround
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetHeightAboveGround_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround
+  nameWithType: FlightAPI.GetHeightAboveGround
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetLoadFactor(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetLoadFactor_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetLoadFactor(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor*
+  name: GetLoadFactor
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetLoadFactor_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor
+  nameWithType: FlightAPI.GetLoadFactor
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetLoadLimits(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetLoadLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetLoadLimits(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetLoadLimits(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetLoadLimits(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits*
+  name: GetLoadLimits
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetLoadLimits_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits
+  nameWithType: FlightAPI.GetLoadLimits
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetMach(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetMach(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetMach_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetMach(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetMach(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetMach(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetMach*
+  name: GetMach
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetMach_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetMach
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetMach
+  nameWithType: FlightAPI.GetMach
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetMass(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetMass(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetMass_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetMass(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetMass(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetMass(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetMass*
+  name: GetMass
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetMass_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetMass
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetMass
+  nameWithType: FlightAPI.GetMass
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetPlayerStick(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetPlayerStick_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetPlayerStick(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetPlayerStick(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetPlayerStick(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick*
+  name: GetPlayerStick
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetPlayerStick_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetPlayerStick
+  nameWithType: FlightAPI.GetPlayerStick
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetRadiator(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Boolean@)
+  name: GetRadiator(BaseInitSystem, out float, out bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetRadiator_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Boolean__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetRadiator(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Boolean@)
+  name.vb: GetRadiator(BaseInitSystem, Single, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetRadiator(ShanghaiWindy.Core.BaseInitSystem, out float, out bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetRadiator(ShanghaiWindy.Core.BaseInitSystem, Single, Boolean)
+  nameWithType: FlightAPI.GetRadiator(BaseInitSystem, out float, out bool)
+  nameWithType.vb: FlightAPI.GetRadiator(BaseInitSystem, Single, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetRadiator*
+  name: GetRadiator
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetRadiator_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetRadiator
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetRadiator
+  nameWithType: FlightAPI.GetRadiator
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Boolean@)
+  name: GetRotor(BaseInitSystem, out float, out float, out float, out bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetRotor_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Boolean__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Boolean@)
+  name.vb: GetRotor(BaseInitSystem, Single, Single, Single, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float, out bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single, Boolean)
+  nameWithType: FlightAPI.GetRotor(BaseInitSystem, out float, out float, out float, out bool)
+  nameWithType.vb: FlightAPI.GetRotor(BaseInitSystem, Single, Single, Single, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetRotor*
+  name: GetRotor
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetRotor_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetRotor
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetRotor
+  nameWithType: FlightAPI.GetRotor
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSideslip(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetSideslip(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSideslip_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetSideslip(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSideslip(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetSideslip(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSideslip*
+  name: GetSideslip
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSideslip_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetSideslip
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSideslip
+  nameWithType: FlightAPI.GetSideslip
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)
+  name: GetSpeedLimits(BaseInitSystem, out float, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSpeedLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)
+  name.vb: GetSpeedLimits(BaseInitSystem, Single, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single, Single)
+  nameWithType: FlightAPI.GetSpeedLimits(BaseInitSystem, out float, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetSpeedLimits(BaseInitSystem, Single, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits*
+  name: GetSpeedLimits
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSpeedLimits_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits
+  nameWithType: FlightAPI.GetSpeedLimits
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetStick(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetStick(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetStick_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetStick(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetStick(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetStick(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetStick(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetStick(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetStick(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetStick*
+  name: GetStick
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetStick_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetStick
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetStick
+  nameWithType: FlightAPI.GetStick
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetSurfaces(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSurfaces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetSurfaces(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetSurfaces(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetSurfaces(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetSurfaces*
+  name: GetSurfaces
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetSurfaces_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetSurfaces
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetSurfaces
+  nameWithType: FlightAPI.GetSurfaces
 - uid: ShanghaiWindy.Core.API.FlightAPI.GetThrottle(ShanghaiWindy.Core.BaseInitSystem)
   name: GetThrottle(BaseInitSystem)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetThrottle_ShanghaiWindy_Core_BaseInitSystem_
@@ -1337,6 +1820,103 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.GetThrottle
   nameWithType: FlightAPI.GetThrottle
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetTrim(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name: GetTrim(BaseInitSystem, out float, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetTrim_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetTrim(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)
+  name.vb: GetTrim(BaseInitSystem, Single, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetTrim(ShanghaiWindy.Core.BaseInitSystem, out float, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetTrim(ShanghaiWindy.Core.BaseInitSystem, Single, Single, Single)
+  nameWithType: FlightAPI.GetTrim(BaseInitSystem, out float, out float, out float)
+  nameWithType.vb: FlightAPI.GetTrim(BaseInitSystem, Single, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetTrim*
+  name: GetTrim
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetTrim_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetTrim
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetTrim
+  nameWithType: FlightAPI.GetTrim
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetTrueAirspeedKmh(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetTrueAirspeedKmh_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetTrueAirspeedKmh(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh*
+  name: GetTrueAirspeedKmh
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetTrueAirspeedKmh_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetTrueAirspeedKmh
+  nameWithType: FlightAPI.GetTrueAirspeedKmh
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetVerticalSpeed(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetVerticalSpeed_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetVerticalSpeed(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed*
+  name: GetVerticalSpeed
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetVerticalSpeed_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetVerticalSpeed
+  nameWithType: FlightAPI.GetVerticalSpeed
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name: GetWing(BaseInitSystem, out float, out float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetWing_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)
+  name.vb: GetWing(BaseInitSystem, Single, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem, out float, out float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem, Single, Single)
+  nameWithType: FlightAPI.GetWing(BaseInitSystem, out float, out float)
+  nameWithType.vb: FlightAPI.GetWing(BaseInitSystem, Single, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetWing*
+  name: GetWing
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetWing_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetWing
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetWing
+  nameWithType: FlightAPI.GetWing
+- uid: ShanghaiWindy.Core.API.FlightAPI.HoldControls(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem)
+  name: HoldControls(LuaBehaviorProxy, BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_HoldControls_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.HoldControls(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.HoldControls(ShanghaiWindy.Core.Lua.LuaBehaviorProxy, ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.HoldControls(LuaBehaviorProxy, BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.HoldControls*
+  name: HoldControls
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_HoldControls_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.HoldControls
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.HoldControls
+  nameWithType: FlightAPI.HoldControls
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsAimSteered(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsAimSteered(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsAimSteered_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsAimSteered(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsAimSteered(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsAimSteered(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsAimSteered*
+  name: IsAimSteered
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsAimSteered_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsAimSteered
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsAimSteered
+  nameWithType: FlightAPI.IsAimSteered
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsBoostOn(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsBoostOn(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsBoostOn_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsBoostOn(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsBoostOn(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsBoostOn(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsBoostOn*
+  name: IsBoostOn
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsBoostOn_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsBoostOn
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsBoostOn
+  nameWithType: FlightAPI.IsBoostOn
 - uid: ShanghaiWindy.Core.API.FlightAPI.IsEngineRunning(ShanghaiWindy.Core.BaseInitSystem)
   name: IsEngineRunning(BaseInitSystem)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsEngineRunning_ShanghaiWindy_Core_BaseInitSystem_
@@ -1363,6 +1943,45 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.IsGearDown
   nameWithType: FlightAPI.IsGearDown
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsHovering(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsHovering(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsHovering_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsHovering(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsHovering(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsHovering(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsHovering*
+  name: IsHovering
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsHovering_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsHovering
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsHovering
+  nameWithType: FlightAPI.IsHovering
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsNearOverload(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsNearOverload(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsNearOverload_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsNearOverload(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsNearOverload(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsNearOverload(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsNearOverload*
+  name: IsNearOverload
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsNearOverload_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsNearOverload
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsNearOverload
+  nameWithType: FlightAPI.IsNearOverload
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsNearStall(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsNearStall(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsNearStall_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsNearStall(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsNearStall(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsNearStall(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsNearStall*
+  name: IsNearStall
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsNearStall_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsNearStall
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsNearStall
+  nameWithType: FlightAPI.IsNearStall
 - uid: ShanghaiWindy.Core.API.FlightAPI.IsOnGround(ShanghaiWindy.Core.BaseInitSystem)
   name: IsOnGround(BaseInitSystem)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsOnGround_ShanghaiWindy_Core_BaseInitSystem_
@@ -1376,6 +1995,45 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.IsOnGround
   nameWithType: FlightAPI.IsOnGround
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsSimulated(ShanghaiWindy.Core.BaseInitSystem)
+  name: IsSimulated(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsSimulated_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.IsSimulated(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsSimulated(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.IsSimulated(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.IsSimulated*
+  name: IsSimulated
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_IsSimulated_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.IsSimulated
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.IsSimulated
+  nameWithType: FlightAPI.IsSimulated
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  name: OnEngineRunningChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnEngineRunningChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy, ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  nameWithType: FlightAPI.OnEngineRunningChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged*
+  name: OnEngineRunningChanged
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnEngineRunningChanged_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnEngineRunningChanged
+  nameWithType: FlightAPI.OnEngineRunningChanged
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate)
+  name: OnFlapsChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaFlapEventDelegate)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnFlapsChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaFlapEventDelegate_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy, ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate)
+  nameWithType: FlightAPI.OnFlapsChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaFlapEventDelegate)
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged*
+  name: OnFlapsChanged
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnFlapsChanged_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnFlapsChanged
+  nameWithType: FlightAPI.OnFlapsChanged
 - uid: ShanghaiWindy.Core.API.FlightAPI.OnGearChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
   name: OnGearChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnGearChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_
@@ -1389,6 +2047,291 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.OnGearChanged
   nameWithType: FlightAPI.OnGearChanged
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  name: OnHoverChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnHoverChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy, ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  nameWithType: FlightAPI.OnHoverChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged*
+  name: OnHoverChanged
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnHoverChanged_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnHoverChanged
+  nameWithType: FlightAPI.OnHoverChanged
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  name: OnNearStallChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnNearStallChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy, ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)
+  nameWithType: FlightAPI.OnNearStallChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)
+- uid: ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged*
+  name: OnNearStallChanged
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_OnNearStallChanged_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.OnNearStallChanged
+  nameWithType: FlightAPI.OnNearStallChanged
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetEngineRunning(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetEngineRunning_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetEngineRunning(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetEngineRunning(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetEngineRunning(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning*
+  name: SetEngineRunning
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetEngineRunning_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetEngineRunning
+  nameWithType: FlightAPI.SetEngineRunning
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetFlaps(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.FlapType)
+  name: SetFlaps(BaseInitSystem, FlapType)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetFlaps_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_FlapType_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetFlaps(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.FlapType)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetFlaps(ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.FlapType)
+  nameWithType: FlightAPI.SetFlaps(BaseInitSystem, FlapType)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetFlaps*
+  name: SetFlaps
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetFlaps_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetFlaps
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetFlaps
+  nameWithType: FlightAPI.SetFlaps
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetGearDown(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetGearDown(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetGearDown_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetGearDown(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetGearDown(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetGearDown(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetGearDown(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetGearDown(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetGearDown(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetGearDown*
+  name: SetGearDown
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetGearDown_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetGearDown
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetGearDown
+  nameWithType: FlightAPI.SetGearDown
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetHover(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetHover(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetHover_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetHover(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetHover(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetHover(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetHover(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetHover(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetHover(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetHover*
+  name: SetHover
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetHover_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetHover
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetHover
+  nameWithType: FlightAPI.SetHover
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetRadiatorAutomatic(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetRadiatorAutomatic_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetRadiatorAutomatic(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetRadiatorAutomatic(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetRadiatorAutomatic(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic*
+  name: SetRadiatorAutomatic
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetRadiatorAutomatic_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetRadiatorAutomatic
+  nameWithType: FlightAPI.SetRadiatorAutomatic
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetTailwheelLocked(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetTailwheelLocked_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetTailwheelLocked(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetTailwheelLocked(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetTailwheelLocked(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked*
+  name: SetTailwheelLocked
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetTailwheelLocked_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetTailwheelLocked
+  nameWithType: FlightAPI.SetTailwheelLocked
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetThrottle(ShanghaiWindy.Core.BaseInitSystem,System.Single)
+  name: SetThrottle(BaseInitSystem, float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetThrottle_ShanghaiWindy_Core_BaseInitSystem_System_Single_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetThrottle(ShanghaiWindy.Core.BaseInitSystem,System.Single)
+  name.vb: SetThrottle(BaseInitSystem, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetThrottle(ShanghaiWindy.Core.BaseInitSystem, float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetThrottle(ShanghaiWindy.Core.BaseInitSystem, Single)
+  nameWithType: FlightAPI.SetThrottle(BaseInitSystem, float)
+  nameWithType.vb: FlightAPI.SetThrottle(BaseInitSystem, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetThrottle*
+  name: SetThrottle
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetThrottle_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetThrottle
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetThrottle
+  nameWithType: FlightAPI.SetThrottle
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetTrim(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightAxis,System.Single)
+  name: SetTrim(BaseInitSystem, FlightAxis, float)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetTrim_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightAxis_System_Single_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetTrim(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightAxis,System.Single)
+  name.vb: SetTrim(BaseInitSystem, FlightAxis, Single)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetTrim(ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.API.FlightAxis, float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetTrim(ShanghaiWindy.Core.BaseInitSystem, ShanghaiWindy.Core.API.FlightAxis, Single)
+  nameWithType: FlightAPI.SetTrim(BaseInitSystem, FlightAxis, float)
+  nameWithType.vb: FlightAPI.SetTrim(BaseInitSystem, FlightAxis, Single)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetTrim*
+  name: SetTrim
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetTrim_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetTrim
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetTrim
+  nameWithType: FlightAPI.SetTrim
+- uid: ShanghaiWindy.Core.API.FlightAxis
+  name: FlightAxis
+  href: api/ShanghaiWindy.Core.API.FlightAxis.html
+  commentId: T:ShanghaiWindy.Core.API.FlightAxis
+  fullName: ShanghaiWindy.Core.API.FlightAxis
+  nameWithType: FlightAxis
+- uid: ShanghaiWindy.Core.API.FlightControlHold
+  name: FlightControlHold
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html
+  commentId: T:ShanghaiWindy.Core.API.FlightControlHold
+  fullName: ShanghaiWindy.Core.API.FlightControlHold
+  nameWithType: FlightControlHold
+- uid: ShanghaiWindy.Core.API.FlightControlHold.Dispose
+  name: Dispose()
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_Dispose
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.Dispose
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.Dispose()
+  nameWithType: FlightControlHold.Dispose()
+- uid: ShanghaiWindy.Core.API.FlightControlHold.Dispose*
+  name: Dispose
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_Dispose_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.Dispose
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.Dispose
+  nameWithType: FlightControlHold.Dispose
+- uid: ShanghaiWindy.Core.API.FlightControlHold.IsActive
+  name: IsActive
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_IsActive
+  commentId: P:ShanghaiWindy.Core.API.FlightControlHold.IsActive
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.IsActive
+  nameWithType: FlightControlHold.IsActive
+- uid: ShanghaiWindy.Core.API.FlightControlHold.IsActive*
+  name: IsActive
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_IsActive_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.IsActive
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.IsActive
+  nameWithType: FlightControlHold.IsActive
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim
+  name: ReleaseAim()
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAim
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim()
+  nameWithType: FlightControlHold.ReleaseAim()
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim*
+  name: ReleaseAim
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAim_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAim
+  nameWithType: FlightControlHold.ReleaseAim
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll
+  name: ReleaseAll()
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAll
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll()
+  nameWithType: FlightControlHold.ReleaseAll()
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll*
+  name: ReleaseAll
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAll_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAll
+  nameWithType: FlightControlHold.ReleaseAll
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis(ShanghaiWindy.Core.API.FlightAxis)
+  name: ReleaseAxis(FlightAxis)
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAxis_ShanghaiWindy_Core_API_FlightAxis_
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis(ShanghaiWindy.Core.API.FlightAxis)
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis(ShanghaiWindy.Core.API.FlightAxis)
+  nameWithType: FlightControlHold.ReleaseAxis(FlightAxis)
+- uid: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis*
+  name: ReleaseAxis
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_ReleaseAxis_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.ReleaseAxis
+  nameWithType: FlightControlHold.ReleaseAxis
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection(Vector3)
+  name: SetAimDirection(Vector3)
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetAimDirection_Vector3_
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection(Vector3)
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection(Vector3)
+  nameWithType: FlightControlHold.SetAimDirection(Vector3)
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection*
+  name: SetAimDirection
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetAimDirection_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetAimDirection
+  nameWithType: FlightControlHold.SetAimDirection
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetAxis(ShanghaiWindy.Core.API.FlightAxis,System.Single)
+  name: SetAxis(FlightAxis, float)
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetAxis_ShanghaiWindy_Core_API_FlightAxis_System_Single_
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.SetAxis(ShanghaiWindy.Core.API.FlightAxis,System.Single)
+  name.vb: SetAxis(FlightAxis, Single)
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetAxis(ShanghaiWindy.Core.API.FlightAxis, float)
+  fullName.vb: ShanghaiWindy.Core.API.FlightControlHold.SetAxis(ShanghaiWindy.Core.API.FlightAxis, Single)
+  nameWithType: FlightControlHold.SetAxis(FlightAxis, float)
+  nameWithType.vb: FlightControlHold.SetAxis(FlightAxis, Single)
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetAxis*
+  name: SetAxis
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetAxis_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.SetAxis
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetAxis
+  nameWithType: FlightControlHold.SetAxis
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetBrake(System.Boolean)
+  name: SetBrake(bool)
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetBrake_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightControlHold.SetBrake(System.Boolean)
+  name.vb: SetBrake(Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetBrake(bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightControlHold.SetBrake(Boolean)
+  nameWithType: FlightControlHold.SetBrake(bool)
+  nameWithType.vb: FlightControlHold.SetBrake(Boolean)
+- uid: ShanghaiWindy.Core.API.FlightControlHold.SetBrake*
+  name: SetBrake
+  href: api/ShanghaiWindy.Core.API.FlightControlHold.html#ShanghaiWindy_Core_API_FlightControlHold_SetBrake_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightControlHold.SetBrake
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightControlHold.SetBrake
+  nameWithType: FlightControlHold.SetBrake
+- uid: ShanghaiWindy.Core.API.FlightEngineState
+  name: FlightEngineState
+  href: api/ShanghaiWindy.Core.API.FlightEngineState.html
+  commentId: T:ShanghaiWindy.Core.API.FlightEngineState
+  fullName: ShanghaiWindy.Core.API.FlightEngineState
+  nameWithType: FlightEngineState
+- uid: ShanghaiWindy.Core.API.FlightModelKind
+  name: FlightModelKind
+  href: api/ShanghaiWindy.Core.API.FlightModelKind.html
+  commentId: T:ShanghaiWindy.Core.API.FlightModelKind
+  fullName: ShanghaiWindy.Core.API.FlightModelKind
+  nameWithType: FlightModelKind
 - uid: ShanghaiWindy.Core.API.FontAPI
   name: FontAPI
   href: api/ShanghaiWindy.Core.API.FontAPI.html
@@ -5575,6 +6518,12 @@ references:
   commentId: T:ShanghaiWindy.Core.Delegate.OnLuaEventDelegate
   fullName: ShanghaiWindy.Core.Delegate.OnLuaEventDelegate
   nameWithType: OnLuaEventDelegate
+- uid: ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate
+  name: OnLuaFlapEventDelegate
+  href: api/ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate.html
+  commentId: T:ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate
+  fullName: ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate
+  nameWithType: OnLuaFlapEventDelegate
 - uid: ShanghaiWindy.Core.Delegate.OnLuaFloatEventDelegate
   name: OnLuaFloatEventDelegate
   href: api/ShanghaiWindy.Core.Delegate.OnLuaFloatEventDelegate.html
@@ -5689,6 +6638,12 @@ references:
   commentId: T:ShanghaiWindy.Core.ERadarWorkMode
   fullName: ShanghaiWindy.Core.ERadarWorkMode
   nameWithType: ERadarWorkMode
+- uid: ShanghaiWindy.Core.FlapType
+  name: FlapType
+  href: api/ShanghaiWindy.Core.FlapType.html
+  commentId: T:ShanghaiWindy.Core.FlapType
+  fullName: ShanghaiWindy.Core.FlapType
+  nameWithType: FlapType
 - uid: ShanghaiWindy.Core.IVehicleController
   name: IVehicleController
   href: api/ShanghaiWindy.Core.IVehicleController.html

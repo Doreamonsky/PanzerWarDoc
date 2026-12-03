@@ -10,7 +10,7 @@
     "baseUrl": "https://doc.game.windyverse.net/",
     "changefreq": "weekly"
   },
-  "source_base_path": "D:/Projects/Panzer-War-Client/Docs/Manual",
+  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/430635720526/scratchpad/site/Docs/Manual",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -328,6 +328,62 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.API.FlightAPI",
       "Summary": "飞行器相关 API\nFlight-related API"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightAxis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightAxis.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightAxis",
+      "Summary": "飞机的操纵轴。\nA control axis of an aircraft."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightControlHold.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightControlHold.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightControlHold",
+      "Summary": "脚本按住的飞机操纵，由 FlightAPI.HoldControls 取得。按住的值一直有效，不用每帧重设；同一操纵被几个句柄按住时，最后取得的句柄优先。\nAircraft controls a script holds, from FlightAPI.HoldControls. A held value stays until changed, there is no need to set it every frame; when several handles hold the same control the newest handle wins."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightEngineState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightEngineState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightEngineState",
+      "Summary": "飞机发动机的状态。\nState of an aircraft engine."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightModelKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightModelKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightModelKind",
+      "Summary": "飞机由哪套气动飞行。\nWhich flight model flies an aircraft."
     },
     {
       "type": "ManagedReference",
@@ -1101,6 +1157,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.Delegate.OnLuaFlapEventDelegate",
+      "Summary": "襟翼档位变化的回调。\nCallback when an aircraft's flap lever moves."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaFloatEventDelegate.yml",
       "output": {
         ".html": {
@@ -1378,6 +1448,20 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.ERadarWorkMode",
       "Summary": "雷达工作模式：关机、搜索、单目标跟踪、格斗、边扫边跟。\nRadar work mode: off, search, single-target track, dogfight (auto-lock), track while scan."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.FlapType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.FlapType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.FlapType",
+      "Summary": "襟翼档位。\nFlap lever position."
     },
     {
       "type": "ManagedReference",
@@ -2470,6 +2554,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/en/mod/lua-api2-engine-gear.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/en/mod/lua-api2-flight.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/en/mod/lua-api2-flight.html"
         }
       },
       "version": ""
@@ -12103,6 +12197,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/mod/lua-api2-engine-gear.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/mod/lua-api2-flight.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/mod/lua-api2-flight.html"
         }
       },
       "version": ""

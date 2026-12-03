@@ -291,7 +291,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="scheme-a-build-the-assets-in-the-editor">Scheme A: build the assets in the editor</h3>
 <ol>
 <li>Create a <code>Data</code> folder in the vehicle folder. In the Project window right-click <strong>Create → Aircraft → Realistic</strong> and create <strong>Aircraft Profile - 拟真飞机档案</strong>, <strong>Flight Model - 拟真飞行模型</strong>, <strong>Contact Table - 拟真飞机接触表</strong>, <strong>Engine - 发动机</strong> and <strong>Propeller - 螺旋桨</strong>. A multi-engine aircraft may have one engine asset per engine or share one.</li>
-<li>Select the profile asset: set <strong>Schema Version</strong> to the SDK's current version (8 when this was written), <strong>Source → Source Kind</strong> to <code>generic</code>, and drag the new assets into <strong>Flight Model</strong> and <strong>Contact Table</strong>.</li>
+<li>Select the profile asset: set <strong>Schema Version</strong> to the SDK's current version (11 when this was written), <strong>Source → Source Kind</strong> to <code>generic</code>, and drag the new assets into <strong>Flight Model</strong> and <strong>Contact Table</strong>.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -378,7 +378,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
     &quot;tool&quot;: &quot;inspect_set&quot;,
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;asset:${hand}/Profile.asset/schemaVersion&quot;,
-      &quot;value&quot;: &quot;8&quot;
+      &quot;value&quot;: &quot;11&quot;
     },
     &quot;expect&quot;: {
       &quot;contains&quot;: &quot;OK:&quot;
@@ -436,15 +436,16 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="scheme-b-write-dataprofilejson-and-import-it">Scheme B: write <code>Data/Profile.json</code> and import it</h3>
 <p>Write <code>Data/Profile.json</code> in the vehicle folder. It holds all the realistic flight data; the editor writes it into assets unchanged, and the game reads the assets. The example's numbers come from the existing Bf 109 F-2 data; write your aircraft's own numbers in the same structure.</p>
 <pre><code class="lang-json">{
-  &quot;schema&quot;: &quot;realistic-aircraft/8&quot;,
-  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;, &quot;datasetVersion&quot;: &quot;&quot;,
+  &quot;schema&quot;: &quot;realistic-aircraft/11&quot;,
+  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;,
               &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
-                               &quot;contactTable&quot;: &quot;&quot;, &quot;cockpitTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
+                               &quot;contactTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
               &quot;importer&quot;: &quot;hand-written&quot; },
   &quot;airframe&quot;:    { &quot;polar&quot;: {}, &quot;mass&quot;: {}, &quot;geometry&quot;: {}, &quot;surfaces&quot;: {}, &quot;drag&quot;: {}, &quot;controlResponse&quot;: {},
                    &quot;performance&quot;: {}, &quot;capabilities&quot;: {}, &quot;reference&quot;: {}, &quot;damage&quot;: {} },
   &quot;powerplant&quot;:  { &quot;fuelLoadKg&quot;: 300, &quot;boostFluidLoadKg&quot;: 0, &quot;engines&quot;: [ { &quot;mount&quot;: {}, &quot;engine&quot;: {}, &quot;propeller&quot;: {} } ] },
-  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {} },
+  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {},
+                   &quot;water&quot;: {}, &quot;arrestorHookPoint&quot;: {} },
   &quot;contacts&quot;:    { &quot;wheelPoints&quot;: [], &quot;airframePoints&quot;: [], &quot;propellerTips&quot;: [], &quot;parts&quot;: [],
                    &quot;cockpitNode&quot;: &quot;Cockpit_D0&quot;, &quot;legCollisionParents&quot;: [] },
   &quot;cockpit&quot;:     { &quot;flapPositions&quot;: 3 }
@@ -563,7 +564,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <li><strong>Gear</strong>: <code>deployed</code> and <code>retracted</code> are the wheel's contact point at the extended and retracted ends. <code>chunks[].angle</code> turns a node from the model's bind pose to the other end, and <code>window</code> is the part of the extension during which the leg moves (0 retracted, 1 extended). The build searches the axis; nodes outside the wheel chain (doors, covers) need an <code>axis</code>.</li>
 <li><strong>Surface direction <code>te</code></strong>: for positive roll the right aileron goes <code>up</code> and the left <code>down</code>; pushing the stick moves the elevator <code>down</code>; right rudder moves the rudder <code>right</code>; flaps go <code>down</code>.</li>
 <li><strong>Wheels</strong>: <code>hook</code> is the extended contact point. For realistic flight it must stay within 2 cm of the profile's contact point.</li>
-<li><strong>Modules</strong>: <code>type</code> is a module type (<code>MainStructure</code>, <code>WingSurface</code>, <code>SurfaceControlRope</code>, <code>Engine</code>, <code>HeatSink</code>, <code>OilPipline</code>, <code>Crew</code>, <code>DriverControl</code>, <code>WheelOrTrack</code> …). Exactly one module has <code>driver: true</code>, or the first hit counts as shot down. Internal parts such as the cockpit, pilot and radiator take <code>shell: false</code>. <code>engine</code> is the engine index.</li>
+<li><strong>Modules</strong>: <code>type</code> is a module type (<code>MainStructure</code>, <code>WingSurface</code>, <code>SurfaceControlRope</code>, <code>Engine</code>, <code>HeatSink</code>, <code>OilPipline</code>, <code>Crew</code>, and the aircraft's own <code>AircraftCockpit</code>, <code>AircraftLandingGear</code>, <code>AircraftFuelTank</code>, <code>AircraftAmmoBox</code> …). An aircraft's cockpit, landing gear, fuel tank and ammunition box take these four aircraft types, not the ground <code>DriverControl</code>, <code>WheelOrTrack</code>, <code>OilTank</code> and <code>AmmoShell</code>: on an aircraft with realistic data a ground type is an <code>ISSUE</code> in validation. Exactly one module has <code>driver: true</code>, or the first hit counts as shot down. Internal parts such as the cockpit, pilot and radiator take <code>shell: false</code>. <code>engine</code> is the engine index. In realistic flight, which part, engine, tank place or oil system of the model each module stands for is written in the profile's <code>airframe.damage.moduleLinks</code>; a module without an entry takes only the game's own module damage.</li>
 <li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code> and <code>spawnPolicy</code> (<code>PlayerPick</code>). Leave <code>assetGuid</code> empty: the first build generates it, and it must not change after release.</li>
 </ul>
 <p>Run <code>check</code> again; it lists what in the body still blocks the build.</p>
@@ -712,16 +713,16 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
   todo  not packed: run Pack (…_pre.prefab)
   todo  no thumbnail: run Thumbnail
-  profile generic BF-109F-2 schema 8, engines 1, parts 23, airframe contact points 20
-  AeroLib Load = 1 from the profile assets, airframe contact points 20
+  profile generic BF-109F-2 schema 11, engines 1, parts 23, airframe contact points 20
+  AeroLib loads the profile assets, airframe contact points 20
   rest pose: pitch 12.99 deg, CG height 1.506 m
   wheel-fit offset (0.0000, 0.0000, 0.0000)
   InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
 </code></pre>
 <ul>
-<li><code>ISSUE</code> lines block packing; fix them one by one and validate again: missing assets, materials outside the table, a profile that disagrees with its assets, wheels more than 2 cm off the profile's contact points, not exactly one driver module, damage visuals that reference missing nodes …</li>
+<li><code>ISSUE</code> lines block packing; fix them one by one and validate again: missing assets, materials outside the table, a profile that disagrees with its assets, wheels more than 2 cm off the profile's contact points, not exactly one driver module, an aircraft with realistic data using a ground module type, damage visuals that reference missing nodes …</li>
 <li><code>todo</code> lines are steps not yet done. <code>not registered in …SharedNestBuild.asset</code> only concerns aircraft built into the client; a mod aircraft goes through the mod build pipeline (section 12), so ignore that line.</li>
-<li>The other lines are facts: whether the realistic data loads (<code>AeroLib Load = 1</code>), the parked attitude, the wheel-fit offset, the module count.</li>
+<li>The other lines are facts: whether the realistic data loads (<code>AeroLib loads the profile assets</code>), the parked attitude, the wheel-fit offset, the module count.</li>
 <li>A scheme A aircraft also gets a <code>Data/Profile.json is missing</code> note: with no JSON to compare, the asset-against-JSON check is skipped and the other checks run as usual.</li>
 </ul>
 <details class="tutorial-mcp">
@@ -811,6 +812,10 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <tr>
 <td><code>the profile assets differ from …/Profile.json</code></td>
 <td><code>Profile.json</code> changed and Profile was not run again</td>
+</tr>
+<tr>
+<td><code>ISSUE module … is the ground type …: use …</code></td>
+<td>Change that module's <code>type</code> in the spec to the aircraft type the message names (section 6) and build again</td>
 </tr>
 <tr>
 <td><code>ISSUE …: … has its renderer off, showing it shows nothing</code></td>
