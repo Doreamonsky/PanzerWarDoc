@@ -128,7 +128,7 @@ return MyBehavior
       &quot;args&quot;: []
     },
     &quot;expect&quot;: {
-      &quot;contains&quot;: &quot;(Int32) 2&quot;
+      &quot;contains&quot;: &quot;(Int32) 3&quot;
     }
   },
   {
@@ -136,7 +136,7 @@ return MyBehavior
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
       &quot;args&quot;: [
-        &quot;local function api2(v) return (v or 1) &gt;= 2 end\nassert(not api2(nil) and not api2(1) and api2(2) and api2(3))\nassert(CS.ShanghaiWindy.Core.API.GameAPI.GetApiVersion() == 2)\nreturn \&quot;API version verified\&quot;\n&quot;,
+        &quot;local function api2(v) return (v or 1) &gt;= 2 end\nassert(not api2(nil) and not api2(1) and api2(2) and api2(3))\nassert(CS.ShanghaiWindy.Core.API.GameAPI.GetApiVersion() &gt;= 3)\nreturn \&quot;API version verified\&quot;\n&quot;,
         &quot;manual-api-version&quot;,
         &quot;null&quot;
       ]
@@ -259,7 +259,7 @@ end
 </tr>
 <tr>
 <td><code>FlightAPI</code></td>
-<td>飞行和起落架。<code>IsOnGround</code>、<code>IsGearDown</code>、<code>GetAirspeedKmh</code>、<code>GetAltitude</code>、<code>GetThrottle</code>、<code>IsEngineRunning</code>、<code>OnGearChanged</code>。</td>
+<td>飞行和起落架。<code>IsOnGround</code>、<code>IsGearDown</code>、<code>GetAirspeedKmh</code>、<code>GetAltitude</code>、<code>GetThrottle</code>、<code>IsEngineRunning</code>、<code>OnGearChanged</code>。气动参数、发动机仪表、油门襟翼等命令和按住操纵（版本 3 起）见 <a href="lua-api2-flight.html">读取飞行参数并接管操纵</a>。</td>
 </tr>
 <tr>
 <td><code>InternalModuleAPI</code></td>
@@ -480,6 +480,7 @@ end
 <li><a href="lua-api2-air-warning.html">敌机接近告警</a></li>
 <li><a href="lua-api2-module-trigger.html">模块损毁动画</a></li>
 <li><a href="lua-api2-engine-gear.html">引擎转速和起落架</a></li>
+<li><a href="lua-api2-flight.html">读取飞行参数并接管操纵</a></li>
 </ul>
 
 </article>

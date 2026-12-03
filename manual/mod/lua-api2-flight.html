@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>读取飞行参数并接管操纵 | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="读取飞行参数并接管操纵 | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/lua-api2-flight/zh-CN.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../tools/tutorials.css">
+<h1 id="读取飞行参数并接管操纵">读取飞行参数并接管操纵</h1>
+<p><strong>中文</strong> | <a href="../en/mod/lua-api2-flight.html">English</a></p>
+<p>在仓库根目录运行以下命令，用本机 Unity MCP 回放本页示例。</p>
+<pre><code class="lang-sh">python Docs/Manual/manual/tools/tutorials.py run lua-api2-flight
+</code></pre>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<p>准备教学样例。<code>${变量}</code> 由配方提供。</p>
+<pre><code class="lang-json">{
+  &quot;variables&quot;: {
+    &quot;script&quot;: &quot;${fixture}/LevelFlight.lua&quot;,
+    &quot;prefab&quot;: &quot;${fixture}/Tutorial_LevelFlight.prefab&quot;
+  },
+  &quot;calls&quot;: [
+    {
+      &quot;tool&quot;: &quot;invoke&quot;,
+      &quot;arguments&quot;: {
+        &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/CreateFolder&quot;,
+        &quot;args&quot;: [
+          &quot;${fixtureParent}&quot;,
+          &quot;${folder}&quot;
+        ]
+      },
+      &quot;expect&quot;: {
+        &quot;contains&quot;: &quot;(String)&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+</details>
+<p><code>FlightAPI</code> 覆盖三套气动：街机固定翼、街机直升机和拟真（AeroLib）。输出接口读姿态、迎角、过载、受力、发动机和操纵面，任何飞机都能读。输入接口只对本地玩家正在驾驶的飞机有效。本页接口需要 <code>GAME_API_VERSION</code> 达到 3。</p>
+<h2 id="1-先判断气动和数据范围">1. 先判断气动和数据范围</h2>
+<p><code>FlightAPI.GetFlightModel(vehicle)</code> 返回 <code>FlightModelKind.ArcadeFixedWing</code>、<code>ArcadeHelicopter</code> 或 <code>Realistic</code>。同一架飞机在拟真房间和普通房间里用的气动不同，进战斗后再判断。</p>
+<p><code>FlightAPI.IsSimulated(vehicle)</code> 表示气动是否在本机计算。本地玩家和本机 AI 的飞机为 <code>true</code>，联机的远程副本、车库展示和残骸为 <code>false</code>。为 <code>false</code> 时只有姿态、速度、高度、迎角、侧滑、起落架、襟翼和转速可读，其余返回 <code>0</code> 或 <code>false</code>。</p>
+<p>角度用度，轴向统一为抬头、右翼下沉、机头向右为正。带多个返回值的函数第一个是布尔值，先判断再用后面的值。发动机序号从 0 开始。</p>
+<h2 id="2-输出">2. 输出</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姿态与运动</td>
+<td><code>GetAttitude</code>（俯仰、横滚、航向）、<code>GetBodyRates</code>（俯仰、横滚、偏航角速度，度/秒）、<code>GetAirspeedKmh</code>（飞行界面的空速）、<code>GetTrueAirspeedKmh</code>、<code>GetMach</code>、<code>GetVerticalSpeed</code>（米/秒）、<code>GetAltitude</code>、<code>GetHeightAboveGround</code></td>
+</tr>
+<tr>
+<td>气流</td>
+<td><code>GetAngleOfAttack</code>、<code>GetSideslip</code>、<code>GetAirDensity</code>、<code>GetDynamicPressure</code></td>
+</tr>
+<tr>
+<td>受力与过载</td>
+<td><code>GetLoadFactor</code>、<code>GetForces</code>（推力、升力、阻力、侧力，牛）、<code>GetMass</code>、<code>GetWing</code>（面积、翼展）</td>
+</tr>
+<tr>
+<td>限制与告警</td>
+<td><code>IsNearStall</code>、<code>IsNearOverload</code>、<code>GetLoadLimits</code>、<code>GetCriticalAngleOfAttack</code>、<code>GetSpeedLimits</code></td>
+</tr>
+<tr>
+<td>发动机</td>
+<td><code>GetEngineCount</code>、<code>GetEngineState</code>、<code>GetEngineRpm</code>、<code>GetEngineThrottle</code>、<code>GetEngineThrust</code>、<code>GetEngineGauges</code>（进气压力、油温、水温、桨距）、<code>IsBoostOn</code>、<code>GetFuel</code>、<code>GetRadiator</code>、<code>GetRotor</code>（总距、旋翼拉力、发动机功率）</td>
+</tr>
+<tr>
+<td>操纵</td>
+<td><code>GetStick</code>（交给气动的杆舵）、<code>GetPlayerStick</code>（玩家自己的输入）、<code>GetSurfaces</code>（舵面实际偏转）、<code>GetThrottle</code>、<code>GetFlaps</code>、<code>GetFlapPosition</code>、<code>GetGearPosition</code>、<code>GetBrake</code>、<code>GetTrim</code>、<code>IsHovering</code>、<code>IsAimSteered</code>、<code>GetAimDirection</code></td>
+</tr>
+<tr>
+<td>事件</td>
+<td><code>OnGearChanged</code>、<code>OnFlapsChanged</code>、<code>OnEngineRunningChanged</code>、<code>OnNearStallChanged</code>、<code>OnHoverChanged</code></td>
+</tr>
+</tbody>
+</table>
+<p>结构过载、发动机仪表、燃油、配平和散热器只有拟真飞机有。街机飞机读这些时返回 <code>false</code>。</p>
+<p><code>GetEngineState</code> 返回 <code>FlightEngineState</code>：<code>None</code>（没有这台发动机）、<code>Off</code>、<code>Starting</code>、<code>Running</code>、<code>Dead</code>（损坏停车）、<code>Seized</code>（卡死）。</p>
+<h2 id="3-一次性命令">3. 一次性命令</h2>
+<p>每个命令返回布尔值，<code>false</code> 表示没有执行。先用 <code>FlightAPI.CanControl(vehicle)</code> 判断能不能控制。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SetThrottle(vehicle, value)</code></td>
+<td>0 到 120，超过 100 为加力。直升机 50 保持高度。</td>
+</tr>
+<tr>
+<td><code>SetGearDown(vehicle, isDown)</code></td>
+<td>收放起落架。</td>
+</tr>
+<tr>
+<td><code>SetFlaps(vehicle, FlapType.Landing)</code></td>
+<td>襟翼档位：<code>None</code>、<code>Combat</code>、<code>TakeOff</code>、<code>Landing</code>。</td>
+</tr>
+<tr>
+<td><code>SetEngineRunning(vehicle, isRunning)</code></td>
+<td>启动或关闭全部发动机。</td>
+</tr>
+<tr>
+<td><code>SetHover(vehicle, isHovering)</code></td>
+<td>直升机悬停、街机固定翼定高。</td>
+</tr>
+<tr>
+<td><code>SetTrim(vehicle, FlightAxis.Pitch, value)</code></td>
+<td>拟真配平，-1 到 1。</td>
+</tr>
+<tr>
+<td><code>SetRadiatorAutomatic</code>、<code>SetTailwheelLocked</code></td>
+<td>拟真散热器和尾轮锁。</td>
+</tr>
+</tbody>
+</table>
+<p>命令只下达一次，玩家随后照常能改。</p>
+<h2 id="4-按住操纵">4. 按住操纵</h2>
+<p><code>FlightAPI.HoldControls(self.script, vehicle)</code> 返回一个 <code>FlightControlHold</code>，不能控制时返回 <code>nil</code>。</p>
+<ul>
+<li><code>hold:SetAxis(FlightAxis.Roll, value)</code> 按住一个轴，范围 -1 到 1。按住后这个轴不再听玩家和鼠标飞控的。按住 0 是回中，交还要用 <code>hold:ReleaseAxis(FlightAxis.Roll)</code>。</li>
+<li><code>hold:SetBrake(true)</code> 踩住机轮刹车。玩家自己的刹车仍然有效。</li>
+<li><code>hold:SetAimDirection(direction)</code> 让飞机自带的飞控朝一个世界方向飞，玩家仍可转视角。<code>FlightAPI.IsAimSteered</code> 为 <code>false</code> 时（拟真飞机关着鼠标飞控）不起作用，改用 <code>SetAxis</code>。</li>
+<li><code>hold:ReleaseAll()</code> 松开全部操纵，<code>hold:Dispose()</code> 结束句柄。</li>
+</ul>
+<p>值会一直按住，不用每帧重设。脚本停止更新时最后一个值仍然按着，不再需要时记得松开。玩家离开飞机、飞机被移除或行为销毁时自动松开，此后 <code>hold.IsActive</code> 为 <code>false</code>。几个脚本按住同一个轴时，最后取得的句柄优先。</p>
+<p>想在玩家输入上叠加控制律，就读 <code>GetPlayerStick</code>，算完再用 <code>SetAxis</code> 写回。</p>
+<h2 id="5-示例平飞助手">5. 示例：平飞助手</h2>
+<p>脚本在屏幕左上显示空速、离地高度、迎角和过载，失速告警时加上 <code>STALL</code>。按 F8 让飞机保持当前航向平飞，再按一次交还。瞄准方向有效时交给自带飞控，否则用横滚和俯仰两个轴做一个简单的阻尼控制。按键只在能控制这架飞机时注册，离开飞机就注销，场上有多架同类飞机也不会重名。</p>
+<pre><code class="lang-lua">Behavior()
+Property = {}
+
+local LevelFlight = class(&quot;LevelFlight&quot;)
+local GUI = CS.UnityEngine.GUI
+local Rect = CS.UnityEngine.Rect
+local Vector3 = CS.UnityEngine.Vector3
+
+local KEY_ACTION = &quot;LevelFlight&quot;
+local KEY = &quot;f8&quot;
+local ROLL_GAIN, ROLL_DAMPING = 0.02, 0.01
+local CLIMB_GAIN, PITCH_DAMPING = 0.04, 0.02
+
+local function clamp(value)
+    return math.max(-1, math.min(1, value))
+end
+
+function LevelFlight:OnVehicleReady(vehicle)
+    if (GAME_API_VERSION or 1) &lt; 3 or not VehicleAPI.IsFlightVehicle(vehicle) or VehicleAPI.IsGarage(vehicle) then
+        self.script:SetUpdateEnabled(false)
+        return
+    end
+    self.vehicle = vehicle
+    self.bound = false
+    FlightAPI.OnNearStallChanged(self.script, vehicle, function(isNearStall)
+        self.nearStall = isNearStall
+    end)
+end
+
+function LevelFlight:OnUpdated()
+    local vehicle = self.vehicle
+    if vehicle == nil then
+        return
+    end
+    local canControl = FlightAPI.CanControl(vehicle)
+    if canControl ~= self.bound then
+        self:Bind(canControl)
+    end
+    if not canControl then
+        return
+    end
+    self.text = string.format(&quot;%.0f km/h  %.0f m  AoA %.1f  G %.1f%s&quot;,
+        FlightAPI.GetAirspeedKmh(vehicle), FlightAPI.GetHeightAboveGround(vehicle),
+        FlightAPI.GetAngleOfAttack(vehicle), FlightAPI.GetLoadFactor(vehicle),
+        self.nearStall and &quot;  STALL&quot; or &quot;&quot;)
+    if self.hold ~= nil and self.hold.IsActive then
+        self:Steer(vehicle)
+    end
+end
+
+function LevelFlight:Bind(isBound)
+    self.bound = isBound
+    self.text = nil
+    if not isBound then
+        self:Release()
+        InputAPI.UnregisterKeyInput(KEY_ACTION)
+        return
+    end
+    InputAPI.RegisterKeyInput(KEY_ACTION, KEY, function()
+        self:Toggle()
+    end, function() end)
+end
+
+function LevelFlight:Toggle()
+    if self.hold ~= nil and self.hold.IsActive then
+        self:Release()
+        return
+    end
+    local ok, _, _, heading = FlightAPI.GetAttitude(self.vehicle)
+    if not ok then
+        return
+    end
+    self.heading = math.rad(heading)
+    self.hold = FlightAPI.HoldControls(self.script, self.vehicle)
+end
+
+function LevelFlight:Release()
+    if self.hold ~= nil then
+        self.hold:Dispose()
+        self.hold = nil
+    end
+end
+
+function LevelFlight:Steer(vehicle)
+    if FlightAPI.IsAimSteered(vehicle) then
+        self.hold:ReleaseAxis(FlightAxis.Roll)
+        self.hold:ReleaseAxis(FlightAxis.Pitch)
+        self.hold:SetAimDirection(Vector3(math.sin(self.heading), 0, math.cos(self.heading)))
+        return
+    end
+    local ok, _, roll = FlightAPI.GetAttitude(vehicle)
+    local hasRates, pitchRate, rollRate = FlightAPI.GetBodyRates(vehicle)
+    if not ok or not hasRates then
+        return
+    end
+    local climb = FlightAPI.GetVerticalSpeed(vehicle)
+    self.hold:SetAxis(FlightAxis.Roll, clamp(-roll * ROLL_GAIN - rollRate * ROLL_DAMPING))
+    self.hold:SetAxis(FlightAxis.Pitch, clamp(-climb * CLIMB_GAIN - pitchRate * PITCH_DAMPING))
+end
+
+function LevelFlight:OnGUI()
+    if self.text ~= nil then
+        GUI.Label(Rect(20, 120, 480, 30), self.text)
+    end
+end
+
+function LevelFlight:OnDestroyed()
+    if self.bound then
+        self:Bind(false)
+    end
+end
+
+return LevelFlight
+</code></pre>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:System.IO.File/Copy&quot;,
+      &quot;args&quot;: [
+        &quot;../../Docs/Manual/tutorials/lua-api2-flight/example.lua&quot;,
+        &quot;${script}&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:UnityEditor.AssetDatabase/ImportAsset&quot;,
+      &quot;args&quot;: [
+        &quot;${script}&quot;,
+        &quot;ForceSynchronousImport&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;OK:&quot;
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;prefab_edit&quot;,
+    &quot;arguments&quot;: {
+      &quot;json&quot;: {
+        &quot;path&quot;: &quot;${prefab}&quot;,
+        &quot;mode&quot;: &quot;create&quot;,
+        &quot;component&quot;: &quot;ShanghaiWindy.Core.Lua.LuaBehaviorMono&quot;,
+        &quot;references&quot;: [
+          {
+            &quot;property&quot;: &quot;luaBehavior&quot;,
+            &quot;asset&quot;: &quot;${script}&quot;,
+            &quot;type&quot;: &quot;ShanghaiWindy.Core.Lua.LuaBehaviorScript&quot;
+          }
+        ]
+      }
+    },
+    &quot;expect&quot;: {
+      &quot;equals&quot;: {
+        &quot;ok&quot;: true
+      }
+    }
+  },
+  {
+    &quot;tool&quot;: &quot;inspect&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;asset:${prefab}/LuaBehaviorMono/luaBehavior/name&quot;
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;(String) LevelFlight&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+<p>双轴控制没有积分项，会带一点爬升或下沉，也需要每帧更新。回放用可控的读数检查脚本分支，并核对接口对 <code>nil</code> 的返回值。不同机型的增益需要在试飞中调整。</p>
+<details class="tutorial-mcp">
+<summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
+<pre><code class="lang-json">[
+  {
+    &quot;tool&quot;: &quot;invoke&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
+      &quot;args&quot;: [
+        &quot;local E = setmetatable({ Behavior = function() end, class = function() return {} end, print = function() end }, { __index = _G })\nlocal control, aimSteered, registered, keyDown, stall = false, true, nil, nil, nil\nlocal axes, released, aim, disposed = {}, {}, nil, 0\nlocal hold = {\n    IsActive = true,\n    SetAxis = function(_, axis, value) axes[axis] = value end,\n    ReleaseAxis = function(_, axis) released[axis] = true end,\n    SetAimDirection = function(_, direction) aim = direction end,\n    Dispose = function(self) self.IsActive = false; disposed = disposed + 1 end,\n}\nE.GAME_API_VERSION = 3\nE.FlightAxis = { Pitch = \&quot;Pitch\&quot;, Roll = \&quot;Roll\&quot;, Yaw = \&quot;Yaw\&quot; }\nE.VehicleAPI = { IsFlightVehicle = function() return true end, IsGarage = function() return false end }\nE.InputAPI = {\n    RegisterKeyInput = function(name, key, performed) assert(registered == nil); registered = name; keyDown = performed end,\n    UnregisterKeyInput = function(name) assert(registered == name); registered = nil end,\n}\nE.FlightAPI = {\n    OnNearStallChanged = function(owner, vehicle, callback) stall = callback end,\n    CanControl = function() return control end,\n    GetAirspeedKmh = function() return 300 end,\n    GetHeightAboveGround = function() return 1000 end,\n    GetAngleOfAttack = function() return 2 end,\n    GetLoadFactor = function() return 1 end,\n    GetAttitude = function() return true, 0, 10, 90 end,\n    GetBodyRates = function() return true, 1, 2, 0 end,\n    GetVerticalSpeed = function() return 5 end,\n    IsAimSteered = function() return aimSteered end,\n    HoldControls = function() hold.IsActive = true; return hold end,\n}\n\nlocal B = assert(loadfile('../../Docs/Manual/tutorials/lua-api2-flight/example.lua', 't', E))()\nlocal script = { SetUpdateEnabled = function() end }\nlocal plane = setmetatable({ script = script }, { __index = B })\nplane:OnVehicleReady({})\nplane:OnUpdated()\nassert(registered == nil and plane.text == nil)\ncontrol = true\nplane:OnUpdated()\nassert(registered == \&quot;LevelFlight\&quot; and plane.text ~= nil and not plane.text:find(\&quot;STALL\&quot;))\nstall(true)\nplane:OnUpdated()\nassert(plane.text:find(\&quot;STALL\&quot;))\nkeyDown()\nplane:OnUpdated()\nassert(math.abs(aim.x - 1) &lt; 0.001 and math.abs(aim.z) &lt; 0.001 and released.Roll and released.Pitch)\naimSteered = false\nplane:OnUpdated()\nassert(math.abs(axes.Roll + 0.22) &lt; 0.001 and math.abs(axes.Pitch + 0.22) &lt; 0.001)\nkeyDown()\nassert(disposed == 1 and plane.hold == nil)\nkeyDown()\ncontrol = false\nplane:OnUpdated()\nassert(registered == nil and disposed == 2 and plane.text == nil)\nplane:OnDestroyed()\nassert(registered == nil)\n\nlocal api = CS.ShanghaiWindy.Core.API.FlightAPI\nassert(api.GetFlightModel(nil) == CS.ShanghaiWindy.Core.API.FlightModelKind.None)\nassert(api.CanControl(nil) == false and api.HoldControls(nil, nil) == nil)\nassert(api.SetThrottle(nil, 50) == false and api.GetEngineCount(nil) == 0)\nlocal ok, pitch = api.GetAttitude(nil)\nassert(ok == false and pitch == 0)\nreturn \&quot;Lua example passed\&quot;\n&quot;,
+        &quot;manual-lua-api2-flight&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;expect&quot;: {
+      &quot;contains&quot;: &quot;Lua example passed&quot;
+    }
+  }
+]
+</code></pre>
+</details>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/mod/lua-api2-flight.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

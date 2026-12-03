@@ -291,7 +291,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="方案-a在编辑器里建资产">方案 A：在编辑器里建资产</h3>
 <ol>
 <li>在载具目录下建 <code>Data</code> 文件夹。在 Project 窗口右键 <strong>Create → Aircraft → Realistic</strong>，依次建 <strong>Aircraft Profile - 拟真飞机档案</strong>、<strong>Flight Model - 拟真飞行模型</strong>、<strong>Contact Table - 拟真飞机接触表</strong>、<strong>Engine - 发动机</strong> 和 <strong>Propeller - 螺旋桨</strong>。多发飞机可以每台发动机各建一份，也可以几台共用一份。</li>
-<li>选中档案资产：<strong>数据格式版本</strong> 填 SDK 当前的版本（编写本文时是 8），<strong>数据来源 → 来源标识</strong> 填 <code>generic</code>，<strong>飞行模型</strong> 和 <strong>接触表</strong> 拖入刚建的资产。</li>
+<li>选中档案资产：<strong>数据格式版本</strong> 填 SDK 当前的版本（编写本文时是 11），<strong>数据来源 → 来源标识</strong> 填 <code>generic</code>，<strong>飞行模型</strong> 和 <strong>接触表</strong> 拖入刚建的资产。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -378,7 +378,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
     &quot;tool&quot;: &quot;inspect_set&quot;,
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;asset:${hand}/Profile.asset/schemaVersion&quot;,
-      &quot;value&quot;: &quot;8&quot;
+      &quot;value&quot;: &quot;11&quot;
     },
     &quot;expect&quot;: {
       &quot;contains&quot;: &quot;OK:&quot;
@@ -436,15 +436,16 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="方案-b写-dataprofilejson-再导入">方案 B：写 <code>Data/Profile.json</code> 再导入</h3>
 <p>在载具目录写 <code>Data/Profile.json</code>。它是拟真飞行的全部数据，编辑器把它原样写成资产，游戏运行时读资产。示例的数值来自已有的 Bf 109 F-2 数据，你的飞机按同样结构写自己的数值。</p>
 <pre><code class="lang-json">{
-  &quot;schema&quot;: &quot;realistic-aircraft/8&quot;,
-  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;, &quot;datasetVersion&quot;: &quot;&quot;,
+  &quot;schema&quot;: &quot;realistic-aircraft/11&quot;,
+  &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;,
               &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
-                               &quot;contactTable&quot;: &quot;&quot;, &quot;cockpitTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
+                               &quot;contactTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
               &quot;importer&quot;: &quot;hand-written&quot; },
   &quot;airframe&quot;:    { &quot;polar&quot;: {}, &quot;mass&quot;: {}, &quot;geometry&quot;: {}, &quot;surfaces&quot;: {}, &quot;drag&quot;: {}, &quot;controlResponse&quot;: {},
                    &quot;performance&quot;: {}, &quot;capabilities&quot;: {}, &quot;reference&quot;: {}, &quot;damage&quot;: {} },
   &quot;powerplant&quot;:  { &quot;fuelLoadKg&quot;: 300, &quot;boostFluidLoadKg&quot;: 0, &quot;engines&quot;: [ { &quot;mount&quot;: {}, &quot;engine&quot;: {}, &quot;propeller&quot;: {} } ] },
-  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {} },
+  &quot;landingGear&quot;: { &quot;leftLeg&quot;: { &quot;wheelContactPath&quot;: [] }, &quot;rightLeg&quot;: {}, &quot;centreLeg&quot;: {}, &quot;airframe&quot;: {},
+                   &quot;water&quot;: {}, &quot;arrestorHookPoint&quot;: {} },
   &quot;contacts&quot;:    { &quot;wheelPoints&quot;: [], &quot;airframePoints&quot;: [], &quot;propellerTips&quot;: [], &quot;parts&quot;: [],
                    &quot;cockpitNode&quot;: &quot;Cockpit_D0&quot;, &quot;legCollisionParents&quot;: [] },
   &quot;cockpit&quot;:     { &quot;flapPositions&quot;: 3 }
@@ -563,7 +564,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <li><strong>起落架</strong>：<code>deployed</code> 和 <code>retracted</code> 是轮子接地点在放下和收起两端的位置。<code>chunks[].angle</code> 是节点从模型的绑定姿态转到另一端的角度，<code>window</code> 是这条腿在放下过程中运动的区间（0 收起，1 放下）。转轴由构建自动搜索；不在轮子链上的节点（舱门、盖板）要写 <code>axis</code>。</li>
 <li><strong>舵面方向 <code>te</code></strong>：正向滚转时右副翼 <code>up</code>、左副翼 <code>down</code>；推杆时升降舵 <code>down</code>；右舵时方向舵 <code>right</code>；襟翼 <code>down</code>。</li>
 <li><strong>轮子</strong>：<code>hook</code> 写放下的接地点，拟真飞行时它和档案里的接地点相差不能超过 2 cm。</li>
-<li><strong>模块</strong>：<code>type</code> 取模块类型（<code>MainStructure</code>、<code>WingSurface</code>、<code>SurfaceControlRope</code>、<code>Engine</code>、<code>HeatSink</code>、<code>OilPipline</code>、<code>Crew</code>、<code>DriverControl</code>、<code>WheelOrTrack</code>……）。恰好一个模块写 <code>driver: true</code>，否则第一次命中就会被判击落。座舱、驾驶员、散热器这类内部件写 <code>shell: false</code>。<code>engine</code> 是发动机序号。</li>
+<li><strong>模块</strong>：<code>type</code> 取模块类型（<code>MainStructure</code>、<code>WingSurface</code>、<code>SurfaceControlRope</code>、<code>Engine</code>、<code>HeatSink</code>、<code>OilPipline</code>、<code>Crew</code>，以及飞机自己的 <code>AircraftCockpit</code>、<code>AircraftLandingGear</code>、<code>AircraftFuelTank</code>、<code>AircraftAmmoBox</code>……）。飞机的座舱、起落架、油箱、弹箱用这四个飞机类型，不用地面的 <code>DriverControl</code>、<code>WheelOrTrack</code>、<code>OilTank</code>、<code>AmmoShell</code>：带拟真数据的飞机用了地面类型，校验会报 <code>ISSUE</code>。恰好一个模块写 <code>driver: true</code>，否则第一次命中就会被判击落。座舱、驾驶员、散热器这类内部件写 <code>shell: false</code>。<code>engine</code> 是发动机序号。拟真飞行里，每个模块代表模型的哪个部件、发动机、油箱位或滑油系统，写在档案的 <code>airframe.damage.moduleLinks</code> 里；没有条目的模块只受游戏自己的模块伤害。</li>
 <li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>），<code>assetGuid</code> 留空，首次构建时自动生成，发布后不要再改。</li>
 </ul>
 <p>写完再跑一次 <code>check</code>，它会列出主体里还有哪些问题挡着构建。</p>
@@ -712,16 +713,16 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
   todo  not packed: run Pack (…_pre.prefab)
   todo  no thumbnail: run Thumbnail
-  profile generic BF-109F-2 schema 8, engines 1, parts 23, airframe contact points 20
-  AeroLib Load = 1 from the profile assets, airframe contact points 20
+  profile generic BF-109F-2 schema 11, engines 1, parts 23, airframe contact points 20
+  AeroLib loads the profile assets, airframe contact points 20
   rest pose: pitch 12.99 deg, CG height 1.506 m
   wheel-fit offset (0.0000, 0.0000, 0.0000)
   InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
 </code></pre>
 <ul>
-<li><code>ISSUE</code> 行会阻止打包，逐条修好再校验：缺资产、表外材质、档案和资产不一致、轮子偏离档案接地点 2 cm 以上、驾驶员模块不是恰好一个、损伤外观引用了缺失的节点……</li>
+<li><code>ISSUE</code> 行会阻止打包，逐条修好再校验：缺资产、表外材质、档案和资产不一致、轮子偏离档案接地点 2 cm 以上、驾驶员模块不是恰好一个、带拟真数据的飞机用了地面模块类型、损伤外观引用了缺失的节点……</li>
 <li><code>todo</code> 行是还没做的步骤。<code>not registered in …SharedNestBuild.asset</code> 只针对客户端内置载具，模组飞机通过模组构建管线打包（第 12 节），这一行可以不管。</li>
-<li>其余是事实行：拟真数据能否装载（<code>AeroLib Load = 1</code>）、停机姿态、轮子拟合偏移、模块数。</li>
+<li>其余是事实行：拟真数据能否装载（<code>AeroLib loads the profile assets</code>）、停机姿态、轮子拟合偏移、模块数。</li>
 <li>方案 A 的飞机会多一条 <code>Data/Profile.json is missing</code> 的提示：没有 JSON 可比，资产和 JSON 的比对跳过，其余检查照常。</li>
 </ul>
 <details class="tutorial-mcp">
@@ -811,6 +812,10 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <tr>
 <td><code>the profile assets differ from …/Profile.json</code></td>
 <td>改了 <code>Profile.json</code> 以后没有重新执行 Profile</td>
+</tr>
+<tr>
+<td><code>ISSUE module … is the ground type …: use …</code></td>
+<td>规格里这个模块的 <code>type</code> 换成报错里的飞机类型（第 6 节），重新构建</td>
 </tr>
 <tr>
 <td><code>ISSUE …: … has its renderer off, showing it shows nothing</code></td>

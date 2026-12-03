@@ -128,7 +128,7 @@ return MyBehavior
       &quot;args&quot;: []
     },
     &quot;expect&quot;: {
-      &quot;contains&quot;: &quot;(Int32) 2&quot;
+      &quot;contains&quot;: &quot;(Int32) 3&quot;
     }
   },
   {
@@ -136,7 +136,7 @@ return MyBehavior
     &quot;arguments&quot;: {
       &quot;path&quot;: &quot;static:ShanghaiWindy.Core.AssetBundleManager/LuaEnv/DoString&quot;,
       &quot;args&quot;: [
-        &quot;local function api2(v) return (v or 1) &gt;= 2 end\nassert(not api2(nil) and not api2(1) and api2(2) and api2(3))\nassert(CS.ShanghaiWindy.Core.API.GameAPI.GetApiVersion() == 2)\nreturn \&quot;API version verified\&quot;\n&quot;,
+        &quot;local function api2(v) return (v or 1) &gt;= 2 end\nassert(not api2(nil) and not api2(1) and api2(2) and api2(3))\nassert(CS.ShanghaiWindy.Core.API.GameAPI.GetApiVersion() &gt;= 3)\nreturn \&quot;API version verified\&quot;\n&quot;,
         &quot;manual-api-version&quot;,
         &quot;null&quot;
       ]
@@ -259,7 +259,7 @@ end
 </tr>
 <tr>
 <td><code>FlightAPI</code></td>
-<td>Flight state and landing gear. <code>IsOnGround</code>, <code>IsGearDown</code>, <code>GetAirspeedKmh</code>, <code>GetAltitude</code>, <code>GetThrottle</code>, <code>IsEngineRunning</code>, <code>OnGearChanged</code>.</td>
+<td>Flight state and landing gear. <code>IsOnGround</code>, <code>IsGearDown</code>, <code>GetAirspeedKmh</code>, <code>GetAltitude</code>, <code>GetThrottle</code>, <code>IsEngineRunning</code>, <code>OnGearChanged</code>. Flight-model parameters, engine gauges, commands such as throttle and flaps, and held controls (from version 3) are in <a href="lua-api2-flight.html">Read flight data and take over the controls</a>.</td>
 </tr>
 <tr>
 <td><code>InternalModuleAPI</code></td>
@@ -480,6 +480,7 @@ end
 <li><a href="lua-api2-air-warning.html">Aircraft warning</a></li>
 <li><a href="lua-api2-module-trigger.html">Module animation trigger</a></li>
 <li><a href="lua-api2-engine-gear.html">Engine RPM and landing gear</a></li>
+<li><a href="lua-api2-flight.html">Read flight data and take over the controls</a></li>
 </ul>
 
 </article>
