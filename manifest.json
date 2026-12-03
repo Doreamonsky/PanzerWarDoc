@@ -331,6 +331,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightAirframePart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightAirframePart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightAirframePart",
+      "Summary": "拟真飞机的机体部件。一种飞机只有其中的一部分。\nAn airframe part of a realistic aircraft. A type has only some of them."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.API.FlightAxis.yml",
       "output": {
         ".html": {
@@ -359,6 +373,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightEngineSmoke.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightEngineSmoke.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightEngineSmoke",
+      "Summary": "拟真飞机的发动机冒烟和着火的程度。\nHow badly a realistic aircraft's engine smokes or burns."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.API.FlightEngineState.yml",
       "output": {
         ".html": {
@@ -373,6 +401,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightEquipment.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightEquipment.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightEquipment",
+      "Summary": "飞机可能有的设备。\nEquipment an aircraft may have."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightFuelTankState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightFuelTankState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightFuelTankState",
+      "Summary": "拟真飞机的油箱漏油和着火的程度。\nHow badly a realistic aircraft's fuel tank leaks or burns."
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/ShanghaiWindy.Core.API.FlightModelKind.yml",
       "output": {
         ".html": {
@@ -384,6 +440,34 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.API.FlightModelKind",
       "Summary": "飞机由哪套气动飞行。\nWhich flight model flies an aircraft."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightSurface.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightSurface.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightSurface",
+      "Summary": "飞机的操纵面种类。\nA kind of control surface of an aircraft."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.API.FlightWheelKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.API.FlightWheelKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.API.FlightWheelKind",
+      "Summary": "飞机的机轮种类。\nWhich wheel of an aircraft a wheel is."
     },
     {
       "type": "ManagedReference",
@@ -1126,6 +1210,34 @@
       "IsMRef": true,
       "Title": "ShanghaiWindy.Core.Delegate.OnKeyUnregistered",
       "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate",
+      "Summary": "拟真飞机机体部件损伤的回调。\nCallback when an airframe part of a realistic aircraft is damaged."
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/ShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "ShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate",
+      "Summary": "拟真飞机机体部件的回调。\nCallback for an airframe part of a realistic aircraft."
     },
     {
       "type": "ManagedReference",

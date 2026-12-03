@@ -150,6 +150,55 @@ public static bool CanControl(BaseInitSystem vehicle)</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetActiveLoadout_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetActiveLoadout(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Stores.cs/#L41">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetActiveLoadout_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetActiveLoadout*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetActiveLoadout_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetActiveLoadout(ShanghaiWindy.Core.BaseInitSystem)">GetActiveLoadout(BaseInitSystem)</h4>
+  <div class="markdown level1 summary">这架飞机带着的挂载方案编号。
+Id of the loadout the aircraft carries.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static string GetActiveLoadout(BaseInitSystem vehicle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">string</span></td>
+        <td>方案编号；没有时为空字符串 Loadout id; an empty string for none</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetAimDirection_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetAimDirection(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -202,7 +251,7 @@ public static Vector3 GetAimDirection(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetAirDensity_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetAirDensity(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L252">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L244">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetAirDensity_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAirDensity*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetAirDensity_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAirDensity(ShanghaiWindy.Core.BaseInitSystem)">GetAirDensity(BaseInitSystem)</h4>
@@ -251,12 +300,12 @@ public static float GetAirDensity(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetAirspeedKmh_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L66">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L83">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetAirspeedKmh_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAirspeedKmh*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetAirspeedKmh_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAirspeedKmh(ShanghaiWindy.Core.BaseInitSystem)">GetAirspeedKmh(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">获取空速（公里/小时），沿机头方向，与飞行界面显示的一致。
-Get the airspeed in km/h along the nose, as the flight HUD shows it.</div>
+  <div class="markdown level1 summary">获取空速（公里/小时），与飞行界面显示的一致：街机为沿机头方向的速度，拟真为表速。要比较不同气动的飞机用 GetTrueAirspeedKmh。
+Get the airspeed in km/h as the flight HUD shows it: along the nose in arcade, indicated in realistic flight. Use GetTrueAirspeedKmh to compare aircraft of different flight models.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -300,7 +349,7 @@ public static float GetAirspeedKmh(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetAltitude_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetAltitude(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L93">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L110">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetAltitude_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAltitude*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetAltitude_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAltitude(ShanghaiWindy.Core.BaseInitSystem)">GetAltitude(BaseInitSystem)</h4>
@@ -349,7 +398,7 @@ public static float GetAltitude(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L180">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L172">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetAngleOfAttack_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem)">GetAngleOfAttack(BaseInitSystem)</h4>
@@ -523,6 +572,65 @@ public static bool GetBodyRates(BaseInitSystem vehicle, out float pitchRate, out
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetBoostFluid_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetBoostFluid(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L412">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetBoostFluid_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetBoostFluid*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetBoostFluid_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetBoostFluid(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)">GetBoostFluid(BaseInitSystem, out float, out float)</h4>
+  <div class="markdown level1 summary">读取拟真飞机的加力液（水甲醇、GM-1 等，千克）。
+Read a realistic aircraft's boost fluid (MW 50, GM-1 and the like), in kg.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetBoostFluid(BaseInitSystem vehicle, out float fluid, out float capacity)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">fluid</span></td>
+        <td>剩余 Fluid left</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">capacity</span></td>
+        <td>满罐 A full tank</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；没有加力液罐或不是在本机计算的拟真飞机时为 false Whether it was read; false without such a tank and for anything but a realistic aircraft simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetBrake_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetBrake(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -530,8 +638,8 @@ public static bool GetBodyRates(BaseInitSystem vehicle, out float pitchRate, out
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetBrake_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetBrake*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetBrake_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetBrake(ShanghaiWindy.Core.BaseInitSystem)">GetBrake(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">获取机轮刹车，0 到 1。
-Get the wheel brake, 0 to 1.</div>
+  <div class="markdown level1 summary">获取机轮刹车的输入，0 到 1。单个机轮上的刹车见 GetWheelBrake。
+Get the wheel brake asked for, 0 to 1. GetWheelBrake has the brake on one wheel.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -575,7 +683,7 @@ public static float GetBrake(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetCriticalAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L335">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L327">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetCriticalAngleOfAttack_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetCriticalAngleOfAttack_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetCriticalAngleOfAttack(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)">GetCriticalAngleOfAttack(BaseInitSystem, out float, out float)</h4>
@@ -634,7 +742,7 @@ public static bool GetCriticalAngleOfAttack(BaseInitSystem vehicle, out float po
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetDynamicPressure_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L264">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L256">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetDynamicPressure_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetDynamicPressure_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetDynamicPressure(ShanghaiWindy.Core.BaseInitSystem)">GetDynamicPressure(BaseInitSystem)</h4>
@@ -680,10 +788,84 @@ public static float GetDynamicPressure(BaseInitSystem vehicle)</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineCondition_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Int32__System_Int32__System_Boolean__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineCondition(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Int32%40%2CSystem.Int32%40%2CSystem.Boolean%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L286">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineCondition_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineCondition*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineCondition_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Int32__System_Int32__System_Boolean__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineCondition(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Int32@,System.Int32@,System.Boolean@)">GetEngineCondition(BaseInitSystem, int, out float, out int, out int, out bool)</h4>
+  <div class="markdown level1 summary">读取拟真飞机一台发动机的损伤。远程副本也能读。
+Read the damage of one engine of a realistic aircraft. Works for remote copies too.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetEngineCondition(BaseInitSystem vehicle, int index, out float readiness, out int cylinders, out int workingCylinders, out bool isOilLeaking)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>发动机序号，从 0 开始 Engine index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">readiness</span></td>
+        <td>还能出的力，0 到 1 How much it can still give, 0 to 1</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">cylinders</span></td>
+        <td>气缸数，喷气和火箭发动机为 0 Cylinders, 0 on a jet or rocket</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">workingCylinders</span></td>
+        <td>还在工作的气缸数 Cylinders still working</td>
+      </tr>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td><span class="parametername">isOilLeaking</span></td>
+        <td>是否漏滑油 Whether it leaks oil</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；街机飞机为 false Whether it was read; false for arcade aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineCount_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineCount(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L19">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L24">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineCount_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineCount*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineCount_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineCount(ShanghaiWindy.Core.BaseInitSystem)">GetEngineCount(BaseInitSystem)</h4>
@@ -732,7 +914,7 @@ public static int GetEngineCount(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineGauges_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L169">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L174">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineGauges_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineGauges_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineGauges(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@,System.Single@)">GetEngineGauges(BaseInitSystem, int, out float, out float, out float, out float, out float, out float)</h4>
@@ -813,10 +995,74 @@ public static bool GetEngineGauges(BaseInitSystem vehicle, int index, out float 
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEnginePower_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEnginePower(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L260">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetEnginePower_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEnginePower*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEnginePower_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEnginePower(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@)">GetEnginePower(BaseInitSystem, int, out float, out float)</h4>
+  <div class="markdown level1 summary">读取拟真飞机一台活塞发动机的轴功率。喷气和火箭发动机看 GetEngineThrust。
+Read the shaft power of one piston engine of a realistic aircraft. GetEngineThrust has a jet's or rocket's thrust.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetEnginePower(BaseInitSystem vehicle, int index, out float power, out float torque)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>发动机序号，从 0 开始 Engine index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">power</span></td>
+        <td>功率（千瓦） Power in kW</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">torque</span></td>
+        <td>扭矩（牛·米） Torque in N m</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；不是在本机计算的拟真活塞发动机时为 false Whether it was read; false for anything but a realistic piston engine simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineRpm_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L80">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L85">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineRpm_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineRpm_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineRpm(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetEngineRpm(BaseInitSystem, int)</h4>
@@ -867,10 +1113,64 @@ public static float GetEngineRpm(BaseInitSystem vehicle, int index)</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineSmoke_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineSmoke(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L317">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineSmoke_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineSmoke*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineSmoke_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineSmoke(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetEngineSmoke(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">获取拟真飞机一台发动机冒烟和着火的程度。远程副本也能读。
+Get how badly one engine of a realistic aircraft smokes or burns. Works for remote copies too.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static FlightEngineSmoke GetEngineSmoke(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>发动机序号，从 0 开始 Engine index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightEngineSmoke.html">FlightEngineSmoke</a></td>
+        <td>程度；街机飞机为 Clean How badly; Clean for arcade aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineState_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L48">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L53">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineState_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineState*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineState_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineState(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetEngineState(BaseInitSystem, int)</h4>
@@ -924,7 +1224,7 @@ public static FlightEngineState GetEngineState(BaseInitSystem vehicle, int index
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineThrottle_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L111">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L116">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineThrottle_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineThrottle_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineThrottle(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetEngineThrottle(BaseInitSystem, int)</h4>
@@ -978,7 +1278,7 @@ public static float GetEngineThrottle(BaseInitSystem vehicle, int index)</code><
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetEngineThrust_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L136">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L141">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetEngineThrust_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetEngineThrust_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetEngineThrust(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetEngineThrust(BaseInitSystem, int)</h4>
@@ -1085,8 +1385,8 @@ public static float GetFlapPosition(BaseInitSystem vehicle)</code></pre>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetFlaps_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFlaps*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetFlaps_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFlaps(ShanghaiWindy.Core.BaseInitSystem)">GetFlaps(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">获取襟翼档位。
-Get the flap lever's position.</div>
+  <div class="markdown level1 summary">获取襟翼档位。AI 和联机远程的拟真飞机没有档位杆，按襟翼放下的程度归到最近的档。
+Get the flap lever's position. A realistic aircraft flown by an AI or remotely has no lever; how far its flaps are down picks the position.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -1228,7 +1528,7 @@ public static FlightModelKind GetFlightModel(BaseInitSystem vehicle)</code></pre
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetForces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L485">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L477">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetForces_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetForces*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetForces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetForces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)">GetForces(BaseInitSystem, out float, out float, out float, out float)</h4>
@@ -1297,7 +1597,7 @@ public static bool GetForces(BaseInitSystem vehicle, out float thrust, out float
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetFuel_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L234">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L389">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetFuel_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFuel*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetFuel_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFuel(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)">GetFuel(BaseInitSystem, out float, out float)</h4>
@@ -1348,6 +1648,60 @@ public static bool GetFuel(BaseInitSystem vehicle, out float fuel, out float cap
       <tr>
         <td><span class="xref">bool</span></td>
         <td>是否读到；街机飞机不耗油，和远程副本一样为 false Whether it was read; false for arcade aircraft, which burn none, and remote copies</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetFuelTankState_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetFuelTankState(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L435">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetFuelTankState_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFuelTankState*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetFuelTankState_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetFuelTankState(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetFuelTankState(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">获取拟真飞机一个油箱漏油和着火的程度，机体部件 Tank1 到 Tank4 就是这四个油箱。远程副本也能读。
+Get how badly one fuel tank of a realistic aircraft leaks or burns; the airframe parts Tank1 to Tank4 are these four tanks. Works for remote copies too.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static FlightFuelTankState GetFuelTankState(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>油箱序号，0 到 3 Tank index, 0 to 3</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightFuelTankState.html">FlightFuelTankState</a></td>
+        <td>程度；街机飞机和没有这个油箱时为 Intact How badly; Intact for arcade aircraft and without such a tank</td>
       </tr>
     </tbody>
   </table>
@@ -1424,8 +1778,8 @@ public static bool GetGearPosition(BaseInitSystem vehicle, out float left, out f
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetHeightAboveGround_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetHeightAboveGround_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetHeightAboveGround(ShanghaiWindy.Core.BaseInitSystem)">GetHeightAboveGround(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">获取重心离地高度（米）。下方没有地面，或是拟真飞机的远程副本时为 math.huge。每个物理步最多发一条射线。
-Get the height of the centre of mass above the ground in metres. math.huge with no ground below and for a remote copy of a realistic aircraft. One ray at most per physics step.</div>
+  <div class="markdown level1 summary">获取重心离地高度（米）。下方没有地面时为 math.huge。每个物理步最多发一条射线。
+Get the height of the centre of mass above the ground in metres. math.huge with no ground below. One ray at most per physics step.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -1469,7 +1823,7 @@ public static float GetHeightAboveGround(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetLoadFactor_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L225">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L217">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetLoadFactor_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetLoadFactor_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadFactor(ShanghaiWindy.Core.BaseInitSystem)">GetLoadFactor(BaseInitSystem)</h4>
@@ -1518,7 +1872,7 @@ public static float GetLoadFactor(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetLoadLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L310">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L302">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetLoadLimits_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetLoadLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)">GetLoadLimits(BaseInitSystem, out float, out float, out float)</h4>
@@ -1579,6 +1933,55 @@ public static bool GetLoadLimits(BaseInitSystem vehicle, out float positive, out
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetLoadouts_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetLoadouts(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Stores.cs/#L14">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetLoadouts_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadouts*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetLoadouts_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetLoadouts(ShanghaiWindy.Core.BaseInitSystem)">GetLoadouts(BaseInitSystem)</h4>
+  <div class="markdown level1 summary">这架飞机在当前气动下可选的挂载方案编号，第一个是默认方案。
+Ids of the loadouts the aircraft is offered with its flight model; the first is the default.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static List&lt;string&gt; GetLoadouts(BaseInitSystem vehicle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">string</span>&gt;</td>
+        <td>方案编号；没有挂载的飞机为空 Loadout ids; empty for an aircraft without loadouts</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetMach_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetMach(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -1631,7 +2034,7 @@ public static float GetMach(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetMass_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetMass(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L419">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L411">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetMass_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetMass*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetMass_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetMass(ShanghaiWindy.Core.BaseInitSystem)">GetMass(BaseInitSystem)</h4>
@@ -1672,6 +2075,60 @@ public static float GetMass(BaseInitSystem vehicle)</code></pre>
       <tr>
         <td><span class="xref">float</span></td>
         <td>质量（千克）；不在本机计算时为 0 Mass in kg; 0 when not simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetPartDamage_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightAirframePart_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetPartDamage(ShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.API.FlightAirframePart)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L125">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetPartDamage_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetPartDamage*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetPartDamage_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightAirframePart_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetPartDamage(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightAirframePart)">GetPartDamage(BaseInitSystem, FlightAirframePart)</h4>
+  <div class="markdown level1 summary">获取拟真飞机一个机体部件的损伤等级。
+Get the damage level of one airframe part of a realistic aircraft.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static int GetPartDamage(BaseInitSystem vehicle, FlightAirframePart part)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightAirframePart.html">FlightAirframePart</a></td>
+        <td><span class="parametername">part</span></td>
+        <td>部件 Part</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td>0 完好到 3 最重；街机飞机为 0 0 intact to 3 worst; 0 for arcade aircraft</td>
       </tr>
     </tbody>
   </table>
@@ -1741,6 +2198,80 @@ public static bool GetPlayerStick(BaseInitSystem vehicle, out float pitch, out f
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetPropeller_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Boolean__System_Boolean__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetPropeller(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Boolean%40%2CSystem.Boolean%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L211">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetPropeller_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetPropeller*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetPropeller_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Boolean__System_Boolean__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetPropeller(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Boolean@,System.Boolean@)">GetPropeller(BaseInitSystem, int, out float, out float, out bool, out bool)</h4>
+  <div class="markdown level1 summary">读取一台发动机的螺旋桨。
+Read one engine's propeller.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetPropeller(BaseInitSystem vehicle, int index, out float rpm, out float radius, out bool isFeathered, out bool isDamaged)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>发动机序号，从 0 开始 Engine index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">rpm</span></td>
+        <td>桨的转速（转/分），拟真已算上减速比 Propeller rpm; on a realistic aircraft past the reduction gear</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">radius</span></td>
+        <td>桨叶半径（米）；街机为 0 Blade radius in metres; 0 in arcade</td>
+      </tr>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td><span class="parametername">isFeathered</span></td>
+        <td>是否顺桨；街机和远程副本为 false Whether it is feathered; false in arcade and for remote copies</td>
+      </tr>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td><span class="parametername">isDamaged</span></td>
+        <td>桨是否打坏；街机为 false Whether it is broken; false in arcade</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；没有螺旋桨的发动机和直升机为 false Whether it was read; false for an engine without a propeller and for helicopters</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetRadiator_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Boolean__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetRadiator(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Boolean%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -1803,7 +2334,7 @@ public static bool GetRadiator(BaseInitSystem vehicle, out float opening, out bo
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetRotor_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Boolean__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Boolean%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L259">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L453">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetRotor_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetRotor*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetRotor_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Boolean__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetRotor(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Boolean@)">GetRotor(BaseInitSystem, out float, out float, out float, out bool)</h4>
@@ -1872,7 +2403,7 @@ public static bool GetRotor(BaseInitSystem vehicle, out float collective, out fl
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetSideslip_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetSideslip(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L202">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L194">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetSideslip_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSideslip*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetSideslip_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSideslip(ShanghaiWindy.Core.BaseInitSystem)">GetSideslip(BaseInitSystem)</h4>
@@ -1921,7 +2452,7 @@ public static float GetSideslip(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetSpeedLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L372">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L364">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetSpeedLimits_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetSpeedLimits_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSpeedLimits(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@,System.Single@)">GetSpeedLimits(BaseInitSystem, out float, out float, out float, out float)</h4>
@@ -2051,6 +2582,183 @@ public static bool GetStick(BaseInitSystem vehicle, out float pitch, out float r
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetStores_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetStores(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Stores.cs/#L54">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetStores_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetStores*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetStores_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetStores(ShanghaiWindy.Core.BaseInitSystem)">GetStores(BaseInitSystem)</h4>
+  <div class="markdown level1 summary">各挂点现在挂着什么，按挂点次序；投掉、打光或从没挂过的挂点是空字符串。
+What hangs on each hardpoint now, in their order; an empty string where nothing does.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static List&lt;string&gt; GetStores(BaseInitSystem vehicle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">string</span>&gt;</td>
+        <td>挂载物编号；没有挂载的飞机为空 Store ids; empty for an aircraft without hardpoints</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetSupercharger_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Int32__System_Int32__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetSupercharger(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Int32%40%2CSystem.Int32%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L334">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetSupercharger_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSupercharger*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetSupercharger_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Int32__System_Int32__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSupercharger(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Int32@,System.Int32@)">GetSupercharger(BaseInitSystem, int, out int, out int)</h4>
+  <div class="markdown level1 summary">读取拟真飞机一台发动机的增压器。
+Read the supercharger of one engine of a realistic aircraft.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetSupercharger(BaseInitSystem vehicle, int index, out int gear, out int gearCount)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>发动机序号，从 0 开始 Engine index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">gear</span></td>
+        <td>现在的挡位，从 1 开始 The gear it is in, from 1</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">gearCount</span></td>
+        <td>挡数 Number of gears</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；没有增压器或不是在本机计算的拟真飞机时为 false Whether it was read; false without a supercharger and for anything but a realistic aircraft simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetSurfaceAngle_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightSurface_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetSurfaceAngle(ShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.API.FlightSurface%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L20">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetSurfaceAngle_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSurfaceAngle*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetSurfaceAngle_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightSurface_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSurfaceAngle(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightSurface,System.Single@,System.Single@)">GetSurfaceAngle(BaseInitSystem, FlightSurface, out float, out float)</h4>
+  <div class="markdown level1 summary">读取一种操纵面在模型上的偏转角（度）；同种的几片取平均。
+Read the angle one kind of control surface shows on the model, in degrees; the mean of its pieces.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetSurfaceAngle(BaseInitSystem vehicle, FlightSurface surface, out float angle, out float limit)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightSurface.html">FlightSurface</a></td>
+        <td><span class="parametername">surface</span></td>
+        <td>操纵面 Control surface</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">angle</span></td>
+        <td>偏转角（度）：升降舵抬头为正，副翼右翼下沉为正，方向舵机头向右为正，襟翼放下为正 Angle in degrees: elevator nose up, aileron right wing down, rudder nose right and flaps down are positive</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">limit</span></td>
+        <td>最大偏转角（度） The most it turns, in degrees</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到；模型没有这种操纵面时为 false Whether it was read; false when the model has no such surface</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetSurfaces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -2058,8 +2766,8 @@ public static bool GetStick(BaseInitSystem vehicle, out float pitch, out float r
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetSurfaces_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSurfaces*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetSurfaces_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetSurfaces(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@,System.Single@)">GetSurfaces(BaseInitSystem, out float, out float, out float)</h4>
-  <div class="markdown level1 summary">读取舵面的实际偏转，-1 到 1。远程副本也能读。
-Read the control surfaces' actual deflections, -1 to 1. Works for remote copies too.</div>
+  <div class="markdown level1 summary">读取舵面的实际偏转，-1 到 1。联机的远程拟真飞机也能读，远程街机飞机的不同步。角度见 GetSurfaceAngle。
+Read the control surfaces' actual deflections, -1 to 1. Works for remote realistic aircraft too; a remote arcade aircraft's are not sent. GetSurfaceAngle has them in degrees.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -2118,12 +2826,12 @@ public static bool GetSurfaces(BaseInitSystem vehicle, out float elevator, out f
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetThrottle_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetThrottle(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L106">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L123">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetThrottle_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetThrottle*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetThrottle_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetThrottle(ShanghaiWindy.Core.BaseInitSystem)">GetThrottle(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">获取油门，0 到 120，超过 100 为加力；直升机是要的速度，占极速的百分比（0 到 100）。
-Get the throttle, 0 to 120; above 100 is boost. A helicopter's is the speed asked for, % of its top speed (0 to 100).</div>
+  <div class="markdown level1 summary">获取油门，0 到 120（拟真到 110），超过 100 为加力。直升机由玩家驾驶时 50 为保持高度、越大爬升越快，由 AI 驾驶时是要的速度占极速的百分比。
+Get the throttle, 0 to 120 (110 in realistic flight), above 100 is boost. A helicopter the player flies holds its height at 50 and climbs above it; one an AI flies has the speed asked for, % of its top speed.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -2158,7 +2866,7 @@ public static float GetThrottle(BaseInitSystem vehicle)</code></pre>
     <tbody>
       <tr>
         <td><span class="xref">float</span></td>
-        <td>油门 Throttle</td>
+        <td>油门；联机的远程飞机不同步油门，停在出生时的值，请改看 GetEngineRpm 和 IsEngineRunning Throttle; a remote aircraft's is not sent and stays as it spawned: see GetEngineRpm and IsEngineRunning</td>
       </tr>
     </tbody>
   </table>
@@ -2326,10 +3034,418 @@ public static float GetVerticalSpeed(BaseInitSystem vehicle)</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelBrake_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelBrake(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L152">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelBrake_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelBrake*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelBrake_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelBrake(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetWheelBrake(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">获取一个机轮上的刹车，0 到 1。已经算上差动刹车和防拿大顶的限制，所以左右轮可以不同，也可以比 GetBrake 小。
+Get the brake on one wheel, 0 to 1. Differential braking and the nose-over limit are in it, so the sides may differ and it may be less than GetBrake.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static float GetWheelBrake(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td>刹车；没有刹车的机轮和不在本机计算时为 0 Brake; 0 for a wheel without brakes and when not simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelCount_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelCount(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L17">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelCount_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelCount*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelCount_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelCount(ShanghaiWindy.Core.BaseInitSystem)">GetWheelCount(BaseInitSystem)</h4>
+  <div class="markdown level1 summary">获取机轮数量。固定翼（街机和拟真）固定为 3：0 左主轮、1 右主轮、2 前轮或尾轮，一条腿上的几个轮子算一个；直升机为轮式碰撞体的数量，滑橇为 0。
+Get the number of wheels. A fixed-wing aircraft (arcade or realistic) always has 3: 0 left main, 1 right main, 2 nose or tail, the tyres of one leg counting as one. A helicopter has its wheel colliders, 0 on skids.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static int GetWheelCount(BaseInitSystem vehicle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td>机轮数量 Number of wheels</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelKind_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelKind(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L30">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelKind_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelKind*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelKind_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelKind(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetWheelKind(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">获取一个机轮的位置种类。
+Get which wheel of the aircraft a wheel is.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static FlightWheelKind GetWheelKind(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightWheelKind.html">FlightWheelKind</a></td>
+        <td>种类；没有这个机轮时为 None Kind; None when there is no such wheel</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelMotion_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelMotion(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L135">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelMotion_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelMotion*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelMotion_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelMotion(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Single@)">GetWheelMotion(BaseInitSystem, int, out float, out float, out float)</h4>
+  <div class="markdown level1 summary">读取一个机轮的滚动和转向。离地后轮子自己慢慢停下。
+Read a wheel's rolling and steering. Off the ground it spins down by itself.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetWheelMotion(BaseInitSystem vehicle, int index, out float speed, out float rpm, out float steer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">speed</span></td>
+        <td>滚动速度（米/秒），向前为正 Rolling speed in m/s, forward positive</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">rpm</span></td>
+        <td>转速（转/分） Revolutions per minute</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">steer</span></td>
+        <td>转向角（度），向右为正；自由尾轮为它摆到的角度 Steering angle in degrees, right positive; a free tail wheel's swivel</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到 Whether it was read</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelPosition_ShanghaiWindy_Core_BaseInitSystem_System_Int32_Vector3__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelPosition(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CVector3%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L70">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelPosition_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelPosition*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelPosition_ShanghaiWindy_Core_BaseInitSystem_System_Int32_Vector3__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelPosition(ShanghaiWindy.Core.BaseInitSystem,System.Int32,Vector3@)">GetWheelPosition(BaseInitSystem, int, out Vector3)</h4>
+  <div class="markdown level1 summary">读取一个机轮中心的世界坐标。有起落架数据的飞机跟着模型收放。
+Read the world position of a wheel's centre. On an aircraft with landing gear data it follows the model up and down.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetWheelPosition(BaseInitSystem vehicle, int index, out Vector3 position)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Vector3</span></td>
+        <td><span class="parametername">position</span></td>
+        <td>世界坐标 World position</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到 Whether it was read</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelRadius_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelRadius(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L56">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelRadius_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelRadius*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelRadius_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelRadius(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">GetWheelRadius(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">获取一个机轮的轮胎半径（米）。
+Get a wheel's tyre radius in metres.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static float GetWheelRadius(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td>半径（米）；没有这个机轮或不知道时为 0 Radius in metres; 0 when there is no such wheel or it is not known</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWheelSuspension_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWheelSuspension(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32%2CSystem.Single%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L114">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_GetWheelSuspension_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelSuspension*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWheelSuspension_ShanghaiWindy_Core_BaseInitSystem_System_Int32_System_Single__System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWheelSuspension(ShanghaiWindy.Core.BaseInitSystem,System.Int32,System.Single@,System.Single@,System.Single@)">GetWheelSuspension(BaseInitSystem, int, out float, out float, out float)</h4>
+  <div class="markdown level1 summary">读取一个机轮的支柱。
+Read a wheel's strut.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool GetWheelSuspension(BaseInitSystem vehicle, int index, out float extension, out float travel, out float load)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">extension</span></td>
+        <td>起落架放下的程度，0 收起，1 放下 How far the leg is down, 0 up, 1 down</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">travel</span></td>
+        <td>支柱行程（米），以停放时为 0，压缩为正，伸长为负；直升机收起时为 0 Strut travel in metres from where it rests, compressed positive, hanging negative; 0 on a helicopter with its gear up</td>
+      </tr>
+      <tr>
+        <td><span class="xref">float</span></td>
+        <td><span class="parametername">load</span></td>
+        <td>地面给的支撑力（牛）；不在本机计算时为 0 Load from the ground in newtons; 0 when not simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否读到 Whether it was read</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_GetWing_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L448">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L440">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_GetWing_" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWing*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_GetWing_ShanghaiWindy_Core_BaseInitSystem_System_Single__System_Single__" data-uid="ShanghaiWindy.Core.API.FlightAPI.GetWing(ShanghaiWindy.Core.BaseInitSystem,System.Single@,System.Single@)">GetWing(BaseInitSystem, out float, out float)</h4>
@@ -2380,6 +3496,60 @@ public static bool GetWing(BaseInitSystem vehicle, out float area, out float spa
       <tr>
         <td><span class="xref">bool</span></td>
         <td>是否读到；直升机和远程副本为 false Whether it was read; false for helicopters and remote copies</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_HasEquipment_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightEquipment_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.HasEquipment(ShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.API.FlightEquipment)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L85">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_HasEquipment_" data-uid="ShanghaiWindy.Core.API.FlightAPI.HasEquipment*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_HasEquipment_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightEquipment_" data-uid="ShanghaiWindy.Core.API.FlightAPI.HasEquipment(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightEquipment)">HasEquipment(BaseInitSystem, FlightEquipment)</h4>
+  <div class="markdown level1 summary">飞机有没有某样设备。没有的设备，对应的命令不起作用。
+Whether the aircraft has a piece of equipment. A command for one it lacks does nothing.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool HasEquipment(BaseInitSystem vehicle, FlightEquipment equipment)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightEquipment.html">FlightEquipment</a></td>
+        <td><span class="parametername">equipment</span></td>
+        <td>设备 Equipment</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>有没有 Whether it has it</td>
       </tr>
     </tbody>
   </table>
@@ -2491,7 +3661,7 @@ public static bool IsAimSteered(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsBoostOn_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsBoostOn(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L201">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Engine.cs/#L356">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsBoostOn_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsBoostOn*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsBoostOn_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsBoostOn(ShanghaiWindy.Core.BaseInitSystem)">IsBoostOn(BaseInitSystem)</h4>
@@ -2540,7 +3710,7 @@ public static bool IsBoostOn(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsEngineRunning_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsEngineRunning(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L119">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L136">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsEngineRunning_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsEngineRunning*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsEngineRunning_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsEngineRunning(ShanghaiWindy.Core.BaseInitSystem)">IsEngineRunning(BaseInitSystem)</h4>
@@ -2589,7 +3759,7 @@ public static bool IsEngineRunning(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsGearDown_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsGearDown(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L53">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L70">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsGearDown_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsGearDown*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsGearDown_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsGearDown(ShanghaiWindy.Core.BaseInitSystem)">IsGearDown(BaseInitSystem)</h4>
@@ -2687,7 +3857,7 @@ public static bool IsHovering(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsNearOverload_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsNearOverload(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L294">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L286">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsNearOverload_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsNearOverload*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsNearOverload_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsNearOverload(ShanghaiWindy.Core.BaseInitSystem)">IsNearOverload(BaseInitSystem)</h4>
@@ -2736,7 +3906,7 @@ public static bool IsNearOverload(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsNearStall_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsNearStall(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L282">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L274">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsNearStall_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsNearStall*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsNearStall_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsNearStall(ShanghaiWindy.Core.BaseInitSystem)">IsNearStall(BaseInitSystem)</h4>
@@ -2785,15 +3955,17 @@ public static bool IsNearStall(BaseInitSystem vehicle)</code></pre>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsOnGround_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsOnGround(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L40">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L57">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsOnGround_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsOnGround*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsOnGround_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsOnGround(ShanghaiWindy.Core.BaseInitSystem)">IsOnGround(BaseInitSystem)</h4>
   <div class="markdown level1 summary">飞机是否着地，与游戏自己的起降判定相同：任一机轮接地；起落架放下时机轮附近有地面或建筑也算。
 起落架放下且离地时，每次调用会为每个机轮做一次物理重叠检测（不分配内存），不需要每帧调用时请降低调用频率。
+联机的远程拟真飞机看它的机轮下有没有地面。单个机轮见 IsWheelOnGround。
 Whether the aircraft is on the ground, the same test the game uses for take-off and landing: any wheel touching
 down, or, with the gear down, ground or a building right at a wheel. With the gear down in the air each call runs
-one physics overlap per wheel (no allocation); call it less often than every frame where you can.</div>
+one physics overlap per wheel (no allocation); call it less often than every frame where you can. For a remote
+realistic aircraft it is whether there is ground under its wheels. IsWheelOnGround has each wheel.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -2834,6 +4006,60 @@ public static bool IsOnGround(BaseInitSystem vehicle)</code></pre>
   </table>
   <span class="small pull-right mobile-hide">
     <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsPartLost_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightAirframePart_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsPartLost(ShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.API.FlightAirframePart)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L146">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_IsPartLost_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsPartLost*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsPartLost_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightAirframePart_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsPartLost(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightAirframePart)">IsPartLost(BaseInitSystem, FlightAirframePart)</h4>
+  <div class="markdown level1 summary">拟真飞机的一个机体部件是否已经脱落或失效。
+Whether an airframe part of a realistic aircraft is torn off or out of action.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool IsPartLost(BaseInitSystem vehicle, FlightAirframePart part)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightAirframePart.html">FlightAirframePart</a></td>
+        <td><span class="parametername">part</span></td>
+        <td>部件 Part</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否脱落；街机飞机为 false Whether it is gone; false for arcade aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsSimulated_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsSimulated(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -2841,8 +4067,8 @@ public static bool IsOnGround(BaseInitSystem vehicle)</code></pre>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_IsSimulated_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsSimulated*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsSimulated_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsSimulated(ShanghaiWindy.Core.BaseInitSystem)">IsSimulated(BaseInitSystem)</h4>
-  <div class="markdown level1 summary">气动是否在本机计算：本地玩家和本机 AI 的飞机为 true，联机远程副本、车库展示和残骸为 false。为 false 时只有姿态、速度、高度、迎角、侧滑、起落架、襟翼和转速可读，受力、过载、操纵和发动机仪表为 0 或 false。
-Whether the flight model runs on this machine: true for the local player's and local AI aircraft, false for a remote copy, a garage display and a wreck. While false only attitude, speed, height, angle of attack, sideslip, gear, flaps and rpm can be read; forces, load, controls and engine gauges are 0 or false.</div>
+  <div class="markdown level1 summary">气动是否在本机计算：本地玩家和本机 AI 的飞机为 true，联机远程副本、车库展示和残骸为 false。为 false 时受力、过载、操纵和发动机仪表为 0 或 false，姿态、速度、高度、迎角、侧滑仍可读；起落架、襟翼、舵面和转速只有远程拟真飞机在同步，远程街机飞机停在出生时的值。
+Whether the flight model runs on this machine: true for the local player's and local AI aircraft, false for a remote copy, a garage display and a wreck. While false forces, load, controls and engine gauges are 0 or false; attitude, speed, height, angle of attack and sideslip can still be read. Gear, flaps, surfaces and rpm follow a remote realistic aircraft; a remote arcade one keeps the values it spawned with.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -2878,6 +4104,217 @@ public static bool IsSimulated(BaseInitSystem vehicle)</code></pre>
       <tr>
         <td><span class="xref">bool</span></td>
         <td>是否在本机计算 Whether it is simulated here</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsSurfaceLost_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightSurface_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsSurfaceLost(ShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.API.FlightSurface)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L55">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_IsSurfaceLost_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsSurfaceLost*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsSurfaceLost_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightSurface_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsSurfaceLost(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightSurface)">IsSurfaceLost(BaseInitSystem, FlightSurface)</h4>
+  <div class="markdown level1 summary">拟真飞机的一种操纵面是否失去操纵（操纵线断了，或这架飞机本来就没有）。街机飞机的损伤见 InternalModuleAPI。
+Whether a realistic aircraft's controls no longer reach a surface: the run is cut, or the aircraft never had it. InternalModuleAPI has an arcade aircraft's damage.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool IsSurfaceLost(BaseInitSystem vehicle, FlightSurface surface)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.FlightSurface.html">FlightSurface</a></td>
+        <td><span class="parametername">surface</span></td>
+        <td>操纵面 Control surface</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否失去操纵；街机飞机为 false Whether control is lost; false for arcade aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsTailwheelLocked_ShanghaiWindy_Core_BaseInitSystem_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L164">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_IsTailwheelLocked_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsTailwheelLocked*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsTailwheelLocked_ShanghaiWindy_Core_BaseInitSystem_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsTailwheelLocked(ShanghaiWindy.Core.BaseInitSystem)">IsTailwheelLocked(BaseInitSystem)</h4>
+  <div class="markdown level1 summary">拟真飞机的尾轮是否锁住。用 SetTailwheelLocked 锁或解锁。
+Whether a realistic aircraft's tail wheel is locked. SetTailwheelLocked locks and unlocks it.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool IsTailwheelLocked(BaseInitSystem vehicle)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否锁住；街机飞机和远程副本为 false Whether it is locked; false for arcade aircraft and remote copies</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsWheelAttached_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsWheelAttached(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L98">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_IsWheelAttached_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsWheelAttached*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsWheelAttached_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsWheelAttached(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">IsWheelAttached(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">一个机轮是否还在飞机上。只有拟真飞机的起落架会折断或被打掉。
+Whether a wheel is still on the aircraft. Only a realistic aircraft's leg can break or be shot off.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool IsWheelAttached(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否还在；没有这个机轮时为 false Whether it is; false when there is no such wheel</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_IsWheelOnGround_ShanghaiWindy_Core_BaseInitSystem_System_Int32_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.IsWheelOnGround(ShanghaiWindy.Core.BaseInitSystem%2CSystem.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L85">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_IsWheelOnGround_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsWheelOnGround*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_IsWheelOnGround_ShanghaiWindy_Core_BaseInitSystem_System_Int32_" data-uid="ShanghaiWindy.Core.API.FlightAPI.IsWheelOnGround(ShanghaiWindy.Core.BaseInitSystem,System.Int32)">IsWheelOnGround(BaseInitSystem, int)</h4>
+  <div class="markdown level1 summary">一个机轮是否压在地面上。联机远程副本看机轮下有没有地面，没有起落架数据的远程街机飞机为 false。
+Whether a wheel stands on the ground. For a remote copy it is whether there is ground under the wheel; false for a remote arcade aircraft without landing gear data.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static bool IsWheelOnGround(BaseInitSystem vehicle, int index)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>飞机 Aircraft</td>
+      </tr>
+      <tr>
+        <td><span class="xref">int</span></td>
+        <td><span class="parametername">index</span></td>
+        <td>机轮序号，从 0 开始 Wheel index, from 0</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">bool</span></td>
+        <td>是否着地 Whether it is on the ground</td>
       </tr>
     </tbody>
   </table>
@@ -3004,7 +4441,7 @@ public static LuaSubscription OnFlapsChanged(LuaBehaviorProxy owner, BaseInitSys
     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_OnGearChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.OnGearChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy%2CShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L134">View Source</a>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.cs/#L151">View Source</a>
   </span>
   <a id="ShanghaiWindy_Core_API_FlightAPI_OnGearChanged_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnGearChanged*"></a>
   <h4 id="ShanghaiWindy_Core_API_FlightAPI_OnGearChanged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaBoolEventDelegate_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnGearChanged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaBoolEventDelegate)">OnGearChanged(LuaBehaviorProxy, BaseInitSystem, OnLuaBoolEventDelegate)</h4>
@@ -3173,6 +4610,124 @@ public static LuaSubscription OnNearStallChanged(LuaBehaviorProxy owner, BaseIni
       <tr>
         <td><a class="xref" href="ShanghaiWindy.Core.API.LuaSubscription.html">LuaSubscription</a></td>
         <td>订阅，失败时为 nil The subscription, nil on failure</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_OnPartDamaged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaAirframePartDamageEventDelegate_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.OnPartDamaged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy%2CShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L161">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_OnPartDamaged_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnPartDamaged*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_OnPartDamaged_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaAirframePartDamageEventDelegate_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnPartDamaged(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate)">OnPartDamaged(LuaBehaviorProxy, BaseInitSystem, OnLuaAirframePartDamageEventDelegate)</h4>
+  <div class="markdown level1 summary">订阅拟真飞机机体部件的损伤，回调参数为部件和新的损伤等级（1 到 3）。
+Subscribe to the airframe parts of a realistic aircraft being damaged; the callback gets the part and its new level, 1 to 3.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static LuaSubscription OnPartDamaged(LuaBehaviorProxy owner, BaseInitSystem vehicle, OnLuaAirframePartDamageEventDelegate callback)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">LuaBehaviorProxy</span></td>
+        <td><span class="parametername">owner</span></td>
+        <td>订阅者，传 self.script，行为销毁时自动退订；可为 nil Subscriber, pass self.script to end it with the behaviour; may be nil</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>拟真飞机 Realistic aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.Delegate.OnLuaAirframePartDamageEventDelegate.html">OnLuaAirframePartDamageEventDelegate</a></td>
+        <td><span class="parametername">callback</span></td>
+        <td>回调 (part, level) Callback (part, level)</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.LuaSubscription.html">LuaSubscription</a></td>
+        <td>订阅；街机飞机和失败时为 nil The subscription; nil for arcade aircraft and on failure</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI_OnPartLost_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaAirframePartEventDelegate_.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI.OnPartLost(ShanghaiWindy.Core.Lua.LuaBehaviorProxy%2CShanghaiWindy.Core.BaseInitSystem%2CShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Parts.cs/#L186">View Source</a>
+  </span>
+  <a id="ShanghaiWindy_Core_API_FlightAPI_OnPartLost_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnPartLost*"></a>
+  <h4 id="ShanghaiWindy_Core_API_FlightAPI_OnPartLost_ShanghaiWindy_Core_Lua_LuaBehaviorProxy_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_Delegate_OnLuaAirframePartEventDelegate_" data-uid="ShanghaiWindy.Core.API.FlightAPI.OnPartLost(ShanghaiWindy.Core.Lua.LuaBehaviorProxy,ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate)">OnPartLost(LuaBehaviorProxy, BaseInitSystem, OnLuaAirframePartEventDelegate)</h4>
+  <div class="markdown level1 summary">订阅拟真飞机机体部件的脱落，回调参数为部件。
+Subscribe to the airframe parts of a realistic aircraft being torn off; the callback gets the part.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[DocGen]
+public static LuaSubscription OnPartLost(LuaBehaviorProxy owner, BaseInitSystem vehicle, OnLuaAirframePartEventDelegate callback)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">LuaBehaviorProxy</span></td>
+        <td><span class="parametername">owner</span></td>
+        <td>订阅者，传 self.script，行为销毁时自动退订；可为 nil Subscriber, pass self.script to end it with the behaviour; may be nil</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.BaseInitSystem.html">BaseInitSystem</a></td>
+        <td><span class="parametername">vehicle</span></td>
+        <td>拟真飞机 Realistic aircraft</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.Delegate.OnLuaAirframePartEventDelegate.html">OnLuaAirframePartEventDelegate</a></td>
+        <td><span class="parametername">callback</span></td>
+        <td>回调 (part) Callback (part)</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="ShanghaiWindy.Core.API.LuaSubscription.html">LuaSubscription</a></td>
+        <td>订阅；街机飞机和失败时为 nil The subscription; nil for arcade aircraft and on failure</td>
       </tr>
     </tbody>
   </table>
@@ -3625,7 +5180,7 @@ public static bool SetTrim(BaseInitSystem vehicle, FlightAxis axis, float value)
                     <a href="https://github.com/WindyVerse/Panzer-War-Client/new/main/apiSpec/new?filename=ShanghaiWindy_Core_API_FlightAPI.md&amp;value=---%0Auid%3A%20ShanghaiWindy.Core.API.FlightAPI%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
                   </li>
                   <li>
-                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.State.cs/#L10" class="contribution-link">View Source</a>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Packages/com.shanghaiwindy.gameframework/Core/Main/API/FlightAPI.Wheels.cs/#L7" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
