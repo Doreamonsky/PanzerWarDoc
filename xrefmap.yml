@@ -2430,6 +2430,19 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.GetWing
   nameWithType: FlightAPI.GetWing
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition(ShanghaiWindy.Core.BaseInitSystem)
+  name: GetWingFoldPosition(BaseInitSystem)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetWingFoldPosition_ShanghaiWindy_Core_BaseInitSystem_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition(ShanghaiWindy.Core.BaseInitSystem)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition(ShanghaiWindy.Core.BaseInitSystem)
+  nameWithType: FlightAPI.GetWingFoldPosition(BaseInitSystem)
+- uid: ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition*
+  name: GetWingFoldPosition
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_GetWingFoldPosition_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.GetWingFoldPosition
+  nameWithType: FlightAPI.GetWingFoldPosition
 - uid: ShanghaiWindy.Core.API.FlightAPI.HasEquipment(ShanghaiWindy.Core.BaseInitSystem,ShanghaiWindy.Core.API.FlightEquipment)
   name: HasEquipment(BaseInitSystem, FlightEquipment)
   href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_HasEquipment_ShanghaiWindy_Core_BaseInitSystem_ShanghaiWindy_Core_API_FlightEquipment_
@@ -2989,6 +3002,22 @@ references:
   isSpec: "True"
   fullName: ShanghaiWindy.Core.API.FlightAPI.SetTrim
   nameWithType: FlightAPI.SetTrim
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name: SetWingsFolded(BaseInitSystem, bool)
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetWingsFolded_ShanghaiWindy_Core_BaseInitSystem_System_Boolean_
+  commentId: M:ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded(ShanghaiWindy.Core.BaseInitSystem,System.Boolean)
+  name.vb: SetWingsFolded(BaseInitSystem, Boolean)
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded(ShanghaiWindy.Core.BaseInitSystem, bool)
+  fullName.vb: ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded(ShanghaiWindy.Core.BaseInitSystem, Boolean)
+  nameWithType: FlightAPI.SetWingsFolded(BaseInitSystem, bool)
+  nameWithType.vb: FlightAPI.SetWingsFolded(BaseInitSystem, Boolean)
+- uid: ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded*
+  name: SetWingsFolded
+  href: api/ShanghaiWindy.Core.API.FlightAPI.html#ShanghaiWindy_Core_API_FlightAPI_SetWingsFolded_
+  commentId: Overload:ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded
+  isSpec: "True"
+  fullName: ShanghaiWindy.Core.API.FlightAPI.SetWingsFolded
+  nameWithType: FlightAPI.SetWingsFolded
 - uid: ShanghaiWindy.Core.API.FlightAirframePart
   name: FlightAirframePart
   href: api/ShanghaiWindy.Core.API.FlightAirframePart.html

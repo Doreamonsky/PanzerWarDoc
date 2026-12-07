@@ -10,7 +10,7 @@
     "baseUrl": "https://doc.game.windyverse.net/",
     "changefreq": "weekly"
   },
-  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/430635720526/scratchpad/site4/Docs/Manual",
+  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/131587406067/scratchpad/sitesrc/Docs/Manual",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -2440,6 +2440,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "manual/en/mod/aircraft-offline-ab.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/en/mod/aircraft-offline-ab.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "manual/en/mod/amphibious-vehicles.md",
       "output": {
         ".html": {
@@ -3897,6 +3907,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/mod/aircraft-import.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/mod/aircraft-offline-ab.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/mod/aircraft-offline-ab.html"
         }
       },
       "version": ""

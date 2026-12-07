@@ -111,7 +111,7 @@
 }
 </code></pre>
 </details>
-<p><code>FlightAPI</code> 覆盖三套气动：街机固定翼、街机直升机和拟真（AeroLib）。输出接口读姿态、迎角、过载、受力、发动机、操纵面、机轮、部件损伤和挂载，对任何飞机都能调用，读得到多少看气动和飞机是不是在本机计算。输入接口只对本地玩家正在驾驶的飞机有效。本页接口需要 <code>GAME_API_VERSION</code> 达到 3。</p>
+<p><code>FlightAPI</code> 覆盖三套气动：街机固定翼、街机直升机和拟真（AeroLib）。输出接口读姿态、迎角、过载、受力、发动机、操纵面、机轮、部件损伤和挂载，对任何飞机都能调用，读得到多少看气动和飞机是不是在本机计算。输入接口只对本地玩家正在驾驶的飞机有效。本页接口需要 <code>GAME_API_VERSION</code> 达到 3，折叠机翼需要 4。</p>
 <h2 id="1-先判断气动和数据范围">1. 先判断气动和数据范围</h2>
 <p><code>FlightAPI.GetFlightModel(vehicle)</code> 返回 <code>FlightModelKind.ArcadeFixedWing</code>、<code>ArcadeHelicopter</code> 或 <code>Realistic</code>。同一架飞机在拟真房间和普通房间里用的气动不同，进战斗后再判断。</p>
 <p><code>FlightAPI.IsSimulated(vehicle)</code> 表示气动是否在本机计算。本地玩家和本机 AI 的飞机为 <code>true</code>，联机的远程副本、车库展示和残骸为 <code>false</code>。为 <code>false</code> 时受力、过载、操纵和发动机仪表返回 <code>0</code> 或 <code>false</code>，远程飞机还能读的是：</p>
@@ -164,7 +164,7 @@
 </tr>
 <tr>
 <td>操纵</td>
-<td><code>GetStick</code>（交给气动的杆舵）、<code>GetPlayerStick</code>（玩家自己的输入）、<code>GetSurfaces</code>（舵面实际偏转）、<code>GetThrottle</code>、<code>GetFlaps</code>、<code>GetFlapPosition</code>、<code>GetGearPosition</code>、<code>GetBrake</code>、<code>GetTrim</code>、<code>IsHovering</code>、<code>IsAimSteered</code>、<code>GetAimDirection</code></td>
+<td><code>GetStick</code>（交给气动的杆舵）、<code>GetPlayerStick</code>（玩家自己的输入）、<code>GetSurfaces</code>（舵面实际偏转）、<code>GetThrottle</code>、<code>GetFlaps</code>、<code>GetFlapPosition</code>、<code>GetGearPosition</code>、<code>GetWingFoldPosition</code>、<code>GetBrake</code>、<code>GetTrim</code>、<code>IsHovering</code>、<code>IsAimSteered</code>、<code>GetAimDirection</code></td>
 </tr>
 <tr>
 <td>事件</td>
@@ -271,6 +271,12 @@
 <td>无</td>
 </tr>
 <tr>
+<td><code>SetWingsFolded</code></td>
+<td>无</td>
+<td>无</td>
+<td><code>HasEquipment(vehicle, FlightEquipment.FoldingWings)</code> 为 <code>true</code> 时，在地面上</td>
+</tr>
+<tr>
 <td>挂点、挂载物</td>
 <td>有挂载数据的飞机</td>
 <td>无</td>
@@ -346,6 +352,10 @@
 <tr>
 <td><code>SetRadiatorAutomatic</code>、<code>SetTailwheelLocked</code></td>
 <td>拟真散热器和尾轮锁。</td>
+</tr>
+<tr>
+<td><code>SetWingsFolded(vehicle, isFolded)</code></td>
+<td>拟真飞机的折叠机翼，需要版本 4。与玩家按键相同：只在地面上，并且机翼停在展开或折起的位置时才动；机翼已经按要求折起或展开时返回 <code>true</code>。<code>GetWingFoldPosition</code> 从 0（展开）到 1（折起），只有为 0 时机枪才能开火。</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>飞机参数离线仿真与 A/B 对比 | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="飞机参数离线仿真与 A/B 对比 | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/aircraft-offline-ab/zh-CN.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../tools/tutorials.css">
+<h1 id="飞机参数离线仿真与-ab-对比">飞机参数离线仿真与 A/B 对比</h1>
+<p><strong>中文</strong> | <a href="../en/mod/aircraft-offline-ab.html">English</a></p>
+<p><code>aero_sim</code> 在 SDK 的 Unity 编辑器里离线飞一架飞机和它的几份改动副本，不需要场景，也不需要进入 Play，最后返回一张对比表。这个页面讲怎么做这项对比，以及怎么读结果。</p>
+<h2 id="1-它做什么不回答什么">1. 它做什么，不回答什么</h2>
+<p><code>aero_sim</code> 随 Panzer War Mod SDK <code>sdk-2026.12.07.1</code> 及之后的版本提供，下载见 <a href="project-download-links.html">Mod SDK 下载</a>。</p>
+<ul>
+<li>它是 SDK 编辑器调试服务器的一个工具。</li>
+<li>带调试服务器的 Windows 版游戏只能读取已经在该游戏里出生的飞机（<code>entity:&lt;id&gt;</code>），移动版不带这个工具。</li>
+<li>改动只作用于内存中的副本，不写入任何资产，也不写入 <code>Profile.json</code>。</li>
+<li>它回答性能数值如何变化。手感、鼠标飞行控制、地面操控、碰撞和联机不在覆盖范围内，仍需在 Play 里试飞。</li>
+</ul>
+<h2 id="2-一次性准备">2. 一次性准备</h2>
+<ol>
+<li>用 Unity 打开 <code>UnityProject</code>，等编译结束。编辑器会自己启动调试服务器（GM 窗口的 <code># MCP Agent 调试服务器</code>；默认端口 19840，被占用时用下一个空闲端口）。</li>
+<li>通过 AI 助手（MCP）使用时：安装 Node.js 18 或更新版本，在 <code>Packages/Sdk/com.shanghaiwindy.middlelayer/Tools~/mcp-unity-debug</code> 里执行一次 <code>npm ci</code>。SDK 根目录的 <code>.mcp.json</code> 已经登记服务器 <code>unity-debug</code>；在 SDK 根目录启动助手。</li>
+<li>如果助手没有列出 <code>aero_sim</code>（例如助手比编辑器先启动），调用 <code>unity_reload_tools</code>。</li>
+<li>不用 AI 助手时，直接用 HTTP 调服务器（示例见下一节）。在 Windows PowerShell 里写 <code>curl.exe</code>，不要写 <code>curl</code>。</li>
+</ol>
+<h2 id="3-示例飞机快速开始">3. 示例飞机快速开始</h2>
+<p>示例飞机是 <code>Sample-Bf109F2</code>。先列出飞机，再查一个字段的路径和值，然后带变体跑一次。结果的读法见第 8 节。</p>
+<p>MCP 形式（助手发送这些调用，<code>variants</code> 是 JSON 字符串）：</p>
+<pre><code class="lang-text">aero_sim(action=&quot;list&quot;, search=&quot;Bf109&quot;)
+aero_sim(action=&quot;params&quot;, aircraft=&quot;Sample-Bf109F2&quot;, search=&quot;powerHp&quot;)
+aero_sim(action=&quot;run&quot;, aircraft=&quot;Sample-Bf109F2&quot;, variants='[{&quot;name&quot;:&quot;light&quot;,&quot;changes&quot;:[{&quot;path&quot;:&quot;airframe.mass.modelKg&quot;,&quot;add&quot;:-200}]}]')
+</code></pre>
+<p>HTTP 形式，变体放在当前目录的文件 <code>variants.json</code> 里：</p>
+<pre><code class="lang-sh">curl &quot;http://localhost:19840/aero_sim?action=list&amp;search=Bf109&quot;
+curl &quot;http://localhost:19840/aero_sim?action=params&amp;aircraft=Sample-Bf109F2&amp;search=powerHp&quot;
+curl -X POST &quot;http://localhost:19840/aero_sim?action=run&amp;aircraft=Sample-Bf109F2&quot; --data-binary &quot;@variants.json&quot;
+</code></pre>
+<p>动作有 <code>list</code>、<code>params</code>、<code>run</code>、<code>status</code>、<code>stop</code>，默认动作是 <code>status</code>。</p>
+<p><code>run</code> 最多等待 <code>wait</code> 秒（默认 45，最多 150）；更长的运行会返回一个任务编号，用 <code>action=status</code>（可以加 <code>job=&lt;id&gt;</code>）读取，用 <code>action=stop</code> 取消。拟真模型同一时间只能有一个运行中的任务。</p>
+<p><code>params</code> 不带 <code>search</code> 时列出拟真飞机的字段组；带 <code>search</code> 时列出匹配的路径和它们的值（最多 200 条）。<code>search=powerHp</code> 的输出里第二行是：</p>
+<pre><code class="lang-text">powerplant.engines[0].engine.powerHp = 1100.0
+</code></pre>
+<p>字段组包括例如 <code>airframe.mass</code>、<code>airframe.polar</code>、<code>airframe.geometry</code>、<code>airframe.drag</code>、<code>airframe.controlResponse</code>、<code>airframe.performance</code>、<code>powerplant.engines</code>、<code>powerplant.fuelLoadKg</code>、<code>landingGear.*</code>。</p>
+<p><code>list</code> 对每个 FlightData 显示它有哪些模型：<code>realistic</code>、<code>arcade</code>。</p>
+<h2 id="4-选择飞机">4. 选择飞机</h2>
+<p><code>aircraft=</code> 接受下面几种值。</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FlightData 资产名，例如 <code>Sample-Bf109F2</code></td>
+<td>去掉 <code>_FlightData</code> 的文件名；只有一个资产含这个名字的一部分时也可以只写这一部分</td>
+</tr>
+<tr>
+<td>FlightData 资产路径</td>
+<td><code>Assets/Template-Bf109F2/Sample-Bf109F2_FlightData.asset</code></td>
+</tr>
+<tr>
+<td><code>Profile.json</code> 路径</td>
+<td><code>Assets/Template-Bf109F2/Data/Profile.json</code>（相对 <code>UnityProject</code>，或绝对路径）；只用于拟真模型</td>
+</tr>
+<tr>
+<td><code>entity:&lt;id&gt;</code></td>
+<td>在 Play 里已经出生的飞机（<code>range_units</code> 列出编号）</td>
+</tr>
+</tbody>
+</table>
+<p>用 <code>Profile.json</code> 跑时，结果里的飞机名取该文件所在目录的名字（上面的布局里是 <code>Data</code>）。</p>
+<h2 id="5-写变体">5. 写变体</h2>
+<p>保存为 <code>variants.json</code>（也可以用 <code>variantsFile=&lt;path&gt;</code> 代替 <code>variants</code>，两者不能同时给）：</p>
+<pre><code class="lang-json">[
+  { &quot;name&quot;: &quot;light&quot;,    &quot;changes&quot;: [ { &quot;path&quot;: &quot;airframe.mass.modelKg&quot;, &quot;add&quot;: -200 } ] },
+  { &quot;name&quot;: &quot;power+10&quot;, &quot;changes&quot;: [ { &quot;path&quot;: &quot;powerplant.engines[*].engine.powerHp&quot;, &quot;scale&quot;: 1.1 } ] },
+  { &quot;name&quot;: &quot;aileron&quot;,  &quot;changes&quot;: [ { &quot;path&quot;: &quot;airframe.controlResponse.rollSensitivity&quot;, &quot;scale&quot;: 1.2 } ] }
+]
+</code></pre>
+<p>规则：</p>
+<ul>
+<li>每个改动有 <code>path</code>，并且只能有 <code>scale</code>（乘）、<code>add</code>（加）、<code>set</code>（替换）三者中的一个。</li>
+<li><code>[0]</code> 指向一个数组元素，<code>[*]</code> 指向全部；以数字数组结尾的路径会改动每一个数字。</li>
+<li>每个变体要有自己的名字。<code>base</code> 是保留名，它是没改动的飞机，每次都会飞。</li>
+<li>一次运行最多 15 个变体。</li>
+<li>未知路径、未知键、在整数字段上给小数都是错误。错误文本的示例：<code>ERROR: typo: no field airframe.mass.modelkg_typo</code></li>
+<li>不给变体时只飞 base：一架飞机的快速性能表。</li>
+</ul>
+<h2 id="6-测试用例与条件">6. 测试用例与条件</h2>
+<p>拟真模型的用例用 <code>cases=</code> 逗号列表选择，默认全部。</p>
+<table>
+<thead>
+<tr>
+<th>用例</th>
+<th>行</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td><code>level.topSpeed</code></td>
+<td>保持高度直到速度稳定</td>
+</tr>
+<tr>
+<td><code>climb</code></td>
+<td><code>climb.rate</code>、<code>climb.bestIas</code></td>
+<td>7 个指示速度里最好的一次（1.2–2.8 × 飞机的标称最低速度），或用 <code>climbIasKmh</code></td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td><code>turn.time</code>、<code>turn.bestSpeed</code></td>
+<td>定高持续盘旋，5 个速度里最好的一次（0.7–1.3 × 标称盘旋速度），或用 <code>turnTasKmh</code></td>
+</tr>
+<tr>
+<td><code>stall</code></td>
+<td><code>stall.speedClean</code>、<code>stall.speedLanding</code></td>
+<td>1 g、怠速；襟翼和起落架收起 / 放下</td>
+</tr>
+<tr>
+<td><code>roll</code></td>
+<td><code>roll.rate</code>、<code>roll.timeTo90</code></td>
+<td>满副翼，速度是 0.65 × 标称海平面极速，或用 <code>rollTasKmh</code></td>
+</tr>
+<tr>
+<td><code>acceleration</code></td>
+<td><code>acceleration.time</code></td>
+<td>平飞，从 1.5 × 最低速度到 0.85 × 海平面极速，或用 <code>accelerationFromKmh</code> / <code>accelerationToKmh</code></td>
+</tr>
+</tbody>
+</table>
+<p>其他参数：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>altitudes</code></td>
+<td><code>0</code></td>
+<td>米制高度的逗号列表，0 到 12000，最多 6 个；用例按高度重复</td>
+</tr>
+<tr>
+<td><code>throttle</code></td>
+<td><code>1.1</code></td>
+<td>0 到 1.1，大于 1 是增压</td>
+</tr>
+<tr>
+<td><code>radiator</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> 或 <code>closed</code></td>
+</tr>
+<tr>
+<td><code>complexManagement</code></td>
+<td><code>false</code></td>
+<td>复杂发动机管理</td>
+</tr>
+<tr>
+<td><code>massKg</code></td>
+<td><code>0</code></td>
+<td>每个变体都按这个质量飞；0 = 各自满油、无载荷</td>
+</tr>
+<tr>
+<td><code>maxSeconds</code></td>
+<td><code>600</code></td>
+<td>平飞 / 盘旋 / 加速单次运行的游戏秒上限，30 到 1200</td>
+</tr>
+<tr>
+<td><code>traces</code></td>
+<td><code>false</code></td>
+<td>把每个用例的时间序列写成 CSV 到结果目录</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td>临时目录</td>
+<td>结果目录</td>
+</tr>
+</tbody>
+</table>
+<p>说明：</p>
+<ul>
+<li>用例从 <code>airframe.performance</code>（<code>minSpeedMps</code>、<code>maxSpeedMps</code>、<code>turnSpeedMps</code>、<code>landingSpeedMps</code>）出发，这些字段必须填好。每个变体都用 BASE 飞机的这些值飞，所以所有变体飞的是同一组条件。</li>
+<li>拟真模型的重量是 <code>airframe.mass.modelKg</code>。只改 <code>emptyKg</code> 或 <code>maxFuelKg</code> 在这里不会改变任何数值。</li>
+<li>喷气机用 <code>staticThrustKg</code>，不是 <code>powerHp</code>。</li>
+</ul>
+<h2 id="7-街机模型">7. 街机模型</h2>
+<p><code>model=arcade</code> 处理固定翼飞机，不覆盖直升机。</p>
+<ul>
+<li>数值是从数据算出的稳态值，不是飞出来的；海平面。</li>
+<li>路径是街机数据自己的名字，例如 <code>Cd0</code>、<code>WingArea</code>、<code>Engines[*].ForceAtMaxRPM</code>；用 <code>action=params aircraft=&lt;飞机&gt; model=arcade</code> 列出它们。</li>
+<li><code>cornerSpeedKmh</code>（默认 350）设定 <code>corner.*</code> 行的速度。</li>
+<li>行有 <code>level.topSpeed</code>、<code>level.capSpeed</code>、<code>level.minSpeed</code>、<code>stall.speedClean</code>、<code>thrustToWeight</code>、<code>corner.load</code>、<code>corner.rollRate</code>、<code>corner.flatTurnRate</code>、<code>level.topLoad</code>。</li>
+<li>许多飞机的极速被速度上限卡住（比较 <code>level.topSpeed</code> 和 <code>level.capSpeed</code>），所以改阻力或推力可能几乎不改变它。例如把一架战斗机的 <code>Cd0</code> 乘 0.9，<code>level.topSpeed</code> 从 514.49 变成 514.575 km/h。</li>
+</ul>
+<h2 id="8-读取结果与常见问题">8. 读取结果（与常见问题）</h2>
+<p>下表是用第 5 节的三个变体对示例飞机的 <code>Data/Profile.json</code> 运行得到的输出（68 个用例，几秒钟）：</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>alt m</th>
+<th>unit</th>
+<th>base</th>
+<th>light</th>
+<th>power+10</th>
+<th>aileron</th>
+<th>conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mass</td>
+<td>0</td>
+<td>kg</td>
+<td>2758</td>
+<td>2558 (-7.3%)</td>
+<td>2758 (0.0%)</td>
+<td>2758 (0.0%)</td>
+<td>held through every case</td>
+</tr>
+<tr>
+<td>level.topSpeed</td>
+<td>0</td>
+<td>km/h TAS</td>
+<td>484.213</td>
+<td>484.823 (+0.1%)</td>
+<td>516.509 (+6.7%)</td>
+<td>484.213 (0.0%)</td>
+<td>level flight</td>
+</tr>
+<tr>
+<td>climb.rate</td>
+<td>0</td>
+<td>m/s</td>
+<td>19.512</td>
+<td>21.383 (+9.6%)</td>
+<td>21.975 (+12.6%)</td>
+<td>19.512 (0.0%)</td>
+<td>best of 7 indicated speeds</td>
+</tr>
+<tr>
+<td>climb.bestIas</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>224.002</td>
+<td>224.002 (0.0%)</td>
+<td>256.002 (+14.3%)</td>
+<td>224.002 (0.0%)</td>
+<td>best of 7 indicated speeds</td>
+</tr>
+<tr>
+<td>turn.time</td>
+<td>0</td>
+<td>s per 360 deg</td>
+<td>18.103</td>
+<td>16.697 (-7.8%)</td>
+<td>17.3 (-4.4%)</td>
+<td>18.147 (+0.2%)</td>
+<td>sustained level turn, best of 5 speeds</td>
+</tr>
+<tr>
+<td>turn.bestSpeed</td>
+<td>0</td>
+<td>km/h TAS</td>
+<td>289.002</td>
+<td>289.002 (0.0%)</td>
+<td>289.002 (0.0%)</td>
+<td>289.002 (0.0%)</td>
+<td>sustained level turn, best of 5 speeds</td>
+</tr>
+<tr>
+<td>stall.speedClean</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>156.16</td>
+<td>150.259 (-3.8%)</td>
+<td>155.87 (-0.2%)</td>
+<td>156.177 (0.0%)</td>
+<td>flaps and gear up, idle</td>
+</tr>
+<tr>
+<td>stall.speedLanding</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>140.585</td>
+<td>136.195 (-3.1%)</td>
+<td>141.648 (+0.8%)</td>
+<td>140.703 (+0.1%)</td>
+<td>flaps and gear down, idle</td>
+</tr>
+<tr>
+<td>roll.rate</td>
+<td>0</td>
+<td>deg/s</td>
+<td>111.896</td>
+<td>112.275 (+0.3%)</td>
+<td>111.749 (-0.1%)</td>
+<td>133.917 (+19.7%)</td>
+<td>full aileron at 332.8 km/h TAS</td>
+</tr>
+<tr>
+<td>roll.timeTo90</td>
+<td>0</td>
+<td>s</td>
+<td>1.12</td>
+<td>1.12 (0.0%)</td>
+<td>1.12 (0.0%)</td>
+<td>0.98 (-12.5%)</td>
+<td>full aileron at 332.8 km/h TAS</td>
+</tr>
+<tr>
+<td>acceleration.time</td>
+<td>0</td>
+<td>s</td>
+<td>37.32</td>
+<td>34.26 (-8.2%)</td>
+<td>31.26 (-16.2%)</td>
+<td>37.32 (0.0%)</td>
+<td>level, 240.0 km/h to 435.2 km/h TAS</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>单元格是 <code>value (change %)</code>，相对 <code>base</code>。</li>
+<li><code>(unsettled)</code>：用例没有进入稳定窗口。这个数不是结果，也没有差值。</li>
+<li><code>(not measured)</code>：用例失败。原因在 <code>result.json</code> 里那个变体单元格的 <code>note</code>。</li>
+<li><code>conditions</code> 里出现 <code>at the lowest tried</code> 或 <code>at the highest tried</code> 时，最好值落在所试速度的端点，可能不是真正的最好值：用 <code>climbIasKmh</code> 或 <code>turnTasKmh</code> 指定速度再试。</li>
+<li>一个变体不改动任何数值时报告如下：<code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
+<li>带绝对差值的完整行在 <code>result.json</code> 里，路径由回复给出。</li>
+</ul>
+<h2 id="9-把数值带回你的飞机">9. 把数值带回你的飞机</h2>
+<p>工具不写任何东西。某个变体达到你想要的效果后，自己到飞机的数据所在处改这个值（它的飞行数据资产，或 <code>Data/Profile.json</code> 再重新导入，见 <a href="aircraft-import.html">飞机导入</a>），然后不带变体再跑一次 <code>aero_sim</code>，确认新的 base 数值。</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/mod/aircraft-offline-ab.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>
