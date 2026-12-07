@@ -151,7 +151,7 @@
 </tr>
 </tbody>
 </table>
-<p>没有拟真档案的飞机只能街机飞行；房间选拟真时它会退回街机，并在日志里写明原因。先把街机飞机做通，再补拟真档案，两者用同一套资产。</p>
+<p>没有拟真档案的飞机只能街机飞行；房间选拟真时它照常飞街机，并在日志里写明原因。有拟真档案却装不上的飞机不会退回街机：它不出生，玩家看到提示后回到大厅，日志写明原因。先把街机飞机做通，再补拟真档案，两者用同一套资产。</p>
 <h2 id="2-在建模软件里准备模型">2. 在建模软件里准备模型</h2>
 <p>模型导出成 FBX，交给导入工具前检查下面几项。</p>
 <p><strong>坐标与尺度</strong></p>
@@ -423,7 +423,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 </ol>
 <p><img src="imgs/aircraft-import-hand-flight-model.zh-CN.png" alt="方案 A：新建的飞行模型资产，在发动机安装位里连接发动机和螺旋桨"></p>
 <ol start="4">
-<li>按 Inspector 上的标签逐项填数值，单位写在标签里，坐标用机体轴：x 向前、y 向左、z 向上。下面这些条件有一条不满足，飞机在拟真房间里就退回街机，并在日志里写明原因：
+<li>按 Inspector 上的标签逐项填数值，单位写在标签里，坐标用机体轴：x 向前、y 向左、z 向上。安装位缺发动机或螺旋桨资产时档案不算完整，飞机在拟真房间里飞街机；下面这些条件有一条不满足，飞机在拟真房间里被拒绝：不出生，玩家看到提示后回大厅，日志写明原因：
 <ul>
 <li>质量块的转动惯量 3 个值；极曲线的四张马赫修正表各 8 个值；发动机油耗 4 个值。</li>
 <li>每条起落架腿的轮胎接地点轨迹 17 个点，从收起到放下；固定起落架写 17 个相同的点。机体接触点最多 61 个。</li>
@@ -519,7 +519,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>engines</code></td>
-<td>桨毂节点 <code>pivot</code>、旋转桨盘 <code>fastProp</code>、发动机声音资产、推力曲线 <code>[[节, 推力比例]…]</code>、发动机字段</td>
+<td>桨毂节点 <code>pivot</code>、旋转桨盘 <code>fastProp</code>、发动机声音资产 <code>sound</code>（必填）、推力曲线 <code>[[节, 推力比例]…]</code>、发动机字段</td>
 </tr>
 <tr>
 <td><code>wheels</code></td>
@@ -531,7 +531,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>bullets</code>、<code>weapons</code></td>
-<td>子弹数据和武器：口径、初速、伤害、穿深，武器的开火点、弹量、射速</td>
+<td>子弹数据和武器：子弹模板 <code>template</code>（必填）、口径、初速、伤害、穿深，武器的开火点、开火声音 <code>sound</code>（必填）、弹量、射速</td>
 </tr>
 <tr>
 <td><code>arcade</code>、<code>cacheData</code>、<code>info</code>、<code>flightData</code></td>
@@ -565,7 +565,9 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <li><strong>舵面方向 <code>te</code></strong>：正向滚转时右副翼 <code>up</code>、左副翼 <code>down</code>；推杆时升降舵 <code>down</code>；右舵时方向舵 <code>right</code>；襟翼 <code>down</code>。</li>
 <li><strong>轮子</strong>：<code>hook</code> 写放下的接地点，拟真飞行时它和档案里的接地点相差不能超过 2 cm。</li>
 <li><strong>模块</strong>：<code>type</code> 取模块类型（<code>MainStructure</code>、<code>WingSurface</code>、<code>SurfaceControlRope</code>、<code>Engine</code>、<code>HeatSink</code>、<code>OilPipline</code>、<code>Crew</code>，以及飞机自己的 <code>AircraftCockpit</code>、<code>AircraftLandingGear</code>、<code>AircraftFuelTank</code>、<code>AircraftAmmoBox</code>……）。飞机的座舱、起落架、油箱、弹箱用这四个飞机类型，不用地面的 <code>DriverControl</code>、<code>WheelOrTrack</code>、<code>OilTank</code>、<code>AmmoShell</code>：带拟真数据的飞机用了地面类型，校验会报 <code>ISSUE</code>。恰好一个模块写 <code>driver: true</code>，否则第一次命中就会被判击落。座舱、驾驶员、散热器这类内部件写 <code>shell: false</code>。<code>engine</code> 是发动机序号。拟真飞行里，每个模块代表模型的哪个部件、发动机、油箱位或滑油系统，写在档案的 <code>airframe.damage.moduleLinks</code> 里；没有条目的模块只受游戏自己的模块伤害。</li>
-<li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>），<code>assetGuid</code> 留空，首次构建时自动生成，发布后不要再改。</li>
+<li><strong>模块链接</strong>：每个发动机模块连一台发动机（<code>engine</code> 写发动机序号），武器类模块连一个开火点，一个模块只连一个部件。一个发动机模块要管几台发动机时不连，在伤害盒上打开 <code>controlsUnlinkedEngines</code>（管所有没被别的模块连走的发动机）。打包时没连上的、连了两个以上部件的模块会被拒绝。</li>
+<li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。必须写 <code>causalData.flightCausualType</code>（<code>Fighter</code>）和雷达截面 <code>radarCrossSection</code>（大于 0，单位 m²，战斗机可以先写 5），<code>check</code> 缺了就报。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>）和 <code>isModuleReady</code>（<code>true</code> / <code>false</code>）；<code>assetGuid</code> 留空，首次构建时生成一次，发布后不要再改，打包拒绝空的 <code>assetGuid</code>。</li>
+<li><strong>起落架支撑</strong>：街机飞机停在左、右、中三个支撑上，打包时由轮子碰撞体分组得出。轮子凑不出某个支撑时（没有轮子、只有主轮），在 <code>flightData</code> 里手写它：<code>authoredCentreSupport.isAuthored</code>、<code>.x</code>、<code>.y</code>、<code>.z</code>（从重心算起，按根节点的轴：x 右、y 上、z 前，米）和 <code>.radius</code>（轮胎半径），左右两个同理（<code>authoredLeftSupport</code>、<code>authoredRightSupport</code>）。</li>
 </ul>
 <p>写完再跑一次 <code>check</code>，它会列出主体里还有哪些问题挡着构建。</p>
 <h2 id="7-生成资产">7. 生成资产</h2>
@@ -762,6 +764,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <ul>
 <li>Pack 先跑一遍校验，有 ISSUE 就拒绝。它把伤害盒、拟真飞行的分块碰撞体和模型烘焙进 <code>&lt;assetGuid&gt;_pre.prefab</code>，共享材质和网格写到 <code>Assets/Cooked/SharedMaterials</code>、<code>Assets/Cooked/SharedMesh</code>。</li>
 <li>Pack 会按停机姿态检查每个碰撞部件的离地高度，太贴地会失败。日志列出每个部件的离地高度，示例最低是 <code>Tail1 0.41</code>（米）。</li>
+<li>Pack 不替你补数据，缺了就失败并指出资产和字段：模块血量不大于 0、<code>assetGuid</code> 为空、雷达截面不大于 0、有弹的武器没有开火声音、发动机没有声音、模块没连上部件或连了两个以上。按消息补数据再 Pack。起落架的支撑凑不齐、在停放时撑不住飞机、分块离地太近只在 Console 里写警告，照常打包；要修就按上一条手写支撑。</li>
 <li>Thumbnail 在临时场景里渲染列表用的缩略图 <code>&lt;载具名&gt;_DynamicsData.png</code>，完成后回到原来的场景。</li>
 </ul>
 <h2 id="12-打进模组包并试飞">12. 打进模组包并试飞</h2>
@@ -826,7 +829,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>对照 Hooks 的停机姿态，检查档案的接地点和 <code>contacts</code></td>
 </tr>
 <tr>
-<td>拟真房间里飞机按街机飞，日志写 <code>profile schema …; the runtime reads …</code></td>
+<td>拟真房间里飞机没出生，玩家看到提示后回到大厅，日志写 <code>realistic profile refused (profile schema …; the runtime reads …)</code></td>
 <td>档案资产的数据格式版本不是当前版本：方案 A 手工把资产改到新格式，方案 B 按新格式改 JSON 再执行 Profile</td>
 </tr>
 </tbody>

@@ -151,7 +151,7 @@
 </tr>
 </tbody>
 </table>
-<p>An aircraft without a realistic profile flies arcade only; in a realistic room it falls back to arcade and the log says why. Get the arcade aircraft working first, then add the profile: both use the same assets.</p>
+<p>An aircraft without a realistic profile flies arcade only; in a realistic room it flies arcade as usual and the log says why. An aircraft whose profile is present but does not load never falls back to arcade: it is not spawned, the player sees a message and returns to the lobby, and the log says why. Get the arcade aircraft working first, then add the profile: both use the same assets.</p>
 <h2 id="2-prepare-the-model-in-your-modelling-tool">2. Prepare the model in your modelling tool</h2>
 <p>Export the model as FBX and check the following before you hand it to the import tools.</p>
 <p><strong>Axes and scale</strong></p>
@@ -423,7 +423,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 </ol>
 <p><img src="../../mod/imgs/aircraft-import-hand-flight-model.en.png" alt="Scheme A: a new flight model asset; engines and propellers are linked under Engine Installations"></p>
 <ol start="4">
-<li>Fill in the values field by field; every Inspector label names its unit, and coordinates use body axes: x forward, y left, z up. If any of the following fails, the aircraft falls back to arcade in a realistic room and the log says why:
+<li>Fill in the values field by field; every Inspector label names its unit, and coordinates use body axes: x forward, y left, z up. An installation without an engine or a propeller asset leaves the profile incomplete, and the aircraft flies arcade in a realistic room. If any of the following fails, the aircraft is refused in a realistic room: it is not spawned, the player sees a message and returns to the lobby, and the log says why:
 <ul>
 <li>three moments of inertia in the mass block; eight values in each of the polar's four Mach correction rows; four engine fuel consumption values;</li>
 <li>17 tyre contact points per gear leg, from retracted to extended (fixed gear: the same point 17 times); at most 61 airframe contact points;</li>
@@ -519,7 +519,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>engines</code></td>
-<td>Hub node <code>pivot</code>, spinning disc <code>fastProp</code>, engine sound asset, thrust curve <code>[[knots, thrust share] …]</code>, engine fields</td>
+<td>Hub node <code>pivot</code>, spinning disc <code>fastProp</code>, engine sound asset <code>sound</code> (required), thrust curve <code>[[knots, thrust share] …]</code>, engine fields</td>
 </tr>
 <tr>
 <td><code>wheels</code></td>
@@ -531,7 +531,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>bullets</code>, <code>weapons</code></td>
-<td>Bullet data and weapons: calibre, velocity, damage, penetration; the weapon's fire points, capacity and rate of fire</td>
+<td>Bullet data and weapons: bullet template <code>template</code> (required), calibre, velocity, damage, penetration; the weapon's fire points, firing sound <code>sound</code> (required), capacity and rate of fire</td>
 </tr>
 <tr>
 <td><code>arcade</code>, <code>cacheData</code>, <code>info</code>, <code>flightData</code></td>
@@ -565,7 +565,9 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <li><strong>Surface direction <code>te</code></strong>: for positive roll the right aileron goes <code>up</code> and the left <code>down</code>; pushing the stick moves the elevator <code>down</code>; right rudder moves the rudder <code>right</code>; flaps go <code>down</code>.</li>
 <li><strong>Wheels</strong>: <code>hook</code> is the extended contact point. For realistic flight it must stay within 2 cm of the profile's contact point.</li>
 <li><strong>Modules</strong>: <code>type</code> is a module type (<code>MainStructure</code>, <code>WingSurface</code>, <code>SurfaceControlRope</code>, <code>Engine</code>, <code>HeatSink</code>, <code>OilPipline</code>, <code>Crew</code>, and the aircraft's own <code>AircraftCockpit</code>, <code>AircraftLandingGear</code>, <code>AircraftFuelTank</code>, <code>AircraftAmmoBox</code> …). An aircraft's cockpit, landing gear, fuel tank and ammunition box take these four aircraft types, not the ground <code>DriverControl</code>, <code>WheelOrTrack</code>, <code>OilTank</code> and <code>AmmoShell</code>: on an aircraft with realistic data a ground type is an <code>ISSUE</code> in validation. Exactly one module has <code>driver: true</code>, or the first hit counts as shot down. Internal parts such as the cockpit, pilot and radiator take <code>shell: false</code>. <code>engine</code> is the engine index. In realistic flight, which part, engine, tank place or oil system of the model each module stands for is written in the profile's <code>airframe.damage.moduleLinks</code>; a module without an entry takes only the game's own module damage.</li>
-<li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code> and <code>spawnPolicy</code> (<code>PlayerPick</code>). Leave <code>assetGuid</code> empty: the first build generates it, and it must not change after release.</li>
+<li><strong>Module links</strong>: every engine module links one engine (<code>engine</code> is the engine's index) and every weapon module one fire point; a module links one part only. An engine module that controls several engines links none and turns on <code>controlsUnlinkedEngines</code> on the hitbox (it controls every engine no other module links). Pack refuses a module that links nothing or two or more parts.</li>
+<li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>causalData.flightCausualType</code> (<code>Fighter</code>) and the radar cross-section <code>radarCrossSection</code> (above 0, in m²; 5 is a fair start for a fighter) are required, and <code>check</code> reports them when missing. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code>, <code>spawnPolicy</code> (<code>PlayerPick</code>) and <code>isModuleReady</code> (<code>true</code> / <code>false</code>). Leave <code>assetGuid</code> empty: the first build generates it once, it must not change after release, and Pack refuses an empty one.</li>
+<li><strong>Gear supports</strong>: an arcade aircraft stands on three supports (left, right, centre), which Pack groups from the wheel colliders. Where the wheels give no support (no wheels, mains only), author it in <code>flightData</code>: <code>authoredCentreSupport.isAuthored</code>, <code>.x</code>, <code>.y</code>, <code>.z</code> (from the centre of mass in the root's axes: x right, y up, z forward, metres) and <code>.radius</code> (tyre radius); the left and right ones likewise (<code>authoredLeftSupport</code>, <code>authoredRightSupport</code>).</li>
 </ul>
 <p>Run <code>check</code> again; it lists what in the body still blocks the build.</p>
 <h2 id="7-generate-the-assets">7. Generate the assets</h2>
@@ -762,6 +764,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <ul>
 <li>Pack validates first and refuses on any ISSUE. It bakes the hitbox, the realistic flight chunk colliders and the model into <code>&lt;assetGuid&gt;_pre.prefab</code>, and writes shared materials and meshes to <code>Assets/Cooked/SharedMaterials</code> and <code>Assets/Cooked/SharedMesh</code>.</li>
 <li>Pack checks the ground clearance of every collision part in the parked attitude and fails when one sits too low. The log lists each part's clearance; the example's lowest is <code>Tail1 0.41</code> (metres).</li>
+<li>Pack fills in nothing for you; missing data fails it, naming the asset and the field: a module with hit points of 0 or less, an empty <code>assetGuid</code>, a radar cross-section of 0 or less, a weapon that fires rounds without a firing sound, an engine without a sound, a module that links nothing or two or more parts. Add the data the message names and Pack again. Gear supports the wheels cannot make, supports that do not hold the parked aircraft and body shapes too close to the ground only log a warning in the Console and Pack goes ahead; to fix them, author the supports as described above.</li>
 <li>Thumbnail renders the list picture <code>&lt;vehicle name&gt;_DynamicsData.png</code> in a temporary scene and reopens your scene afterwards.</li>
 </ul>
 <h2 id="12-put-it-in-a-mod-package-and-fly-it">12. Put it in a mod package and fly it</h2>
@@ -826,7 +829,7 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>Compare with the parked attitude from Hooks; check the profile's contact points and <code>contacts</code></td>
 </tr>
 <tr>
-<td>In a realistic room the aircraft flies arcade and the log says <code>profile schema …; the runtime reads …</code></td>
+<td>In a realistic room the aircraft is not spawned, the player sees a message and returns to the lobby, and the log says <code>realistic profile refused (profile schema …; the runtime reads …)</code></td>
 <td>The profile asset's schema version is not the current one: scheme A brings the assets to the new format by hand, scheme B updates the JSON and runs Profile</td>
 </tr>
 </tbody>

@@ -111,7 +111,7 @@
 }
 </code></pre>
 </details>
-<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines, control surfaces, wheels, part damage and stores. They can be called for any aircraft; how much they give depends on its flight model and on whether it is simulated here. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3.</p>
+<p><code>FlightAPI</code> covers three flight models: arcade fixed wing, arcade helicopter and realistic (AeroLib). The outputs read attitude, angle of attack, load, forces, engines, control surfaces, wheels, part damage and stores. They can be called for any aircraft; how much they give depends on its flight model and on whether it is simulated here. The inputs work only on the aircraft the local player is flying. Everything on this page needs <code>GAME_API_VERSION</code> 3; wing folding needs 4.</p>
 <h2 id="1-check-the-flight-model-and-what-can-be-read">1. Check the flight model and what can be read</h2>
 <p><code>FlightAPI.GetFlightModel(vehicle)</code> returns <code>FlightModelKind.ArcadeFixedWing</code>, <code>ArcadeHelicopter</code> or <code>Realistic</code>. The same aircraft flies a different model in a realistic room, so check after the battle has started.</p>
 <p><code>FlightAPI.IsSimulated(vehicle)</code> tells whether the flight model runs on this machine. It is <code>true</code> for the local player's and local AI aircraft, and <code>false</code> for remote copies, garage displays and wrecks. While it is <code>false</code> forces, load, controls and engine gauges return <code>0</code> or <code>false</code>. A remote aircraft still gives:</p>
@@ -164,7 +164,7 @@
 </tr>
 <tr>
 <td>Controls</td>
-<td><code>GetStick</code> (what the flight model gets), <code>GetPlayerStick</code> (the player's own input), <code>GetSurfaces</code> (actual deflections), <code>GetThrottle</code>, <code>GetFlaps</code>, <code>GetFlapPosition</code>, <code>GetGearPosition</code>, <code>GetBrake</code>, <code>GetTrim</code>, <code>IsHovering</code>, <code>IsAimSteered</code>, <code>GetAimDirection</code></td>
+<td><code>GetStick</code> (what the flight model gets), <code>GetPlayerStick</code> (the player's own input), <code>GetSurfaces</code> (actual deflections), <code>GetThrottle</code>, <code>GetFlaps</code>, <code>GetFlapPosition</code>, <code>GetGearPosition</code>, <code>GetWingFoldPosition</code>, <code>GetBrake</code>, <code>GetTrim</code>, <code>IsHovering</code>, <code>IsAimSteered</code>, <code>GetAimDirection</code></td>
 </tr>
 <tr>
 <td>Events</td>
@@ -271,6 +271,12 @@
 <td>no</td>
 </tr>
 <tr>
+<td><code>SetWingsFolded</code></td>
+<td>no</td>
+<td>no</td>
+<td>where <code>HasEquipment(vehicle, FlightEquipment.FoldingWings)</code> is <code>true</code>, on the ground</td>
+</tr>
+<tr>
 <td>Hardpoints and stores</td>
 <td>with stores data</td>
 <td>no</td>
@@ -346,6 +352,10 @@
 <tr>
 <td><code>SetRadiatorAutomatic</code>, <code>SetTailwheelLocked</code></td>
 <td>Realistic radiator and tail wheel lock.</td>
+</tr>
+<tr>
+<td><code>SetWingsFolded(vehicle, isFolded)</code></td>
+<td>Realistic folding wings, version 4. Like the player's key: only on the ground, and only while the wings rest spread or folded; <code>true</code> once they are set to go the way asked. <code>GetWingFoldPosition</code> runs from 0 (spread) to 1 (folded), and the guns fire only at 0.</td>
 </tr>
 </tbody>
 </table>

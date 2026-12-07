@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Offline simulation and A/B testing of aircraft data | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Offline simulation and A/B testing of aircraft data | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../index.html">
+                <img id="logo" class="svg" src="../../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/aircraft-offline-ab/en.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../../tools/tutorials.css">
+<h1 id="offline-simulation-and-ab-testing-of-aircraft-data">Offline simulation and A/B testing of aircraft data</h1>
+<p><a href="../../mod/aircraft-offline-ab.html">中文</a> | <strong>English</strong></p>
+<p><code>aero_sim</code> flies an aircraft and several changed copies of it offline inside the SDK's Unity editor. It needs no scene and no Play mode, and it returns one comparison table. This page shows how to run that comparison and how to read the result.</p>
+<h2 id="1-what-it-does-and-what-it-does-not-answer">1. What it does and what it does not answer</h2>
+<p><code>aero_sim</code> is part of Panzer War Mod SDK <code>sdk-2026.12.07.1</code> and later; download it from <a href="project-download-links.html">Mod SDK downloads</a>.</p>
+<ul>
+<li>It is a tool of the SDK editor's debug server.</li>
+<li>A Windows build of the game with the debug server can only read aircraft already spawned in it (<code>entity:&lt;id&gt;</code>). Mobile builds do not carry it.</li>
+<li>Changes apply to copies in memory. No asset and no <code>Profile.json</code> is ever written.</li>
+<li>It answers how performance numbers move. Handling feel, mouse flight control, ground handling, collisions and online play are not covered and still need a test flight in Play.</li>
+</ul>
+<h2 id="2-setup-one-time">2. Setup (one time)</h2>
+<ol>
+<li>Open <code>UnityProject</code> in Unity and wait for compilation. The editor starts the debug server by itself (GM window, item <code># MCP Agent 调试服务器</code>; default port 19840, the next free port when taken).</li>
+<li>For use through an AI assistant (MCP): install Node.js 18 or newer, run <code>npm ci</code> once in <code>Packages/Sdk/com.shanghaiwindy.middlelayer/Tools~/mcp-unity-debug</code>. The <code>.mcp.json</code> in the SDK root already registers the server <code>unity-debug</code>; start the assistant in the SDK root.</li>
+<li>If the assistant does not list <code>aero_sim</code> (for example, it was started before the editor), call <code>unity_reload_tools</code>.</li>
+<li>Without an AI assistant, call the server over HTTP (examples below). In Windows PowerShell write <code>curl.exe</code>, not <code>curl</code>.</li>
+</ol>
+<h2 id="3-quick-start-with-the-sample-aircraft">3. Quick start with the sample aircraft</h2>
+<p>The sample aircraft is <code>Sample-Bf109F2</code>. List the aircraft, look up one field's path and value, then run with variants. Section 8 explains the result.</p>
+<p>MCP form (the assistant sends these; <code>variants</code> is a JSON string):</p>
+<pre><code class="lang-text">aero_sim(action=&quot;list&quot;, search=&quot;Bf109&quot;)
+aero_sim(action=&quot;params&quot;, aircraft=&quot;Sample-Bf109F2&quot;, search=&quot;powerHp&quot;)
+aero_sim(action=&quot;run&quot;, aircraft=&quot;Sample-Bf109F2&quot;, variants='[{&quot;name&quot;:&quot;light&quot;,&quot;changes&quot;:[{&quot;path&quot;:&quot;airframe.mass.modelKg&quot;,&quot;add&quot;:-200}]}]')
+</code></pre>
+<p>HTTP form, with the variants in a file <code>variants.json</code> in the current folder:</p>
+<pre><code class="lang-sh">curl &quot;http://localhost:19840/aero_sim?action=list&amp;search=Bf109&quot;
+curl &quot;http://localhost:19840/aero_sim?action=params&amp;aircraft=Sample-Bf109F2&amp;search=powerHp&quot;
+curl -X POST &quot;http://localhost:19840/aero_sim?action=run&amp;aircraft=Sample-Bf109F2&quot; --data-binary &quot;@variants.json&quot;
+</code></pre>
+<p>Actions: <code>list</code>, <code>params</code>, <code>run</code>, <code>status</code>, <code>stop</code>. The default action is <code>status</code>.</p>
+<p><code>run</code> waits up to <code>wait</code> seconds (default 45, at most 150); a longer run returns a job id, read it with <code>action=status</code> (optionally <code>job=&lt;id&gt;</code>), cancel it with <code>action=stop</code>. Only one realistic run at a time.</p>
+<p><code>params</code> without <code>search</code> lists the field groups of a realistic aircraft; with <code>search</code> it lists matching paths and their values (at most 200). Example output of <code>search=powerHp</code> (second line):</p>
+<pre><code class="lang-text">powerplant.engines[0].engine.powerHp = 1100.0
+</code></pre>
+<p>Field groups include, for example: <code>airframe.mass</code>, <code>airframe.polar</code>, <code>airframe.geometry</code>, <code>airframe.drag</code>, <code>airframe.controlResponse</code>, <code>airframe.performance</code>, <code>powerplant.engines</code>, <code>powerplant.fuelLoadKg</code>, <code>landingGear.*</code>.</p>
+<p><code>list</code> shows for every FlightData which models it has: <code>realistic</code>, <code>arcade</code>.</p>
+<h2 id="4-choosing-the-aircraft">4. Choosing the aircraft</h2>
+<p><code>aircraft=</code> accepts these values.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A FlightData asset name, e.g. <code>Sample-Bf109F2</code></td>
+<td>the file name without <code>_FlightData</code>; a part of the name works when only one asset has it</td>
+</tr>
+<tr>
+<td>A FlightData asset path</td>
+<td><code>Assets/Template-Bf109F2/Sample-Bf109F2_FlightData.asset</code></td>
+</tr>
+<tr>
+<td>A <code>Profile.json</code> path</td>
+<td><code>Assets/Template-Bf109F2/Data/Profile.json</code> (relative to <code>UnityProject</code>, or absolute); realistic model only</td>
+</tr>
+<tr>
+<td><code>entity:&lt;id&gt;</code></td>
+<td>an aircraft spawned in Play (<code>range_units</code> lists the ids)</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>Profile.json</code> run is named after the folder that holds the file (for the layout above, <code>Data</code>).</p>
+<h2 id="5-writing-variants">5. Writing variants</h2>
+<p>Save as <code>variants.json</code> (or pass with <code>variantsFile=&lt;path&gt;</code> instead of <code>variants</code>; not both):</p>
+<pre><code class="lang-json">[
+  { &quot;name&quot;: &quot;light&quot;,    &quot;changes&quot;: [ { &quot;path&quot;: &quot;airframe.mass.modelKg&quot;, &quot;add&quot;: -200 } ] },
+  { &quot;name&quot;: &quot;power+10&quot;, &quot;changes&quot;: [ { &quot;path&quot;: &quot;powerplant.engines[*].engine.powerHp&quot;, &quot;scale&quot;: 1.1 } ] },
+  { &quot;name&quot;: &quot;aileron&quot;,  &quot;changes&quot;: [ { &quot;path&quot;: &quot;airframe.controlResponse.rollSensitivity&quot;, &quot;scale&quot;: 1.2 } ] }
+]
+</code></pre>
+<p>Rules:</p>
+<ul>
+<li>Each change has <code>path</code> and exactly one of <code>scale</code> (multiply), <code>add</code> (add), <code>set</code> (replace).</li>
+<li><code>[0]</code> addresses one array element, <code>[*]</code> all of them; a path ending on an array of numbers changes every number.</li>
+<li>Every variant needs its own name. <code>base</code> is reserved: it is the unchanged aircraft and is always flown.</li>
+<li>At most 15 variants in one run.</li>
+<li>An unknown path, an unknown key, or a fraction on a whole-number field is an error. Example of the error text: <code>ERROR: typo: no field airframe.mass.modelkg_typo</code></li>
+<li>Without variants only the base is flown: a quick performance sheet of one aircraft.</li>
+</ul>
+<h2 id="6-test-cases-and-conditions">6. Test cases and conditions</h2>
+<p>Test cases of the realistic model are selected with a <code>cases=</code> comma list; the default is all.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Rows</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td><code>level.topSpeed</code></td>
+<td>altitude held until the speed settles</td>
+</tr>
+<tr>
+<td><code>climb</code></td>
+<td><code>climb.rate</code>, <code>climb.bestIas</code></td>
+<td>best of 7 indicated speeds (1.2–2.8 × the aircraft's nominal minimum speed), or <code>climbIasKmh</code></td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td><code>turn.time</code>, <code>turn.bestSpeed</code></td>
+<td>sustained level turn, best of 5 speeds (0.7–1.3 × nominal turn speed), or <code>turnTasKmh</code></td>
+</tr>
+<tr>
+<td><code>stall</code></td>
+<td><code>stall.speedClean</code>, <code>stall.speedLanding</code></td>
+<td>1 g at idle; flaps and gear up / down</td>
+</tr>
+<tr>
+<td><code>roll</code></td>
+<td><code>roll.rate</code>, <code>roll.timeTo90</code></td>
+<td>full aileron at 0.65 × nominal sea-level top speed, or <code>rollTasKmh</code></td>
+</tr>
+<tr>
+<td><code>acceleration</code></td>
+<td><code>acceleration.time</code></td>
+<td>level, from 1.5 × minimum speed to 0.85 × sea-level top speed, or <code>accelerationFromKmh</code> / <code>accelerationToKmh</code></td>
+</tr>
+</tbody>
+</table>
+<p>Other parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>altitudes</code></td>
+<td><code>0</code></td>
+<td>comma list of metres, 0 to 12000, at most 6; the cases repeat per altitude</td>
+</tr>
+<tr>
+<td><code>throttle</code></td>
+<td><code>1.1</code></td>
+<td>0 to 1.1, above 1 is boost</td>
+</tr>
+<tr>
+<td><code>radiator</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> or <code>closed</code></td>
+</tr>
+<tr>
+<td><code>complexManagement</code></td>
+<td><code>false</code></td>
+<td>complex engine management</td>
+</tr>
+<tr>
+<td><code>massKg</code></td>
+<td><code>0</code></td>
+<td>fly every variant at this mass; 0 = each one's own full fuel, no payload</td>
+</tr>
+<tr>
+<td><code>maxSeconds</code></td>
+<td><code>600</code></td>
+<td>longest level / turn / acceleration run in game seconds, 30 to 1200</td>
+</tr>
+<tr>
+<td><code>traces</code></td>
+<td><code>false</code></td>
+<td>write each case's time series as CSV into the result folder</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td>a temporary folder</td>
+<td>result folder</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>The cases start from <code>airframe.performance</code> (<code>minSpeedMps</code>, <code>maxSpeedMps</code>, <code>turnSpeedMps</code>, <code>landingSpeedMps</code>), which must be filled in. Every variant flies from the BASE aircraft's values, so all fly the same conditions.</li>
+<li>The realistic model's weight is <code>airframe.mass.modelKg</code>. Changing only <code>emptyKg</code> or <code>maxFuelKg</code> changes nothing here.</li>
+<li>A jet takes <code>staticThrustKg</code>, not <code>powerHp</code>.</li>
+</ul>
+<h2 id="7-arcade-model">7. Arcade model</h2>
+<p><code>model=arcade</code> handles fixed-wing aircraft only; helicopters are not covered.</p>
+<ul>
+<li>The numbers are steady-state values computed from the data, not flown; sea level.</li>
+<li>Paths are the arcade data's own names, e.g. <code>Cd0</code>, <code>WingArea</code>, <code>Engines[*].ForceAtMaxRPM</code>; list them with <code>action=params aircraft=&lt;name&gt; model=arcade</code>.</li>
+<li><code>cornerSpeedKmh</code> (default 350) sets the speed of the <code>corner.*</code> rows.</li>
+<li>Rows: <code>level.topSpeed</code>, <code>level.capSpeed</code>, <code>level.minSpeed</code>, <code>stall.speedClean</code>, <code>thrustToWeight</code>, <code>corner.load</code>, <code>corner.rollRate</code>, <code>corner.flatTurnRate</code>, <code>level.topLoad</code>.</li>
+<li>Many aircraft have their top speed held by the speed cap (compare <code>level.topSpeed</code> with <code>level.capSpeed</code>), so a drag or thrust change can leave it almost unchanged. For example, scaling <code>Cd0</code> by 0.9 on one fighter moved <code>level.topSpeed</code> from 514.49 to 514.575 km/h.</li>
+</ul>
+<h2 id="8-reading-the-result-and-common-problems">8. Reading the result (and common problems)</h2>
+<p>The table below is the output of the three variants of section 5 on the sample aircraft's <code>Data/Profile.json</code> (68 cases, a few seconds):</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>alt m</th>
+<th>unit</th>
+<th>base</th>
+<th>light</th>
+<th>power+10</th>
+<th>aileron</th>
+<th>conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mass</td>
+<td>0</td>
+<td>kg</td>
+<td>2758</td>
+<td>2558 (-7.3%)</td>
+<td>2758 (0.0%)</td>
+<td>2758 (0.0%)</td>
+<td>held through every case</td>
+</tr>
+<tr>
+<td>level.topSpeed</td>
+<td>0</td>
+<td>km/h TAS</td>
+<td>484.213</td>
+<td>484.823 (+0.1%)</td>
+<td>516.509 (+6.7%)</td>
+<td>484.213 (0.0%)</td>
+<td>level flight</td>
+</tr>
+<tr>
+<td>climb.rate</td>
+<td>0</td>
+<td>m/s</td>
+<td>19.512</td>
+<td>21.383 (+9.6%)</td>
+<td>21.975 (+12.6%)</td>
+<td>19.512 (0.0%)</td>
+<td>best of 7 indicated speeds</td>
+</tr>
+<tr>
+<td>climb.bestIas</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>224.002</td>
+<td>224.002 (0.0%)</td>
+<td>256.002 (+14.3%)</td>
+<td>224.002 (0.0%)</td>
+<td>best of 7 indicated speeds</td>
+</tr>
+<tr>
+<td>turn.time</td>
+<td>0</td>
+<td>s per 360 deg</td>
+<td>18.103</td>
+<td>16.697 (-7.8%)</td>
+<td>17.3 (-4.4%)</td>
+<td>18.147 (+0.2%)</td>
+<td>sustained level turn, best of 5 speeds</td>
+</tr>
+<tr>
+<td>turn.bestSpeed</td>
+<td>0</td>
+<td>km/h TAS</td>
+<td>289.002</td>
+<td>289.002 (0.0%)</td>
+<td>289.002 (0.0%)</td>
+<td>289.002 (0.0%)</td>
+<td>sustained level turn, best of 5 speeds</td>
+</tr>
+<tr>
+<td>stall.speedClean</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>156.16</td>
+<td>150.259 (-3.8%)</td>
+<td>155.87 (-0.2%)</td>
+<td>156.177 (0.0%)</td>
+<td>flaps and gear up, idle</td>
+</tr>
+<tr>
+<td>stall.speedLanding</td>
+<td>0</td>
+<td>km/h IAS</td>
+<td>140.585</td>
+<td>136.195 (-3.1%)</td>
+<td>141.648 (+0.8%)</td>
+<td>140.703 (+0.1%)</td>
+<td>flaps and gear down, idle</td>
+</tr>
+<tr>
+<td>roll.rate</td>
+<td>0</td>
+<td>deg/s</td>
+<td>111.896</td>
+<td>112.275 (+0.3%)</td>
+<td>111.749 (-0.1%)</td>
+<td>133.917 (+19.7%)</td>
+<td>full aileron at 332.8 km/h TAS</td>
+</tr>
+<tr>
+<td>roll.timeTo90</td>
+<td>0</td>
+<td>s</td>
+<td>1.12</td>
+<td>1.12 (0.0%)</td>
+<td>1.12 (0.0%)</td>
+<td>0.98 (-12.5%)</td>
+<td>full aileron at 332.8 km/h TAS</td>
+</tr>
+<tr>
+<td>acceleration.time</td>
+<td>0</td>
+<td>s</td>
+<td>37.32</td>
+<td>34.26 (-8.2%)</td>
+<td>31.26 (-16.2%)</td>
+<td>37.32 (0.0%)</td>
+<td>level, 240.0 km/h to 435.2 km/h TAS</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A cell is <code>value (change %)</code> against <code>base</code>.</li>
+<li><code>(unsettled)</code>: the case never reached a steady window. The number is not a result and gets no difference.</li>
+<li><code>(not measured)</code>: the case failed. The reason is in <code>result.json</code>, in that variant cell's <code>note</code>.</li>
+<li>When <code>conditions</code> says <code>at the lowest tried</code> or <code>at the highest tried</code>, the best value sits at an end of the speeds flown and may not be the real best: set the speed with <code>climbIasKmh</code> or <code>turnTasKmh</code>.</li>
+<li>A variant that moves no number is reported like this: <code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
+<li>The full rows with absolute differences are in the <code>result.json</code> whose path the reply names.</li>
+</ul>
+<h2 id="9-bringing-a-value-back-into-your-aircraft">9. Bringing a value back into your aircraft</h2>
+<p>The tool writes nothing. Once a variant is what you want, edit the value yourself where your aircraft's data lives (its flight data assets, or <code>Data/Profile.json</code> followed by importing again, see <a href="aircraft-import.html">aircraft import</a>), then run <code>aero_sim</code> again without variants to confirm the new base numbers.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/en/mod/aircraft-offline-ab.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>
