@@ -113,6 +113,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的 <strong>VehicleHitBox</strong> 与外部装甲、内部模块源模型。</p>
 <p>伤害模型编辑器会从网格节点名读取装甲和内构参数。以下示例适用于载具的 <strong>VehicleHitBox</strong> 资源。</p>
 <h2 id="1-准备源模型">1. 准备源模型</h2>
 <p>把外部装甲和内部模块分别导入 Unity。重命名带网格的节点，再把两个模型分别指定给 <code>ExternalArmorModel</code> 和 <code>InternalModuleModel</code>。生成器只处理带 <strong>MeshFilter</strong> 的节点。教学配方创建了两个独立源模型。</p>
@@ -253,7 +254,7 @@
 </code></pre>
 </details>
 <h2 id="2-生成外部装甲">2. 生成外部装甲</h2>
-<p>外部名字的第二段必须是整数厚度。名称中包含 <code>Inter</code> 时导入为间隙装甲，包含 <code>React</code> 时导入为反应装甲。</p>
+<p>外部名字的第二段必须是整数厚度：解析器用 <code>int.TryParse</code> 读这一段，外部名字只按 <code>_</code> 切分，写小数或带 Blender 重名后缀（如 <code>Plate_100.001</code>）都会解析失败，装甲保持默认值 90。导出前把重名后缀去掉，或在厚度后再接一段（如 <code>Plate_100_a.001</code>）。名称中只要出现 <code>Inter</code> 就导入为间隙装甲，出现 <code>React</code> 就导入为反应装甲。两段匹配的是整个名字的子串，所以 <code>Plate_100_Internal</code> 也会被当作间隙装甲。</p>
 <table>
 <thead>
 <tr>
@@ -280,6 +281,7 @@
 </tr>
 </tbody>
 </table>
+<p>生成前先在伤害模型编辑器点「进入编辑模式 - Enter Edit Mode」，把 <strong>伤害模型预制体（自动生成）</strong>（<code>HitBoxPrefab</code>）打开成 prefab 编辑模式。生成和自动分配都只作用于当前 prefab 编辑模式的根节点；没有打开时，窗口只显示提示和进入按钮，不显示生成和分配按钮。</p>
 <p>在伤害模型编辑器中点「外部装甲模型」。生成后将装甲移动到对应的父节点。需要单独配置反应区块时，见<a href="reactive-armor.html">反应装甲</a>。</p>
 <p><img src="imgs/hitbox-naming-conventions-armor.zh-CN.png" alt="通过 Plate_100_Inter 导入的装甲类型和厚度"></p>
 <details class="tutorial-mcp">
@@ -303,7 +305,7 @@
 </code></pre>
 </details>
 <h2 id="3-生成内部模块">3. 生成内部模块</h2>
-<p>以 <code>Transmission_120_15</code> 为例，三段名称依次对应模块类型、耐久和模块装甲。类型名区分大小写，另外两段按数值读取并向上取整。请填写完整三段。</p>
+<p>以 <code>Transmission_120_15</code> 为例，三段名称依次对应模块类型、耐久和模块装甲。类型名区分大小写，另外两段按数值读取并向上取整。解析器按 <code>_</code>、<code>.</code>、<code>-</code> 切分名字并直接读第三段，所以必须写完整三段，只有两段（如 <code>Transmission_120</code>）会在导入时出错。多出的段会被忽略，所以内构名字带 Blender 重名后缀（如 <code>AmmoShell_50_15.001</code>）可以正常导入。</p>
 <p>在伤害模型编辑器中点「内部模块模型」，把生成的内构移到对应父节点。图中的编号对应节点名的三段。</p>
 <p><img src="imgs/hitbox-naming-conventions-module.zh-CN.png" alt="通过 Transmission_120_15 导入的内构参数"></p>
 <h3 id="模块类型代码">模块类型代码</h3>
@@ -345,7 +347,7 @@
 </tr>
 <tr>
 <td><code>Sighting</code></td>
-<td>瞄准具</td>
+<td>观察镜</td>
 </tr>
 <tr>
 <td><code>AmmoShell</code></td>
@@ -353,7 +355,7 @@
 </tr>
 <tr>
 <td><code>Crew</code></td>
-<td>乘员</td>
+<td>成员</td>
 </tr>
 <tr>
 <td><code>InternalArmor</code></td>
@@ -365,7 +367,7 @@
 </tr>
 <tr>
 <td><code>AutoReloader</code></td>
-<td>自动装填机</td>
+<td>自动装弹机</td>
 </tr>
 <tr>
 <td><code>OilPipline</code></td>
@@ -379,8 +381,57 @@
 <td><code>WingSurface</code></td>
 <td>机翼</td>
 </tr>
+<tr>
+<td><code>Barrel</code></td>
+<td>炮管</td>
+</tr>
+<tr>
+<td><code>MainStructure</code></td>
+<td>主结构</td>
+</tr>
+<tr>
+<td><code>WheelOrTrack</code></td>
+<td>轮子或履带</td>
+</tr>
+<tr>
+<td><code>Bulkhead</code></td>
+<td>隔舱</td>
+</tr>
+<tr>
+<td><code>DriverControl</code></td>
+<td>驾驶杆</td>
+</tr>
+<tr>
+<td><code>FireControl</code></td>
+<td>火控系统</td>
+</tr>
+<tr>
+<td><code>RadioStation</code></td>
+<td>无线电站</td>
+</tr>
+<tr>
+<td><code>ElectronicSystem</code></td>
+<td>电子设备</td>
+</tr>
+<tr>
+<td><code>AircraftCockpit</code></td>
+<td>飞机座舱</td>
+</tr>
+<tr>
+<td><code>AircraftLandingGear</code></td>
+<td>飞机起落架</td>
+</tr>
+<tr>
+<td><code>AircraftFuelTank</code></td>
+<td>飞机燃油箱</td>
+</tr>
+<tr>
+<td><code>AircraftAmmoBox</code></td>
+<td>飞机弹药箱</td>
+</tr>
 </tbody>
 </table>
+<p>上表列出 <code>EInternalModuleType</code> 的成员。飞机的座舱、起落架、燃油箱和弹药箱用这四个飞机类型，不用地面的 <code>DriverControl</code>、<code>WheelOrTrack</code>、<code>OilTank</code>、<code>AmmoShell</code>；带拟真数据的飞机用了地面类型，校验会报 <code>ISSUE</code>。步兵部位 <code>Head</code>、<code>Heart</code>、<code>Torso</code>、<code>Leg</code>、<code>Arm</code> 同属这个枚举，只用于步兵身体。</p>
 <h3 id="模块命名示例">模块命名示例</h3>
 <p>示例仅用于说明格式，不代表推荐的数值平衡。</p>
 <ul>
@@ -392,7 +443,7 @@
 <pre><code>Crew_{HitPoint}_{ArmorValue}_{RoleCode}
 Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 </code></pre>
-<p>可用的角色代码只有以下五个，必须保持精确拼写与大小写：</p>
+<p>可用的角色代码只有以下五个，必须保持精确拼写与大小写。导入器是按子串设置角色标记的，所以角色词出现在名字的任何位置都会被识别：</p>
 <ul>
 <li><code>Crew_10_0_Commander_Gunner</code>：同时承担指挥官与炮手角色。</li>
 <li><code>Crew_10_0_Radioer</code>：通讯员角色。</li>
@@ -453,7 +504,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 <ol>
 <li>回到 <strong>VehicleHitBox</strong>，在<strong>总体的 HitPoint</strong>中设置总基准。原指南和当前 Inspector 使用以下建议值。</li>
 <li>同类模块需要固定值时，在 <strong>Override Module Hit Points</strong> 加一项并选择模块类型。未添加覆盖的条目使用下方系数。</li>
-<li>在伤害模型编辑器中点击<strong>自动设置模块血量</strong>，选中生成的 <strong>InternalModule</strong> 核对血量，再按 <strong>Ctrl+S</strong> 保存。</li>
+<li>在伤害模型编辑器中点击<strong>自动设置模块血量</strong>，选中生成的 <strong>InternalModule</strong> 核对血量，再按 <strong>Ctrl+S</strong> 保存。<code>overrideModuleHitPoints</code> 里的条目优先于表中的系数和乘员固定值。</li>
 </ol>
 <table>
 <thead>
@@ -545,7 +596,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 <td style="text-align: right;">76</td>
 </tr>
 <tr>
-<td>其他类型（乘员除外）</td>
+<td>其他类型（乘员和下述飞机模块除外）</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">50</td>
 <td style="text-align: right;">100</td>
@@ -556,7 +607,8 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 </tr>
 </tbody>
 </table>
-<p>乘员按 <strong>Crew Wear Type</strong> 取固定值。None 为 10、Vast 为 20、Alien 为 50、Huawei 为 100。</p>
+<p>飞机模块另有系数：<code>AircraftLandingGear</code> 为 0.4，<code>AircraftFuelTank</code> 为 0.5，<code>AircraftAmmoBox</code> 为 0.25。</p>
+<p>乘员按 <strong>成员穿着</strong>（<code>CrewWearType</code>）取固定值：None 为 10、Vast 为 20、Alien 为 50、Huawei 为 100。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <p>验证真实命名解析器、重复后缀和自动血量使用的取整规则。</p>
@@ -667,6 +719,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="editor-configs.html">自定义内构模块预设</a>。</p>
 
 </article>
           </div>

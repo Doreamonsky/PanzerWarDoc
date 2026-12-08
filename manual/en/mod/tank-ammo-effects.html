@@ -137,10 +137,11 @@
 }
 </code></pre>
 </details>
-<p>Start with a <a href="tank-fire-settings.html">configured main gun</a>. This guide uses the SDK teaching tank's 76 mm AP round to inspect the ammunition asset, its flight and its effects separately.</p>
+<p>Prerequisites: the main gun configured in <a href="tank-fire-settings.html">Tank gun setup, firing and reloading</a>.</p>
+<p>This guide uses a 76 mm AP teaching round, which you create in section 1, to inspect the ammunition asset, its flight and its effects separately.</p>
 <h2 id="1-create-and-bind-a-test-round">1. Create and bind a test round</h2>
 <ol>
-<li>Select a working <strong>Penetrate Bullet</strong> in Project and press <strong>Ctrl+D</strong> to duplicate it. You can also create <strong>Penetrate - 穿甲弹</strong> from the Panzer War ammunition menu and compare it with a working asset of the same type. Use a distinct filename and keep <code>warhead</code> set to <strong>AP</strong>.</li>
+<li>Select a working <strong>Penetrate Bullet</strong> in Project and press <strong>Ctrl+D</strong> to duplicate it. You can also create <strong>Penetrate - 穿甲弹</strong> from <code>Create &gt; A Panzer War - 装甲纷争 &gt; B Bullet - 炮弹 &gt; Penetrate - 穿甲弹</code> and compare it with a working asset of the same type. Use a distinct filename and keep <code>warhead</code> (<strong>弹头信息 - Warhead</strong>) set to <strong>AP</strong>.</li>
 <li>Fill in the fields below. Save the asset and drag it into the active main gun's <strong>Bullet Data</strong> list. If a shared gun is assigned, replace the round in its <strong>SharedGunData</strong>. Rebuild and confirm the test range is using the updated package.</li>
 <li>For a gun with multiple ammunition types, create a separate asset for each round and give each a recognizable name and icon.</li>
 </ol>
@@ -153,32 +154,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>caliber</code></td>
+<td><code>caliber</code> (Caliber)</td>
 <td>76 mm, used by caliber-dependent calculations.</td>
 </tr>
 <tr>
-<td><code>velocity</code></td>
+<td><code>velocity</code> (Velocity (m/s))</td>
 <td>650 m/s, the launch velocity.</td>
 </tr>
 <tr>
-<td><code>gravityDamper</code></td>
+<td><code>gravityDamper</code> (Gravity (m/s²))</td>
 <td>9.8 m/s², the downward acceleration setting.</td>
 </tr>
 <tr>
-<td><code>damage</code></td>
+<td><code>damage</code> (Damage)</td>
 <td>100, the base value for health-based damage calculations.</td>
 </tr>
 <tr>
-<td><code>penetration</code></td>
+<td><code>penetration</code> (Penetration)</td>
 <td>90 mm, the base penetration of this round. Impact angle and distance affect the outcome.</td>
 </tr>
 <tr>
-<td><code>isDeclineByDistance</code></td>
+<td><code>isDeclineByDistance</code> (Decline Penetration By Distance)</td>
 <td>Set on the teaching round. Establish a baseline at close range, then compare at longer range.</td>
 </tr>
 <tr>
-<td><code>maxCapability</code></td>
-<td>A value of 0 inherits the vehicle limit. Set a positive value when this round needs its own limit.</td>
+<td><code>maxCapability</code> (Max Capability (0 as vehicle default))</td>
+<td>0 puts no separate cap on this round and uses its share of the evenly split Ammo Count; a positive value limits this round to that many shells.</td>
 </tr>
 </tbody>
 </table>
@@ -249,9 +250,9 @@
 </details>
 <h2 id="2-assign-flight-and-impact-effects">2. Assign flight and impact effects</h2>
 <ol>
-<li>Duplicate a working <strong>BulletVFX</strong> asset in Project, then drag the copy to the projectile's <strong>Bullet VFX</strong> slot (<code>bulletVFX</code>).</li>
+<li>Duplicate a working <strong>BulletVFX</strong> asset in Project (or create one from <code>Create &gt; A Panzer War - 装甲纷争 &gt; B Bullet - 炮弹 &gt; VFX - 炮弹效果</code>), then drag the copy to the projectile's <strong>Bullet VFX</strong> slot (<code>bulletVFX</code>).</li>
 <li>Open <strong>BulletVFX</strong> and choose the keys below from the object-pool dropdowns. Ensure that the named effect resources load with the package.</li>
-<li>Set <code>isOverrideSprite</code> and <code>bulletSprite</code> if the round needs a different HUD icon. Configure the muzzle flash and firing sound in the gun data.</li>
+<li>Set <code>isOverrideSprite</code> (<strong>Is Override Sprite</strong>) and <code>bulletSprite</code> (<strong>Bullet Icon</strong>) if the round needs a different HUD icon. Configure the muzzle flash and firing sound in the gun data.</li>
 </ol>
 <table>
 <thead>
@@ -278,8 +279,12 @@
 <td><code>hitArmorRicochet</code> and <code>overrideHitArmorRicochets</code></td>
 </tr>
 <tr>
+<td>VT explode</td>
+<td><code>vtExplode</code> and <code>overrideVtExplodes</code></td>
+</tr>
+<tr>
 <td>Water impact</td>
-<td><code>hitWater</code> and <code>overrideHitWaters</code>, displayed when the water interaction type exposes manual settings.</td>
+<td><code>hitWater</code> and <code>overrideHitWaters</code>, shown only while <code>waveInteractType</code> (<strong>Wave Interact Type</strong>) is not <strong>自动 - Auto</strong>.</td>
 </tr>
 </tbody>
 </table>
@@ -377,6 +382,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="fixed-angle-reload.html">Fixed-Angle Reload Configuration</a>.</p>
 
 </article>
           </div>

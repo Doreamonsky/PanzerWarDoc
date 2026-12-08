@@ -113,6 +113,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the <strong>VehicleHitBox</strong> asset and the external armor and internal module source models from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>The damage model editor reads armor and internal module settings from mesh node names. The examples below apply to the vehicle's <strong>VehicleHitBox</strong> asset.</p>
 <h2 id="1-prepare-the-source-models">1. Prepare the source models</h2>
 <p>Import the external armor and internal modules into Unity as separate models. Rename the mesh nodes, then assign each model to <code>ExternalArmorModel</code> or <code>InternalModuleModel</code>. The importer processes nodes with a <strong>MeshFilter</strong>. The teaching recipe creates two separate source models.</p>
@@ -253,7 +254,7 @@
 </code></pre>
 </details>
 <h2 id="2-generate-external-armor">2. Generate external armor</h2>
-<p>The second segment is the integer armor thickness. Use <code>Inter</code> for spaced armor and <code>React</code> for reactive armor.</p>
+<p>The second segment is the integer armor thickness: the parser reads it with <code>int.TryParse</code>. External names are split on <code>_</code> only, so a decimal or a Blender duplicate suffix (such as <code>Plate_100.001</code>) fails to parse and the plate keeps the default armor value of 90. Remove the duplicate suffix before exporting, or add a segment after the thickness (such as <code>Plate_100_a.001</code>). A name containing <code>Inter</code> is imported as spaced armor and one containing <code>React</code> as reactive armor. Both are substring matches on the whole name, so <code>Plate_100_Internal</code> also becomes spaced armor.</p>
 <table>
 <thead>
 <tr>
@@ -280,6 +281,7 @@
 </tr>
 </tbody>
 </table>
+<p>Before generating, open <strong>HitBox Prefab (Auto Generation)</strong> (<code>HitBoxPrefab</code>) in prefab edit mode with <strong>进入编辑模式 - Enter Edit Mode</strong> in the damage model editor. Generating and auto assignment only work on the root of the current prefab stage; with no stage open the window shows only a hint and the enter button, not the generate and assign buttons.</p>
 <p>In the damage model editor, click <strong>Generate External Armor</strong>. Move the generated armor under the corresponding parent nodes. See <a href="reactive-armor.html">reactive armor</a> for the extra settings on a reactive plate.</p>
 <p><img src="../../mod/imgs/hitbox-naming-conventions-armor.en.png" alt="Armor type and thickness imported from Plate_100_Inter"></p>
 <details class="tutorial-mcp">
@@ -303,7 +305,7 @@
 </code></pre>
 </details>
 <h2 id="3-generate-internal-modules">3. Generate internal modules</h2>
-<p>In <code>Transmission_120_15</code>, the segments identify the module type, hit points and module armor in that order. Type names are case-sensitive. The importer rounds the two numeric values up to integers. Include all three segments.</p>
+<p>In <code>Transmission_120_15</code>, the segments identify the module type, hit points and module armor in that order. Type names are case-sensitive. The importer rounds the two numeric values up to integers. It splits the name on <code>_</code>, <code>.</code> and <code>-</code> and reads the third segment directly, so all three segments are required and a two-segment name such as <code>Transmission_120</code> fails during import. Extra segments are ignored, so an internal module name with a Blender duplicate suffix (such as <code>AmmoShell_50_15.001</code>) imports correctly.</p>
 <p>Click <strong>Generate Internal Armor</strong>, then move the generated modules under their corresponding parents. The numbers in the screenshot match the segments of the node name.</p>
 <p><img src="../../mod/imgs/hitbox-naming-conventions-module.en.png" alt="Internal module fields imported from Transmission_120_15"></p>
 <h3 id="module-type-codes">Module type codes</h3>
@@ -345,7 +347,7 @@
 </tr>
 <tr>
 <td><code>Sighting</code></td>
-<td>sight</td>
+<td>observation sight</td>
 </tr>
 <tr>
 <td><code>AmmoShell</code></td>
@@ -379,9 +381,59 @@
 <td><code>WingSurface</code></td>
 <td>wing</td>
 </tr>
+<tr>
+<td><code>Barrel</code></td>
+<td>barrel</td>
+</tr>
+<tr>
+<td><code>MainStructure</code></td>
+<td>main structure</td>
+</tr>
+<tr>
+<td><code>WheelOrTrack</code></td>
+<td>wheel or track</td>
+</tr>
+<tr>
+<td><code>Bulkhead</code></td>
+<td>bulkhead</td>
+</tr>
+<tr>
+<td><code>DriverControl</code></td>
+<td>driver control</td>
+</tr>
+<tr>
+<td><code>FireControl</code></td>
+<td>fire control system</td>
+</tr>
+<tr>
+<td><code>RadioStation</code></td>
+<td>radio station</td>
+</tr>
+<tr>
+<td><code>ElectronicSystem</code></td>
+<td>electronic system</td>
+</tr>
+<tr>
+<td><code>AircraftCockpit</code></td>
+<td>aircraft cockpit</td>
+</tr>
+<tr>
+<td><code>AircraftLandingGear</code></td>
+<td>aircraft landing gear</td>
+</tr>
+<tr>
+<td><code>AircraftFuelTank</code></td>
+<td>aircraft fuel tank</td>
+</tr>
+<tr>
+<td><code>AircraftAmmoBox</code></td>
+<td>aircraft ammunition box</td>
+</tr>
 </tbody>
 </table>
+<p>The table lists the members of <code>EInternalModuleType</code>. An aircraft's cockpit, landing gear, fuel tank and ammunition box take these four aircraft types, not the ground <code>DriverControl</code>, <code>WheelOrTrack</code>, <code>OilTank</code> and <code>AmmoShell</code>: on an aircraft with realistic data a ground type is an <code>ISSUE</code> in validation. The infantry parts <code>Head</code>, <code>Heart</code>, <code>Torso</code>, <code>Leg</code> and <code>Arm</code> belong to the same enum and apply to infantry bodies only.</p>
 <h3 id="module-naming-examples">Module naming examples</h3>
+<p>The examples only show the format; they are not a recommendation for balance.</p>
 <ul>
 <li><code>Transmission_120_15</code>: transmission part with hit point 120 and armor 15.</li>
 <li><code>AmmoShell_50_15</code>: ammunition rack part with hit point 50 and armor 15. If Blender appends a duplicate suffix, names such as <code>AmmoShell_50_15.001</code> and <code>AmmoShell_50_15.002</code> result; The importer accepts these Blender duplicate suffixes.</li>
@@ -391,7 +443,7 @@
 <pre><code>Crew_{HitPoint}_{ArmorValue}_{RoleCode}
 Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 </code></pre>
-<p>Write the role codes with the exact spelling and case:</p>
+<p>Write the role codes with the exact spelling and case. The importer sets the role flags from substrings, so a role word anywhere in the name is recognized:</p>
 <ul>
 <li><code>Crew_10_0_Commander_Gunner</code>: crew member serving as both commander and gunner.</li>
 <li><code>Crew_10_0_Radioer</code>: radio operator role.</li>
@@ -452,7 +504,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 <ol>
 <li>Open <strong>VehicleHitBox</strong> and set <strong>Total HitPoints for auto assign</strong>. The original guide and current Inspector give the starting values below.</li>
 <li>To give a module type a fixed value, add it to <strong>Override Module Hit Points</strong>. Other modules use the ratios below.</li>
-<li>Click <strong>Auto Assign Internal Module Hit Points</strong> in the HitBox editor. Verify the HP on the generated <strong>InternalModule</strong> components and press <strong>Ctrl+S</strong> to save.</li>
+<li>Click <strong>Auto Assign Internal Module Hit Points</strong> in the HitBox editor. Verify the HP on the generated <strong>InternalModule</strong> components and press <strong>Ctrl+S</strong> to save. Entries in <code>overrideModuleHitPoints</code> take precedence over both the ratios and the fixed crew values.</li>
 </ol>
 <table>
 <thead>
@@ -544,7 +596,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 <td style="text-align: right;">76</td>
 </tr>
 <tr>
-<td>Other types except Crew</td>
+<td>Other types except Crew and the aircraft modules below</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">50</td>
 <td style="text-align: right;">100</td>
@@ -666,6 +718,7 @@ Crew_{HitPoint}_{ArmorValue}_{RoleCode1}_{RoleCode2}
 ]
 </code></pre>
 </details>
+<p>Next: <a href="editor-configs.html">Custom internal module presets</a>.</p>
 
 </article>
           </div>

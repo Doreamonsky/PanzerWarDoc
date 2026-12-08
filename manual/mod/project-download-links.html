@@ -82,10 +82,11 @@
 <link rel="stylesheet" href="../tools/tutorials.css">
 <h1 id="项目下载参考">项目下载参考</h1>
 <p><strong>中文</strong> | <a href="../en/mod/project-download-links.html">English</a></p>
+<p>前置：无。克隆路线需先<a href="install-git.html">安装 Git</a>。</p>
 <h2 id="1-获取发行包">1. 获取发行包</h2>
 <ol>
-<li>打开 <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">装甲纷争模组 SDK 发行页</a>，展开 <strong>Assets</strong>，下载 <code>Panzer-War-Mod-SDK-sdk-*.zip</code>（公开版 <code>sdk-2026.12.07.1</code> 约 600 MB）。</li>
-<li>同一发行版的 Assets 中还有 <code>SHA256SUMS.txt</code> 和 <code>release.json</code>，一并下载。<code>release.json</code> 记录该版本的 Unity 发行信息，字段名为 <code>sdk.unity</code>；具体编辑器版本号 <code>m_EditorVersion</code> 不在 <code>release.json</code> 中，而在解压后的 <code>UnityProject/ProjectSettings/ProjectVersion.txt</code>。</li>
+<li>打开 <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">装甲纷争模组 SDK 发行页</a>，展开 <strong>Assets</strong>，下载最新的 <code>Panzer-War-Mod-SDK-sdk-*.zip</code>。当前公开发行是 <code>sdk-2026.12.07.1</code>，约 600 MB。发行标签只在客户端仓库的 <code>Publish mod SDK project</code> 工作流通过后才打上：该工作流先用 Unity 2022 构建载具模板、地图模板与 Bf 109 示例、校验 <code>.modpack</code>，再用 <code>Tools/public_sdk.py</code> 发布标签，标签信息为 <code>Validated user mod SDK &lt;发行名&gt;</code>。</li>
+<li>同一发行版的 Assets 中还有 <code>SHA256SUMS.txt</code> 和 <code>release.json</code>，一并下载。<code>release.json</code> 的字段是 <code>tag</code>、<code>commit</code>、<code>sdk</code>、<code>files</code>，其中 <code>sdk.unity</code> 是该发行包的 Unity 版本；编辑器版本号 <code>m_EditorVersion</code> 不在 <code>release.json</code> 中，而在解压后的 <code>UnityProject/ProjectSettings/ProjectVersion.txt</code>。发行名、哈希与本页示例文件名不一致时，以 Assets 中的实际文件名为准。</li>
 <li>不要使用自动生成的 <strong>Source code (zip)</strong> / <strong>Source code (tar.gz)</strong>；它们可能只含 Git LFS 指针。下载后按 <a href="get-started.html">项目初始化</a> 解压并打开工程。若 GameHub 提供 <strong>Create Project</strong>（创建工程），也可通过 <a href="mod-env-setup-hub.html">GameHub</a> 创建工程。</li>
 </ol>
 <h2 id="2-windows-校验下载文件">2. Windows 校验下载文件</h2>
@@ -99,6 +100,7 @@
 <p>Linux 可用：</p>
 <pre><code class="lang-shell">sha256sum Panzer-War-Mod-SDK-sdk-2026.12.07.1.zip
 </code></pre>
+<p><code>SHA256SUMS.txt</code> 每行是哈希、两个空格和 ZIP 文件名，哈希为小写十六进制。命令里的文件名要换成你下载的发行名，本页其余步骤同理。</p>
 <h2 id="3-发行-zip-与-git--lfs-两种流程">3. 发行 ZIP 与 Git + LFS 两种流程</h2>
 <p><strong>使用发行 ZIP（推荐）</strong>：解压完整压缩包，保持 <code>UnityProject</code> 与 <code>Packages</code> 同级，然后直接用 Unity 打开 <code>UnityProject</code>。发行包内含真实的 DLL 和本地依赖，不需要安装 Git 或 LFS，也不需要执行 <code>git lfs pull</code>。</p>
 <p><strong>使用 Git 克隆</strong>：适合需要跟踪仓库更新或查看历史的读者。必须先安装 Git LFS 并完成拉取，再打开工程：</p>
@@ -109,6 +111,7 @@ git lfs pull
 </code></pre>
 <p>LFS 拉取未完成、或下载了源码压缩包时，二进制文件会变成指针文件。若某个 DLL 打开后只有几行文本，且第一行是 <code>version https://git-lfs.github.com/spec/v1</code>，说明它是 LFS 指针而不是真实二进制：Git 流程请重新执行 <code>git lfs pull</code>，ZIP 流程请改用发行 ZIP 而不是 <strong>Source code</strong>。指针文件会导致 Unity 报插件加载或 DLL 相关错误。</p>
 <p>SDK 是公开的模组开发包。官方载具、地图等素材在独立的私有仓库 Panzer-War-Mods，游戏本体由 Panzer-War-Client 构建。除修改官方素材或客户端代码外，使用 SDK 即可。</p>
+<p>下一步：<a href="unity-engine-requirements.html">Unity 编辑器版本要求</a>。</p>
 
 </article>
           </div>

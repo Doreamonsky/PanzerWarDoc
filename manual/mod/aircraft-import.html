@@ -111,6 +111,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="get-started.html">项目初始化</a> 与 <a href="unity-engine-requirements.html">Unity 编辑器版本要求</a>。</p>
 <p>本教程把一架飞机从建模软件里的模型做成游戏载具：准备模型和材质表，写规格文件，按需要写拟真飞行数据，再用导入工具生成全部资产、校验、打包和试飞。示例把 Bf 109 F-2 当作普通建模来源（<code>generic</code>）导入，载具名 <code>Tutorial-BF-109F-2</code>，目录 <code>Assets/_TutorialAircraft/BF-109F-2</code>。你的飞机按同样的步骤换成自己的名字和目录。</p>
 <p>导入工具的分工：</p>
 <table>
@@ -123,7 +124,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>aircraft.py</code> 在导入工具包的 <code>Tools~</code> 目录，下文写作 <code>aircraft.py</code>，命令都在 SDK 工程根目录运行，并用 <code>--project</code> 指向工程。编辑器动作由 SDK 编辑器自带的调试服务器执行（GM 窗口的 <strong># MCP Agent 调试服务器</strong>，默认端口 19840），通过 MCP 客户端调用 <code>editor_run</code>，例如：</td>
+<td><code>aircraft.py</code> 在导入工具包的 <code>Tools~</code> 目录，命令都在 SDK 的 <code>UnityProject</code> 目录运行，并用 <code>--project .</code> 指向工程。下文的 <code>aircraft.py</code> 是简写，在这个目录里要写成 <code>../Packages/Tools/com.windyverse.aircraftimport/Tools~/aircraft.py</code>。编辑器动作由 SDK 编辑器自带的调试服务器执行（GM 窗口的 <strong># MCP Agent 调试服务器</strong>，默认端口 19840），通过 MCP 客户端调用 <code>editor_run</code>，例如：</td>
 <td></td>
 <td></td>
 </tr>
@@ -151,7 +152,7 @@
 </tr>
 </tbody>
 </table>
-<p>没有拟真档案的飞机只能街机飞行；房间选拟真时它照常飞街机，并在日志里写明原因。有拟真档案却装不上的飞机不会退回街机：它不出生，玩家看到提示后回到大厅，日志写明原因。先把街机飞机做通，再补拟真档案，两者用同一套资产。</p>
+<p>没有拟真档案的飞机只能街机飞行；房间选拟真时它照常飞街机，并在日志里写明原因。档案资产不完整或数据格式版本运行时读不了时，飞机同样照常飞街机，日志写 <code>Realistic flight refused for … (…); flying arcade</code>。档案能读、但 AeroLib 或接触表拒绝时，飞机不出生：玩家看到提示后回到大厅，日志写 <code>realistic profile refused (…); not spawned</code>。先把街机飞机做通，再补拟真档案，两者用同一套资产。</p>
 <h2 id="2-在建模软件里准备模型">2. 在建模软件里准备模型</h2>
 <p>模型导出成 FBX，交给导入工具前检查下面几项。</p>
 <p><strong>坐标与尺度</strong></p>
@@ -239,7 +240,7 @@
 </tr>
 </tbody>
 </table>
-<p>材质表外的材质不允许出现（Unity 里显示为粉色），校验会拦下。</p>
+<p>材质表外的材质不允许出现：Unity 里显示为粉色，校验会报 <code>materials not in the model info table</code> 的 WARN，打包不会因此停下。</p>
 <h2 id="4-写规格头部检查并复制源文件">4. 写规格头部，检查并复制源文件</h2>
 <p>源文件放在工程外的一个目录：FBX、<code>Textures/</code>、材质表和规格文件 <code>&lt;载具名&gt;.aircraft.json</code>。规格先只写头部：</p>
 <pre><code class="lang-json">{
@@ -256,7 +257,7 @@
 }
 </code></pre>
 <ul>
-<li><code>vehicleName</code> 不能和任何已有载具重名。<code>folder</code> 是工程里的载具目录。</li>
+<li><code>vehicleName</code> 要和已有载具区分开（导入工具不会替你检查重名）。<code>folder</code> 是工程里的载具目录。</li>
 <li><code>frame: &quot;unity&quot;</code> 表示规格里的点都用模型根节点的局部坐标（米，+Z 前、+Y 上、+X 右）。</li>
 <li>拼错或多出的键会直接报错。</li>
 </ul>
@@ -291,7 +292,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="方案-a在编辑器里建资产">方案 A：在编辑器里建资产</h3>
 <ol>
 <li>在载具目录下建 <code>Data</code> 文件夹。在 Project 窗口右键 <strong>Create → Aircraft → Realistic</strong>，依次建 <strong>Aircraft Profile - 拟真飞机档案</strong>、<strong>Flight Model - 拟真飞行模型</strong>、<strong>Contact Table - 拟真飞机接触表</strong>、<strong>Engine - 发动机</strong> 和 <strong>Propeller - 螺旋桨</strong>。多发飞机可以每台发动机各建一份，也可以几台共用一份。</li>
-<li>选中档案资产：<strong>数据格式版本</strong> 填 SDK 当前的版本（编写本文时是 11），<strong>数据来源 → 来源标识</strong> 填 <code>generic</code>，<strong>飞行模型</strong> 和 <strong>接触表</strong> 拖入刚建的资产。</li>
+<li>选中档案资产：<strong>数据格式版本</strong> 填 SDK 当前的版本（编写本文时是 12），<strong>数据来源 → 来源标识</strong> 填 <code>generic</code>，<strong>飞行模型</strong> 和 <strong>接触表</strong> 拖入刚建的资产。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -430,13 +431,13 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <li>1 到 8 个发动机安装位，每个都要有发动机和螺旋桨资产；功率曲线的转速严格递增；增压器 1 到 4 档。</li>
 </ul>
 </li>
-<li>方案 A 用不了下面的 Hooks，起落架点在模型里自己量（第 6 节）。拟真飞行时，规格里的 <code>wheels.hook</code> 和飞行模型里起落架放下时的接地点相差不能超过 2 cm，坐标换算见方案 B 的末尾。</li>
+<li>方案 A 用不了下面的 Hooks，起落架点在模型里自己量（第 6 节）。拟真飞行时，规格里 <code>gear.legs[].deployed</code> 和飞行模型里起落架放下时的接地点相差不能超过 2 cm，坐标换算见方案 B 的末尾。</li>
 <li>第 7 节构建完成后，按第 9 节把档案资产连到 FlightTextData。</li>
 </ol>
 <h3 id="方案-b写-dataprofilejson-再导入">方案 B：写 <code>Data/Profile.json</code> 再导入</h3>
 <p>在载具目录写 <code>Data/Profile.json</code>。它是拟真飞行的全部数据，编辑器把它原样写成资产，游戏运行时读资产。示例的数值来自已有的 Bf 109 F-2 数据，你的飞机按同样结构写自己的数值。</p>
 <pre><code class="lang-json">{
-  &quot;schema&quot;: &quot;realistic-aircraft/11&quot;,
+  &quot;schema&quot;: &quot;realistic-aircraft/12&quot;,
   &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;,
               &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
                                &quot;contactTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
@@ -453,7 +454,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 </code></pre>
 <p>上面只列出块的层次，实际文件里每个块的字段一个都不能少。</p>
 <ul>
-<li><code>schema</code> 写 SDK 当前的档案版本。版本不对时，第 9 节的 Profile 会报出它要的版本。</li>
+<li><code>schema</code> 写 SDK 当前的档案版本，也就是 <code>realistic-aircraft/</code> 加编号。版本读不了时 Profile 直接报错、不写资产，错误信息给出它接受的版本。</li>
 <li><code>source.kind</code> 写 <code>generic</code>，<code>inputHashes</code> 留空串。</li>
 <li>数值用机体轴：x 向前、y 向左、z 向上，单位米。字段名的后缀就是单位（<code>Kg</code>、<code>Mps</code>、<code>Deg</code>、<code>M2</code>……）。</li>
 <li>用不到的数写 0，但键要留着。可以留 0 的有翼展（飞控按 10 m 处理）、<code>reference.standingHeightM</code> 和 <code>standingPitchDeg</code>（装载时按接地点量出）。</li>
@@ -481,10 +482,11 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 ]
 </code></pre>
 </details>
-<pre><code class="lang-text">L: deployed [0.7712651, 1.047472, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
-R: deployed [0.7712651, -1.047472, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
-C: deployed [-5.20217, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
-rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
+<pre><code class="lang-text">ok BF-109F-2: wheel contact points, body axes (x fwd, y left, z up), metres
+  L: deployed [0.7712651, 1.0474725, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
+  R: deployed [0.7712651, -1.0474725, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
+  C: deployed [-5.2021704, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
+  rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </code></pre>
 <p>打印的是机体轴。规格用 <code>frame: &quot;unity&quot;</code> 时换算成 <code>(-y, z, x)</code>，例如左腿放下点 <code>[0.771, 1.047, -1.723]</code> 写成 <code>[-1.047, -1.723, 0.771]</code>。停机俯仰和重心高度留着，试飞时对照。</p>
 <h2 id="6-写规格主体">6. 写规格主体</h2>
@@ -507,7 +509,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>gear</code></td>
-<td>起落架收放：<code>seconds</code> 收放时长，<code>rest</code> 模型的绑定姿态（<code>up</code> 或 <code>down</code>），每条腿的轮子、两端接地点和要转动的节点</td>
+<td>起落架收放：<code>seconds</code> 收放时长，<code>rest</code> 模型的绑定姿态（<code>up</code> 或 <code>down</code>），每条腿的轮子节点名 <code>wheels</code>（构建按节点量出轮胎半径和转轴）、两端接地点和要转动的节点</td>
 </tr>
 <tr>
 <td><code>surfaces</code></td>
@@ -522,16 +524,12 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <td>桨毂节点 <code>pivot</code>、旋转桨盘 <code>fastProp</code>、发动机声音资产 <code>sound</code>（必填）、推力曲线 <code>[[节, 推力比例]…]</code>、发动机字段</td>
 </tr>
 <tr>
-<td><code>wheels</code></td>
-<td>每个轮子：<code>hook</code> 放下的接地点，半径、悬挂行程、弹簧、阻尼、质量、刹车、显示节点</td>
-</tr>
-<tr>
 <td><code>modules</code>、<code>extraModules</code>、<code>hitPoints</code></td>
 <td>伤害模块：每个部件一项，类型和血量；没有碰撞片段的内部件（例如油箱）写进 <code>extraModules</code>；<code>hitPoints</code> 是伤害盒总血量</td>
 </tr>
 <tr>
 <td><code>bullets</code>、<code>weapons</code></td>
-<td>子弹数据和武器：子弹模板 <code>template</code>（必填）、口径、初速、伤害、穿深，武器的开火点、开火声音 <code>sound</code>（必填）、弹量、射速</td>
+<td>子弹数据和武器：装配名 <code>assemble</code>（必填）、子弹模板 <code>template</code>（可省略，省略时用工程 <code>templates.json</code> 的 <code>bulletTemplate</code>）、口径、初速、伤害、穿深，武器的开火点、开火声音 <code>sound</code>（必填）、弹量、射速</td>
 </tr>
 <tr>
 <td><code>arcade</code>、<code>cacheData</code>、<code>info</code>、<code>flightData</code></td>
@@ -539,21 +537,20 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 </tbody>
 </table>
+<p><code>engines[].sound</code> 和 <code>weapons[].sound</code> 必填，指向 FMOD 音效资产，音效事件的工程配置见 <a href="fmod-project-setup.html">FMOD 工程设置</a>。</p>
 <p>示例中的几段（单位：米、度、秒）：</p>
 <pre><code class="lang-json">&quot;inactive&quot;: [&quot;PropRot1_D0&quot;],
 &quot;points&quot;: [ { &quot;name&quot;: &quot;MG151&quot;, &quot;at&quot;: [0.0003, 0.0054, 2.8971] } ],
 &quot;gear&quot;: {
-  &quot;seconds&quot;: 4.0, &quot;rest&quot;: &quot;up&quot;,
+  &quot;rest&quot;: &quot;up&quot;,
   &quot;legs&quot;: [
-    { &quot;leg&quot;: &quot;L&quot;, &quot;wheel&quot;: &quot;GearL1_D0&quot;,
+    { &quot;leg&quot;: &quot;L&quot;, &quot;seconds&quot;: 4.0, &quot;wheels&quot;: [&quot;GearL1_D0&quot;],
       &quot;deployed&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;retracted&quot;: [-1.885, -0.289, -0.018],
       &quot;chunks&quot;: [ { &quot;chunk&quot;: &quot;GearL3_D0&quot;, &quot;angle&quot;: -77.5 }, { &quot;chunk&quot;: &quot;GearL2_D0&quot;, &quot;angle&quot;: -33.5 } ],
       &quot;ease&quot;: &quot;cosine&quot;, &quot;window&quot;: [0, 0.8] }
   ]
 },
 &quot;surfaces&quot;: [ { &quot;name&quot;: &quot;Aileron-L&quot;, &quot;chunk&quot;: &quot;AroneL_D0&quot;, &quot;group&quot;: &quot;WingOuter&quot;, &quot;max&quot;: 30, &quot;te&quot;: &quot;down&quot; } ],
-&quot;wheels&quot;: [ { &quot;name&quot;: &quot;wheel-L&quot;, &quot;hook&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;radius&quot;: 0.327,
-              &quot;suspension&quot;: 0.15, &quot;spring&quot;: 27000, &quot;damper&quot;: 3500, &quot;mass&quot;: 20, &quot;brake&quot;: 8000, &quot;visual&quot;: &quot;GearL1_D0&quot; } ],
 &quot;modules&quot;: [
   { &quot;chunk&quot;: &quot;CF_D0&quot;, &quot;type&quot;: &quot;MainStructure&quot;, &quot;hp&quot;: 120 },
   { &quot;chunk&quot;: &quot;Engine1_D0&quot;, &quot;type&quot;: &quot;Engine&quot;, &quot;hp&quot;: 45, &quot;armor&quot;: 8, &quot;engine&quot;: 0 },
@@ -563,10 +560,10 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <ul>
 <li><strong>起落架</strong>：<code>deployed</code> 和 <code>retracted</code> 是轮子接地点在放下和收起两端的位置。<code>chunks[].angle</code> 是节点从模型的绑定姿态转到另一端的角度，<code>window</code> 是这条腿在放下过程中运动的区间（0 收起，1 放下）。转轴由构建自动搜索；不在轮子链上的节点（舱门、盖板）要写 <code>axis</code>。</li>
 <li><strong>舵面方向 <code>te</code></strong>：正向滚转时右副翼 <code>up</code>、左副翼 <code>down</code>；推杆时升降舵 <code>down</code>；右舵时方向舵 <code>right</code>；襟翼 <code>down</code>。</li>
-<li><strong>轮子</strong>：<code>hook</code> 写放下的接地点，拟真飞行时它和档案里的接地点相差不能超过 2 cm。</li>
+<li><strong>轮子</strong>：<code>gear.legs[].wheels</code> 写这条腿的轮子节点名，构建在节点上量轮胎半径和转轴；轮子的原点离轮胎中心超过 5 mm 会打 WARN。拟真飞行时放下点 <code>deployed</code> 和档案里的接地点相差不能超过 2 cm。</li>
 <li><strong>模块</strong>：<code>type</code> 取模块类型（<code>MainStructure</code>、<code>WingSurface</code>、<code>SurfaceControlRope</code>、<code>Engine</code>、<code>HeatSink</code>、<code>OilPipline</code>、<code>Crew</code>，以及飞机自己的 <code>AircraftCockpit</code>、<code>AircraftLandingGear</code>、<code>AircraftFuelTank</code>、<code>AircraftAmmoBox</code>……）。飞机的座舱、起落架、油箱、弹箱用这四个飞机类型，不用地面的 <code>DriverControl</code>、<code>WheelOrTrack</code>、<code>OilTank</code>、<code>AmmoShell</code>：带拟真数据的飞机用了地面类型，校验会报 <code>ISSUE</code>。恰好一个模块写 <code>driver: true</code>，否则第一次命中就会被判击落。座舱、驾驶员、散热器这类内部件写 <code>shell: false</code>。<code>engine</code> 是发动机序号。拟真飞行里，每个模块代表模型的哪个部件、发动机、油箱位或滑油系统，写在档案的 <code>airframe.damage.moduleLinks</code> 里；没有条目的模块只受游戏自己的模块伤害。</li>
 <li><strong>模块链接</strong>：每个发动机模块连一台发动机（<code>engine</code> 写发动机序号），武器类模块连一个开火点，一个模块只连一个部件。一个发动机模块要管几台发动机时不连，在伤害盒上打开 <code>controlsUnlinkedEngines</code>（管所有没被别的模块连走的发动机）。打包时没连上的、连了两个以上部件的模块会被拒绝。</li>
-<li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。必须写 <code>causalData.flightCausualType</code>（<code>Fighter</code>）和雷达截面 <code>radarCrossSection</code>（大于 0，单位 m²，战斗机可以先写 5），<code>check</code> 缺了就报。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>）和 <code>isModuleReady</code>（<code>true</code> / <code>false</code>）；<code>assetGuid</code> 留空，首次构建时生成一次，发布后不要再改，打包拒绝空的 <code>assetGuid</code>。</li>
+<li><strong>街机参数</strong> <code>arcade</code> 从相近的飞机开始，按质量、翼面积、速度缩放。必须写 <code>causalData.flightCausualType</code>（<code>Fighter</code>）和雷达截面 <code>radarCrossSection</code>（大于 0，单位 m²，战斗机可以先写 5），<code>check</code> 缺了就报。<code>info</code> 至少写 <code>defaultName</code>、<code>rank</code>、<code>nationType</code>、<code>spawnPolicy</code>（<code>PlayerPick</code>）和 <code>isModuleReady</code>（必须是 <code>true</code>，否则 <code>check</code> 和校验都会拒绝）；<code>assetGuid</code> 留空，首次构建时生成一次，发布后不要再改，打包拒绝空的 <code>assetGuid</code>。</li>
 <li><strong>起落架支撑</strong>：街机飞机停在左、右、中三个支撑上，打包时由轮子碰撞体分组得出。轮子凑不出某个支撑时（没有轮子、只有主轮），在 <code>flightData</code> 里手写它：<code>authoredCentreSupport.isAuthored</code>、<code>.x</code>、<code>.y</code>、<code>.z</code>（从重心算起，按根节点的轴：x 右、y 上、z 前，米）和 <code>.radius</code>（轮胎半径），左右两个同理（<code>authoredLeftSupport</code>、<code>authoredRightSupport</code>）。</li>
 </ul>
 <p>写完再跑一次 <code>check</code>，它会列出主体里还有哪些问题挡着构建。</p>
@@ -602,14 +599,14 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </code></pre>
 <p>逐行读 <code>plan-build</code> 的输出：</p>
 <pre><code class="lang-text">gear L: deployed hook error 0.001 m, axes -x -z, retracted 0.0000
-wheel GearC1_D0: render centre (0.000, -0.187, -5.201), hook + radius (0.000, -0.185, -5.202), off 0.003 m
+wheel GearC1_D0: axle y, radius 0.3300 m, centre (0.0, -0.187, -5.201), 0.003 m below the rest ground with the strut extended
 hitbox: 19 shells, 24 modules
 surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 </code></pre>
 <ul>
 <li><code>gear</code> 行的挂点误差应在毫米级，超过 1 cm 会打 WARN：多半是两端的点写反、<code>rest</code> 不对、角度符号反了，或者舱门没写 <code>axis</code>。</li>
 <li><code>surface</code> 行的 <code>alignment</code> 应接近 1。打 WARN 说明舵面节点的枢轴没对准铰链，要改模型。</li>
-<li><code>wheel</code> 行的 <code>off</code> 是轮子渲染中心到“接地点加半径”的距离，几厘米以内。</li>
+<li><code>wheel</code> 行的 <code>&lt;below&gt; m below the rest ground</code> 是放下时轮胎低于停机地面的距离。轮胎悬在停机地面上方超过 5 mm，或同一条腿的几个轮胎高低相差超过 5 mm，会打 WARN：多半是 <code>deployed</code> 的点或轮子半径不对。</li>
 <li><code>hitbox</code> 的外壳数和模块数要和规格对得上。每一行 WARN 都要处理掉。</li>
 </ul>
 <p>执行构建清单，生成美术预制体、起落架动画、伤害盒、气动预制体、子弹和数据资产：</p>
@@ -715,16 +712,16 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
   todo  not packed: run Pack (…_pre.prefab)
   todo  no thumbnail: run Thumbnail
-  profile generic BF-109F-2 schema 11, engines 1, parts 23, airframe contact points 20
+  profile generic BF-109F-2 schema 12, engines 1, parts 23, airframe contact points 20
   AeroLib loads the profile assets, airframe contact points 20
   rest pose: pitch 12.99 deg, CG height 1.506 m
-  wheel-fit offset (0.0000, 0.0000, 0.0000)
-  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
+  landing gear Left: ground 0.0001 m off the hook, tyre 0.0000 m off the rest ground, hook within 0.000 m of the flight model's path, strut 0.000 m at rest, tyre radius 0.327 m
+  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, landing gear data True
 </code></pre>
 <ul>
-<li><code>ISSUE</code> 行会阻止打包，逐条修好再校验：缺资产、表外材质、档案和资产不一致、轮子偏离档案接地点 2 cm 以上、驾驶员模块不是恰好一个、带拟真数据的飞机用了地面模块类型、损伤外观引用了缺失的节点……</li>
+<li><code>ISSUE</code> 行会阻止打包，逐条修好再校验：资产还没构建、档案和资产不一致、档案版本运行时读不了、驾驶员模块不是恰好一个、开火点数量对不上武器数、带拟真数据的飞机用了地面模块类型、模块没连部件或连了两个以上…… <code>WARN</code> 行不阻止打包：表外材质、轮子偏离档案的接地点等，改了再打包，但打包照常进行。停放支撑撑不住机身的警告不在校验报告里，Pack 时写进 Console。</li>
 <li><code>todo</code> 行是还没做的步骤。<code>not registered in …SharedNestBuild.asset</code> 只针对客户端内置载具，模组飞机通过模组构建管线打包（第 12 节），这一行可以不管。</li>
-<li>其余是事实行：拟真数据能否装载（<code>AeroLib loads the profile assets</code>）、停机姿态、轮子拟合偏移、模块数。</li>
+<li>其余是事实行：拟真数据能否装载（<code>AeroLib loads the profile assets</code>）、停机姿态、每根起落架腿的接地点和轮胎误差、模块数。</li>
 <li>方案 A 的飞机会多一条 <code>Data/Profile.json is missing</code> 的提示：没有 JSON 可比，资产和 JSON 的比对跳过，其余检查照常。</li>
 </ul>
 <details class="tutorial-mcp">
@@ -762,15 +759,15 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 </code></pre>
 </details>
 <ul>
-<li>Pack 先跑一遍校验，有 ISSUE 就拒绝。它把伤害盒、拟真飞行的分块碰撞体和模型烘焙进 <code>&lt;assetGuid&gt;_pre.prefab</code>，共享材质和网格写到 <code>Assets/Cooked/SharedMaterials</code>、<code>Assets/Cooked/SharedMesh</code>。</li>
-<li>Pack 会按停机姿态检查每个碰撞部件的离地高度，太贴地会失败。日志列出每个部件的离地高度，示例最低是 <code>Tail1 0.41</code>（米）。</li>
+<li>Pack 先跑一遍校验，有 ISSUE 就拒绝。它把伤害盒、拟真飞行的分块碰撞体和模型烘焙进 <code>&lt;assetGuid&gt;_pre.prefab</code>，共享材质和网格写到来源资产所在根目录的 <code>Cooked/SharedMaterials</code>、<code>Cooked/SharedMesh</code>：本例在 <code>Assets/</code> 下，模型放在模组包里时写进那个包。</li>
+<li>Pack 在停机姿态下量每个碰撞部件的离地高度并写进日志（<code>rest clearance (m): …</code>，示例最低是 <code>Tail1 0.41</code> 米）；低于支柱行程加 0.1 m 的部件只写 WARN，打包照常进行。</li>
 <li>Pack 不替你补数据，缺了就失败并指出资产和字段：模块血量不大于 0、<code>assetGuid</code> 为空、雷达截面不大于 0、有弹的武器没有开火声音、发动机没有声音、模块没连上部件或连了两个以上。按消息补数据再 Pack。起落架的支撑凑不齐、在停放时撑不住飞机、分块离地太近只在 Console 里写警告，照常打包；要修就按上一条手写支撑。</li>
 <li>Thumbnail 在临时场景里渲染列表用的缩略图 <code>&lt;载具名&gt;_DynamicsData.png</code>，完成后回到原来的场景。</li>
 </ul>
 <h2 id="12-打进模组包并试飞">12. 打进模组包并试飞</h2>
 <ol>
-<li>按<a href="vehicle-basics.html#create-mod-package-%E6%89%93%E5%8C%85%E6%A8%A1%E7%BB%84">从零制作你的第一辆坦克</a>的第 10 节创建模组包，把 <code>Tutorial-BF-109F-2</code> 的 <strong>VehicleInfo</strong> 拖进构建管线的 <strong>Linked Objects</strong>，选平台、构建、打包。</li>
-<li>先在 SDK 里试驾：选中 <strong>FlightData</strong>，点 <strong>试驾载具 - Drive Vehicle In Editor</strong>，或者改完参数后点 <strong>重打包资源并试驾载具</strong>。</li>
+<li>按<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>创建模组包，把 <code>Tutorial-BF-109F-2</code> 的 <strong>VehicleInfo</strong> 拖进构建管线的 <strong>资源数组</strong>，选平台、构建、打包；装进客户端见<a href="../gameplay/install-mods.html">安装模组</a>。</li>
+<li>先在 SDK 里试驾：选中 <strong>FlightData</strong>，点 <strong>试驾载具 - Drive Vehicle In Editor</strong>，或者改完参数后点 <strong>重打包资源并试驾载具</strong>；调试场景见<a href="vehicle-playground.html">载具测试场</a>。</li>
 <li>街机飞行：飞机能出生、起飞、收放起落架、开火，能被击落。</li>
 <li>拟真飞行：在模式设置里把 <strong>飞机气动模型</strong> 设成 <strong>拟真</strong>。飞机停在地面时的俯仰应接近 Hooks 打印的停机俯仰（示例 12.99°），三个轮子着地、机身不碰地。再试滑行、刹车、起飞、收放起落架、着陆，以及部件受损后的外观和断开。</li>
 </ol>
@@ -805,8 +802,8 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>材质表少了这一行，或者 <code>name</code> 和 FBX 里的材质名不一致</td>
 </tr>
 <tr>
-<td><code>WheelColliders are … m off …</code></td>
-<td><code>wheels.hook</code> 没用放下的接地点，或者 <code>frame</code> 和点的坐标系不一致</td>
+<td><code>WARN landing gear leg …: its ground is … m off the flight model's hook</code></td>
+<td><code>gear.legs[].deployed</code> 没用放下的接地点，或者 <code>frame</code> 和点的坐标系不一致</td>
 </tr>
 <tr>
 <td>Profile：<code>… is &quot;realistic-aircraft/…&quot;; this reader takes …</code></td>
@@ -829,11 +826,12 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>对照 Hooks 的停机姿态，检查档案的接地点和 <code>contacts</code></td>
 </tr>
 <tr>
-<td>拟真房间里飞机没出生，玩家看到提示后回到大厅，日志写 <code>realistic profile refused (profile schema …; the runtime reads …)</code></td>
-<td>档案资产的数据格式版本不是当前版本：方案 A 手工把资产改到新格式，方案 B 按新格式改 JSON 再执行 Profile</td>
+<td>拟真房间里飞机没出生（日志 <code>realistic profile refused (…); not spawned</code>），或者照常飞街机（日志 <code>Realistic flight refused for … (…); flying arcade</code>，原因 <code>no AeroLib data of this version</code>）</td>
+<td>档案资产不完整（缺发动机或螺旋桨资产、飞行模型缺块），或数据格式版本运行时读不了：方案 A 补全并改到新格式，方案 B 按新格式改 JSON 再执行 Profile</td>
 </tr>
 </tbody>
 </table>
+<p>下一步：<a href="aircraft-offline-ab.html">飞机参数离线仿真与 A/B 对比</a>（可选），之后进入<a href="multi-platform-build.html">多平台打包</a>。只有用 Animator 自行做起落架动画时才走<a href="flight-vehicles.html">为飞机设置起落架动画</a>（可选）。</p>
 
 </article>
           </div>

@@ -108,23 +108,24 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="multi-platform-build.html">多平台打包</a>、<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>。</p>
 <p>把打包完成的模组提交到 ModHub，以便通过服务管理发布。</p>
 <h2 id="打开上传中心">打开上传中心</h2>
 <ol>
 <li>在 Unity 中打开 <strong>Framework → Editor Tools</strong>（Ctrl+G）。</li>
 <li>选择 <strong>04. 模组与打包 → 模组包上传中心</strong>。</li>
-<li>在面板的账号部分登录。若提供 <strong>Save Account</strong> 选项，只在可信的机器上使用。</li>
+<li>在面板的 <strong>账号</strong> 字段选择已保存的账号。账号在 <strong>01. ♥ 核心工具/♥ 账号登录</strong> 里登录，会保存在本机，只在可信的机器上这样做。</li>
 </ol>
 <h2 id="选择包">选择包</h2>
 <ul>
 <li>填写 <code>.modpack</code> 文件字段，或填写文件夹字段。选择文件夹时会递归查找 <code>*.modpack</code>。</li>
 <li>在服务支持的范围内，分别选择 Windows（StandaloneWindows64）、Android 和 iOS 的 Unity 构建目标，为每个目标生成自己的包。<a href="multi-platform-build.html">多平台打包</a></li>
-<li>更新已有模组时必须保持相同的稳定 GUID 并递增版本号。每个包旁保留同名 <code>.modpack.json</code>。</li>
+<li>更新已有模组时保持相同的稳定 GUID 并递增版本号。包名、版本与 sidecar 的处理见<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>。</li>
 </ul>
 <h2 id="发送前确认">发送前确认</h2>
-<p>点击 <strong>Upload</strong> 会弹出确认。核对登录账号、包名和版本。在确认框选择取消时，文件不会提交。已确认后，以服务器结果或包列表为准再决定是否重试。关闭窗口后仍应检查结果。</p>
+<p>点击 <strong>上传模组包</strong>（单个文件）或 <strong>上传模组文件夹</strong> 会弹出确认。核对登录账号；传单个文件时还会显示包名和版本，传文件夹时只显示文件数量。在确认框选择取消时，文件不会提交。已确认后，以服务器结果或包列表为准再决定是否重试。关闭窗口后仍应检查结果。</p>
 <h2 id="本地检查结果">本地检查结果</h2>
-<p>上传前先做本地试运行：查看归档内容，确认平台与版本，并核对同名 <code>.modpack.json</code> 与包一致。本地检查通过不代表已经发布；只有服务器结果和包列表才能说明哪些内容被接受。</p>
+<p>上传前的预检清单在<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>：平台、版本、同名 sidecar 与归档内容在那里核对。本地检查通过不代表已经发布；只有服务器结果和包列表才能说明哪些内容被接受。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <p>本地样例只读取归档、生成元数据并验证取消确认。</p>
@@ -147,7 +148,8 @@
 </code></pre>
 </details>
 <h2 id="历史说明">历史说明</h2>
-<p>过去关于谁能发布、上传激励以及违规使用处理的规定，是针对当时服务安排写下的。把它们当作背景，而不是立即通过、资格、当前法律条款或奖励的承诺。当前条款请以 ModHub 随服务发布的条款为准。</p>
+<p>以往关于发布资格、上传激励和违规处理的规定只作背景，不是立即通过、资格或奖励的承诺；当前条款以 ModHub 随服务发布的条款为准。</p>
+<p>下一步：<a href="upload-to-steam-workshop.html">上传到 Steam 创意工坊</a>（可选）、<a href="encrypted-mods.html">构建加密模组</a>（可选）。</p>
 
 </article>
           </div>

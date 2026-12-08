@@ -111,6 +111,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="get-started.html">Set up the mod project</a> and <a href="unity-engine-requirements.html">Unity Editor Version Requirements</a>.</p>
 <p>This tutorial turns an aircraft model from your modelling tool into a game vehicle: prepare the model and the material table, write the spec file, write the realistic flight data if you want it, then let the import tools generate every asset, validate, pack and test-fly it. The example imports the Bf 109 F-2 as an ordinary modelling source (<code>generic</code>) under the vehicle name <code>Tutorial-BF-109F-2</code> in <code>Assets/_TutorialAircraft/BF-109F-2</code>. Follow the same steps with your own name and folder.</p>
 <p>What each import tool does:</p>
 <table>
@@ -123,7 +124,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>aircraft.py</code> lives in the <code>Tools~</code> folder of the import tool package and is written <code>aircraft.py</code> below; run the commands at the SDK project root and point <code>--project</code> at the project. The editor actions run on the debug server built into the SDK editor (<strong># MCP Agent Debug Server</strong> in the GM window, port 19840 by default); call them with <code>editor_run</code> from an MCP client, for example:</td>
+<td><code>aircraft.py</code> lives in the <code>Tools~</code> folder of the import tool package run the commands in the SDK's <code>UnityProject</code> folder and point at the project with <code>--project .</code>. <code>aircraft.py</code> below is short: from that folder type <code>../Packages/Tools/com.windyverse.aircraftimport/Tools~/aircraft.py</code>. The editor actions run on the debug server built into the SDK editor (<strong># MCP Agent Debug Server</strong> in the GM window, port 19840 by default); call them with <code>editor_run</code> from an MCP client, for example:</td>
 <td></td>
 <td></td>
 </tr>
@@ -151,7 +152,7 @@
 </tr>
 </tbody>
 </table>
-<p>An aircraft without a realistic profile flies arcade only; in a realistic room it flies arcade as usual and the log says why. An aircraft whose profile is present but does not load never falls back to arcade: it is not spawned, the player sees a message and returns to the lobby, and the log says why. Get the arcade aircraft working first, then add the profile: both use the same assets.</p>
+<p>An aircraft without a realistic profile flies arcade only; in a realistic room it flies arcade as usual and the log says why. An incomplete profile asset or a schema version the runtime cannot read also flies arcade, and the log reads <code>Realistic flight refused for … (…); flying arcade</code>. When the profile can be read but AeroLib or the contact table refuses it, the aircraft is not spawned: the player sees a message and returns to the lobby, and the log reads <code>realistic profile refused (…); not spawned</code>. Get the arcade aircraft working first, then add the profile: both use the same assets.</p>
 <h2 id="2-prepare-the-model-in-your-modelling-tool">2. Prepare the model in your modelling tool</h2>
 <p>Export the model as FBX and check the following before you hand it to the import tools.</p>
 <p><strong>Axes and scale</strong></p>
@@ -239,7 +240,7 @@
 </tr>
 </tbody>
 </table>
-<p>A material missing from the table is not allowed (it shows pink in Unity); validation stops it.</p>
+<p>A material missing from the table is not allowed: it shows pink in Unity and validation logs a <code>materials not in the model info table</code> WARN; Pack still runs.</p>
 <h2 id="4-write-the-spec-header-check-and-copy-the-sources">4. Write the spec header, check and copy the sources</h2>
 <p>Keep the sources in a folder outside the project: the FBX, <code>Textures/</code>, the material table and the spec file <code>&lt;vehicle name&gt;.aircraft.json</code>. Start the spec with the header only:</p>
 <pre><code class="lang-json">{
@@ -256,7 +257,7 @@
 }
 </code></pre>
 <ul>
-<li><code>vehicleName</code> must not match any existing vehicle. <code>folder</code> is the vehicle folder in the project.</li>
+<li><code>vehicleName</code> must differ from every existing vehicle (the import tool does not check this for you). <code>folder</code> is the vehicle folder in the project.</li>
 <li><code>frame: &quot;unity&quot;</code> means every point in the spec is in the model root's local space (metres, +Z forward, +Y up, +X right).</li>
 <li>A misspelt or extra key is an error.</li>
 </ul>
@@ -291,7 +292,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <h3 id="scheme-a-build-the-assets-in-the-editor">Scheme A: build the assets in the editor</h3>
 <ol>
 <li>Create a <code>Data</code> folder in the vehicle folder. In the Project window right-click <strong>Create → Aircraft → Realistic</strong> and create <strong>Aircraft Profile - 拟真飞机档案</strong>, <strong>Flight Model - 拟真飞行模型</strong>, <strong>Contact Table - 拟真飞机接触表</strong>, <strong>Engine - 发动机</strong> and <strong>Propeller - 螺旋桨</strong>. A multi-engine aircraft may have one engine asset per engine or share one.</li>
-<li>Select the profile asset: set <strong>Schema Version</strong> to the SDK's current version (11 when this was written), <strong>Source → Source Kind</strong> to <code>generic</code>, and drag the new assets into <strong>Flight Model</strong> and <strong>Contact Table</strong>.</li>
+<li>Select the profile asset: set <strong>Schema Version</strong> to the SDK's current version (12 when this was written), <strong>Source → Source Kind</strong> to <code>generic</code>, and drag the new assets into <strong>Flight Model</strong> and <strong>Contact Table</strong>.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -430,13 +431,13 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 <li>one to eight engine installations, each with an engine and a propeller asset; a power curve with strictly increasing RPM; one to four supercharger gears.</li>
 </ul>
 </li>
-<li>Hooks below needs scheme B, so measure the gear points on the model yourself (section 6). For realistic flight the spec's <code>wheels.hook</code> must stay within 2 cm of the flight model's extended contact points; the axis conversion is at the end of scheme B.</li>
+<li>Hooks below needs scheme B, so measure the gear points on the model yourself (section 6). For realistic flight the spec's <code>gear.legs[].deployed</code> must stay within 2 cm of the flight model's extended contact points; the axis conversion is at the end of scheme B.</li>
 <li>Once section 7 has built the aircraft, link the profile asset to FlightTextData as in section 9.</li>
 </ol>
 <h3 id="scheme-b-write-dataprofilejson-and-import-it">Scheme B: write <code>Data/Profile.json</code> and import it</h3>
 <p>Write <code>Data/Profile.json</code> in the vehicle folder. It holds all the realistic flight data; the editor writes it into assets unchanged, and the game reads the assets. The example's numbers come from the existing Bf 109 F-2 data; write your aircraft's own numbers in the same structure.</p>
 <pre><code class="lang-json">{
-  &quot;schema&quot;: &quot;realistic-aircraft/11&quot;,
+  &quot;schema&quot;: &quot;realistic-aircraft/12&quot;,
   &quot;source&quot;: { &quot;kind&quot;: &quot;generic&quot;, &quot;aircraftType&quot;: &quot;BF-109F-2&quot;,
               &quot;inputHashes&quot;: { &quot;parameters&quot;: &quot;&quot;, &quot;powertrain&quot;: &quot;&quot;, &quot;landingGear&quot;: &quot;&quot;,
                                &quot;contactTable&quot;: &quot;&quot;, &quot;flightModel&quot;: &quot;&quot; },
@@ -453,7 +454,7 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 </code></pre>
 <p>This only shows the blocks; in the real file no field of any block may be missing.</p>
 <ul>
-<li><code>schema</code> is the SDK's current profile version. If it is wrong, Profile in section 9 names the version it expects.</li>
+<li><code>schema</code> is the SDK's current profile version, <code>realistic-aircraft/</code> plus the number. If the version cannot be read, Profile fails without writing the assets and the error names the version it takes.</li>
 <li><code>source.kind</code> is <code>generic</code>; leave <code>inputHashes</code> as empty strings.</li>
 <li>Numbers use body axes: x forward, y left, z up, in metres. A field's suffix is its unit (<code>Kg</code>, <code>Mps</code>, <code>Deg</code>, <code>M2</code> …).</li>
 <li>Write 0 for numbers you do not use, but keep the key. These may stay 0: the wing span (the flight controls assume 10 m), <code>reference.standingHeightM</code> and <code>standingPitchDeg</code> (measured from the contact points when the aircraft loads).</li>
@@ -481,10 +482,11 @@ python aircraft.py stage D:/MyAircraft/BF-109F-2/Tutorial-BF-109F-2.aircraft.jso
 ]
 </code></pre>
 </details>
-<pre><code class="lang-text">L: deployed [0.7712651, 1.047472, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
-R: deployed [0.7712651, -1.047472, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
-C: deployed [-5.20217, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
-rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
+<pre><code class="lang-text">ok BF-109F-2: wheel contact points, body axes (x fwd, y left, z up), metres
+  L: deployed [0.7712651, 1.0474725, -1.723064]  retracted [-0.01839, 1.885, -0.28948]  leg part GearL2_D0
+  R: deployed [0.7712651, -1.0474725, -1.723064]  retracted [-0.01839, -1.885, -0.28948]  leg part GearR2_D0
+  C: deployed [-5.2021704, 0, -0.3446185]  retracted [-5.4138, 0, 0.1496795]  leg part GearC2_D0
+  rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </code></pre>
 <p>The output is in body axes. With <code>frame: &quot;unity&quot;</code> convert to <code>(-y, z, x)</code>: the left leg's extended point <code>[0.771, 1.047, -1.723]</code> becomes <code>[-1.047, -1.723, 0.771]</code>. Keep the parked pitch and CG height for the test flight.</p>
 <h2 id="6-write-the-spec-body">6. Write the spec body</h2>
@@ -507,7 +509,7 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 <tr>
 <td><code>gear</code></td>
-<td>Retraction: <code>seconds</code> per cycle, <code>rest</code> the model's bind pose (<code>up</code> or <code>down</code>), and per leg the wheel, the contact point at both ends and the nodes that turn</td>
+<td>Retraction: <code>seconds</code> per cycle, <code>rest</code> the model's bind pose (<code>up</code> or <code>down</code>), and per leg the wheel node names <code>wheels</code> (the build measures tyre radius and axle on them), the contact point at both ends and the nodes that turn</td>
 </tr>
 <tr>
 <td><code>surfaces</code></td>
@@ -522,16 +524,12 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <td>Hub node <code>pivot</code>, spinning disc <code>fastProp</code>, engine sound asset <code>sound</code> (required), thrust curve <code>[[knots, thrust share] …]</code>, engine fields</td>
 </tr>
 <tr>
-<td><code>wheels</code></td>
-<td>Per wheel: <code>hook</code> the extended contact point, radius, suspension travel, spring, damper, mass, brake and visual node</td>
-</tr>
-<tr>
 <td><code>modules</code>, <code>extraModules</code>, <code>hitPoints</code></td>
 <td>Damage modules: one per part with type and HP; internal parts without collision pieces (such as a fuel tank) go to <code>extraModules</code>; <code>hitPoints</code> is the hitbox total</td>
 </tr>
 <tr>
 <td><code>bullets</code>, <code>weapons</code></td>
-<td>Bullet data and weapons: bullet template <code>template</code> (required), calibre, velocity, damage, penetration; the weapon's fire points, firing sound <code>sound</code> (required), capacity and rate of fire</td>
+<td>Bullet data and weapons: assemble name <code>assemble</code> (required), bullet template <code>template</code> (optional; left out, the project's <code>bulletTemplate</code> in <code>templates.json</code> is used), calibre, velocity, damage, penetration; the weapon's fire points, firing sound <code>sound</code> (required), capacity and rate of fire</td>
 </tr>
 <tr>
 <td><code>arcade</code>, <code>cacheData</code>, <code>info</code>, <code>flightData</code></td>
@@ -539,21 +537,20 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </tr>
 </tbody>
 </table>
+<p><code>engines[].sound</code> and <code>weapons[].sound</code> are required and point at FMOD sound assets; the event setup is described in <a href="fmod-project-setup.html">Set up an FMOD project</a>.</p>
 <p>Parts of the example (metres, degrees, seconds):</p>
 <pre><code class="lang-json">&quot;inactive&quot;: [&quot;PropRot1_D0&quot;],
 &quot;points&quot;: [ { &quot;name&quot;: &quot;MG151&quot;, &quot;at&quot;: [0.0003, 0.0054, 2.8971] } ],
 &quot;gear&quot;: {
-  &quot;seconds&quot;: 4.0, &quot;rest&quot;: &quot;up&quot;,
+  &quot;rest&quot;: &quot;up&quot;,
   &quot;legs&quot;: [
-    { &quot;leg&quot;: &quot;L&quot;, &quot;wheel&quot;: &quot;GearL1_D0&quot;,
+    { &quot;leg&quot;: &quot;L&quot;, &quot;seconds&quot;: 4.0, &quot;wheels&quot;: [&quot;GearL1_D0&quot;],
       &quot;deployed&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;retracted&quot;: [-1.885, -0.289, -0.018],
       &quot;chunks&quot;: [ { &quot;chunk&quot;: &quot;GearL3_D0&quot;, &quot;angle&quot;: -77.5 }, { &quot;chunk&quot;: &quot;GearL2_D0&quot;, &quot;angle&quot;: -33.5 } ],
       &quot;ease&quot;: &quot;cosine&quot;, &quot;window&quot;: [0, 0.8] }
   ]
 },
 &quot;surfaces&quot;: [ { &quot;name&quot;: &quot;Aileron-L&quot;, &quot;chunk&quot;: &quot;AroneL_D0&quot;, &quot;group&quot;: &quot;WingOuter&quot;, &quot;max&quot;: 30, &quot;te&quot;: &quot;down&quot; } ],
-&quot;wheels&quot;: [ { &quot;name&quot;: &quot;wheel-L&quot;, &quot;hook&quot;: [-1.0474725, -1.7230644, 0.7712651], &quot;radius&quot;: 0.327,
-              &quot;suspension&quot;: 0.15, &quot;spring&quot;: 27000, &quot;damper&quot;: 3500, &quot;mass&quot;: 20, &quot;brake&quot;: 8000, &quot;visual&quot;: &quot;GearL1_D0&quot; } ],
 &quot;modules&quot;: [
   { &quot;chunk&quot;: &quot;CF_D0&quot;, &quot;type&quot;: &quot;MainStructure&quot;, &quot;hp&quot;: 120 },
   { &quot;chunk&quot;: &quot;Engine1_D0&quot;, &quot;type&quot;: &quot;Engine&quot;, &quot;hp&quot;: 45, &quot;armor&quot;: 8, &quot;engine&quot;: 0 },
@@ -563,10 +560,10 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 <ul>
 <li><strong>Gear</strong>: <code>deployed</code> and <code>retracted</code> are the wheel's contact point at the extended and retracted ends. <code>chunks[].angle</code> turns a node from the model's bind pose to the other end, and <code>window</code> is the part of the extension during which the leg moves (0 retracted, 1 extended). The build searches the axis; nodes outside the wheel chain (doors, covers) need an <code>axis</code>.</li>
 <li><strong>Surface direction <code>te</code></strong>: for positive roll the right aileron goes <code>up</code> and the left <code>down</code>; pushing the stick moves the elevator <code>down</code>; right rudder moves the rudder <code>right</code>; flaps go <code>down</code>.</li>
-<li><strong>Wheels</strong>: <code>hook</code> is the extended contact point. For realistic flight it must stay within 2 cm of the profile's contact point.</li>
+<li><strong>Wheels</strong>: <code>gear.legs[].wheels</code> lists the wheel node names of that leg; the build measures the tyre radius and axle on them and warns when a wheel's origin is more than 5 mm off the tyre's centre. For realistic flight <code>deployed</code> must stay within 2 cm of the profile's contact point.</li>
 <li><strong>Modules</strong>: <code>type</code> is a module type (<code>MainStructure</code>, <code>WingSurface</code>, <code>SurfaceControlRope</code>, <code>Engine</code>, <code>HeatSink</code>, <code>OilPipline</code>, <code>Crew</code>, and the aircraft's own <code>AircraftCockpit</code>, <code>AircraftLandingGear</code>, <code>AircraftFuelTank</code>, <code>AircraftAmmoBox</code> …). An aircraft's cockpit, landing gear, fuel tank and ammunition box take these four aircraft types, not the ground <code>DriverControl</code>, <code>WheelOrTrack</code>, <code>OilTank</code> and <code>AmmoShell</code>: on an aircraft with realistic data a ground type is an <code>ISSUE</code> in validation. Exactly one module has <code>driver: true</code>, or the first hit counts as shot down. Internal parts such as the cockpit, pilot and radiator take <code>shell: false</code>. <code>engine</code> is the engine index. In realistic flight, which part, engine, tank place or oil system of the model each module stands for is written in the profile's <code>airframe.damage.moduleLinks</code>; a module without an entry takes only the game's own module damage.</li>
 <li><strong>Module links</strong>: every engine module links one engine (<code>engine</code> is the engine's index) and every weapon module one fire point; a module links one part only. An engine module that controls several engines links none and turns on <code>controlsUnlinkedEngines</code> on the hitbox (it controls every engine no other module links). Pack refuses a module that links nothing or two or more parts.</li>
-<li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>causalData.flightCausualType</code> (<code>Fighter</code>) and the radar cross-section <code>radarCrossSection</code> (above 0, in m²; 5 is a fair start for a fighter) are required, and <code>check</code> reports them when missing. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code>, <code>spawnPolicy</code> (<code>PlayerPick</code>) and <code>isModuleReady</code> (<code>true</code> / <code>false</code>). Leave <code>assetGuid</code> empty: the first build generates it once, it must not change after release, and Pack refuses an empty one.</li>
+<li><strong>Arcade parameters</strong> in <code>arcade</code> start from a similar aircraft scaled by mass, wing area and speed. <code>causalData.flightCausualType</code> (<code>Fighter</code>) and the radar cross-section <code>radarCrossSection</code> (above 0, in m²; 5 is a fair start for a fighter) are required, and <code>check</code> reports them when missing. <code>info</code> needs at least <code>defaultName</code>, <code>rank</code>, <code>nationType</code>, <code>spawnPolicy</code> (<code>PlayerPick</code>) and <code>isModuleReady</code> (must be <code>true</code>; <code>check</code> and validation refuse anything else). Leave <code>assetGuid</code> empty: the first build generates it once, it must not change after release, and Pack refuses an empty one.</li>
 <li><strong>Gear supports</strong>: an arcade aircraft stands on three supports (left, right, centre), which Pack groups from the wheel colliders. Where the wheels give no support (no wheels, mains only), author it in <code>flightData</code>: <code>authoredCentreSupport.isAuthored</code>, <code>.x</code>, <code>.y</code>, <code>.z</code> (from the centre of mass in the root's axes: x right, y up, z forward, metres) and <code>.radius</code> (tyre radius); the left and right ones likewise (<code>authoredLeftSupport</code>, <code>authoredRightSupport</code>).</li>
 </ul>
 <p>Run <code>check</code> again; it lists what in the body still blocks the build.</p>
@@ -602,14 +599,14 @@ rest pose on the deployed points: pitch 12.99 deg, CG height 1.506 m
 </code></pre>
 <p>Read the <code>plan-build</code> output line by line:</p>
 <pre><code class="lang-text">gear L: deployed hook error 0.001 m, axes -x -z, retracted 0.0000
-wheel GearC1_D0: render centre (0.000, -0.187, -5.201), hook + radius (0.000, -0.185, -5.202), off 0.003 m
+wheel GearC1_D0: axle y, radius 0.3300 m, centre (0.0, -0.187, -5.201), 0.003 m below the rest ground with the strut extended
 hitbox: 19 shells, 24 modules
 surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 </code></pre>
 <ul>
 <li>The hook error in a <code>gear</code> line should be millimetres; above 1 cm it prints a WARN. Usually the two end points are swapped, <code>rest</code> is wrong, an angle has the wrong sign, or a door lacks an <code>axis</code>.</li>
 <li><code>alignment</code> in a <code>surface</code> line should be close to 1. A WARN means the surface pivot is not on the hinge; fix the model.</li>
-<li><code>off</code> in a <code>wheel</code> line is the distance from the wheel's render centre to the contact point plus radius, a few centimetres at most.</li>
+<li><code>&lt;below&gt; m below the rest ground</code> in a <code>wheel</code> line is how far the tyre reaches below the rest ground with the strut extended. A tyre standing more than 5 mm above the rest ground, or tyres of one leg more than 5 mm apart, prints a WARN, usually a wrong <code>deployed</code> point or tyre radius.</li>
 <li>The shell and module counts of <code>hitbox</code> must match the spec. Resolve every WARN line.</li>
 </ul>
 <p>Apply the build manifest. It writes the art prefab, the gear animation, the hitbox, the dynamics prefab, the bullets and the data assets:</p>
@@ -715,16 +712,16 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <pre><code class="lang-text">ok Tutorial-BF-109F-2: validation passed
   todo  not packed: run Pack (…_pre.prefab)
   todo  no thumbnail: run Thumbnail
-  profile generic BF-109F-2 schema 11, engines 1, parts 23, airframe contact points 20
+  profile generic BF-109F-2 schema 12, engines 1, parts 23, airframe contact points 20
   AeroLib loads the profile assets, airframe contact points 20
   rest pose: pitch 12.99 deg, CG height 1.506 m
-  wheel-fit offset (0.0000, 0.0000, 0.0000)
-  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, animator True
+  landing gear Left: ground 0.0001 m off the hook, tyre 0.0000 m off the rest ground, hook within 0.000 m of the flight model's path, strut 0.000 m at rest, tyre radius 0.327 m
+  InitFlightPrefabs(edit): fire refs 2, hit boxes 19, modules 24, landing gear data True
 </code></pre>
 <ul>
-<li><code>ISSUE</code> lines block packing; fix them one by one and validate again: missing assets, materials outside the table, a profile that disagrees with its assets, wheels more than 2 cm off the profile's contact points, not exactly one driver module, an aircraft with realistic data using a ground module type, damage visuals that reference missing nodes …</li>
+<li><code>ISSUE</code> lines block packing; fix them one by one and validate again: assets not built, a profile that disagrees with its assets, a profile version the runtime cannot read, not exactly one driver module, fire refs that do not match the weapon count, an aircraft with realistic data using a ground module type, a module that links nothing or two or more parts … <code>WARN</code> lines never block packing: materials outside the table, a wheel off the profile's contact points and the like; fix and pack again, but Pack goes ahead. The warning for supports that do not hold the parked aircraft is not in the validation report; Pack writes it to the Console.</li>
 <li><code>todo</code> lines are steps not yet done. <code>not registered in …SharedNestBuild.asset</code> only concerns aircraft built into the client; a mod aircraft goes through the mod build pipeline (section 12), so ignore that line.</li>
-<li>The other lines are facts: whether the realistic data loads (<code>AeroLib loads the profile assets</code>), the parked attitude, the wheel-fit offset, the module count.</li>
+<li>The other lines are facts: whether the realistic data loads (<code>AeroLib loads the profile assets</code>), the parked attitude, each gear leg's contact point and tyre error, the module count.</li>
 <li>A scheme A aircraft also gets a <code>Data/Profile.json is missing</code> note: with no JSON to compare, the asset-against-JSON check is skipped and the other checks run as usual.</li>
 </ul>
 <details class="tutorial-mcp">
@@ -762,15 +759,15 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 </code></pre>
 </details>
 <ul>
-<li>Pack validates first and refuses on any ISSUE. It bakes the hitbox, the realistic flight chunk colliders and the model into <code>&lt;assetGuid&gt;_pre.prefab</code>, and writes shared materials and meshes to <code>Assets/Cooked/SharedMaterials</code> and <code>Assets/Cooked/SharedMesh</code>.</li>
-<li>Pack checks the ground clearance of every collision part in the parked attitude and fails when one sits too low. The log lists each part's clearance; the example's lowest is <code>Tail1 0.41</code> (metres).</li>
+<li>Pack validates first and refuses on any ISSUE. It bakes the hitbox, the realistic flight chunk colliders and the model into <code>&lt;assetGuid&gt;_pre.prefab</code>, and writes shared materials and meshes to <code>Cooked/SharedMaterials</code> and <code>Cooked/SharedMesh</code> under the root that holds the source asset: <code>Assets/</code> in this example, or the mod package when the model lives in one.</li>
+<li>Pack measures the ground clearance of every collision part in the parked attitude and logs it (<code>rest clearance (m): …</code>; the example's lowest is <code>Tail1 0.41</code> m); a part under the strut travel plus 0.1 m only logs a WARN and Pack goes ahead.</li>
 <li>Pack fills in nothing for you; missing data fails it, naming the asset and the field: a module with hit points of 0 or less, an empty <code>assetGuid</code>, a radar cross-section of 0 or less, a weapon that fires rounds without a firing sound, an engine without a sound, a module that links nothing or two or more parts. Add the data the message names and Pack again. Gear supports the wheels cannot make, supports that do not hold the parked aircraft and body shapes too close to the ground only log a warning in the Console and Pack goes ahead; to fix them, author the supports as described above.</li>
 <li>Thumbnail renders the list picture <code>&lt;vehicle name&gt;_DynamicsData.png</code> in a temporary scene and reopens your scene afterwards.</li>
 </ul>
 <h2 id="12-put-it-in-a-mod-package-and-fly-it">12. Put it in a mod package and fly it</h2>
 <ol>
-<li>Create the mod package as in section 10 of <a href="vehicle-basics.html#create-mod-package-%E6%89%93%E5%8C%85%E6%A8%A1%E7%BB%84">Build your first tank</a>, drag the <strong>VehicleInfo</strong> of <code>Tutorial-BF-109F-2</code> into the pipeline's <strong>Linked Objects</strong>, pick the platform, build and package.</li>
-<li>Test in the SDK first: select <strong>FlightData</strong> and click <strong>试驾载具 - Drive Vehicle In Editor</strong>, or <strong>重打包资源并试驾载具 - Repack &amp; Drive Vehicle In Editor</strong> after changing parameters.</li>
+<li>Create the mod package as described in <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>, drag the <strong>VehicleInfo</strong> of <code>Tutorial-BF-109F-2</code> into the pipeline's <strong>Linked Objects</strong>, pick the platform, build and package; to install it in the client see <a href="../gameplay/install-mods.html">Install mods</a>.</li>
+<li>Test in the SDK first: select <strong>FlightData</strong> and click <strong>试驾载具 - Drive Vehicle In Editor</strong>, or <strong>重打包资源并试驾载具 - Repack &amp; Drive Vehicle In Editor</strong> after changing parameters; the debugging scene is described in <a href="vehicle-playground.html">Debug a vehicle in the Vehicle Playground</a>.</li>
 <li>Arcade flight: the aircraft spawns, takes off, retracts and extends the gear, fires and can be shot down.</li>
 <li>Realistic flight: set <strong>Aircraft Flight Model</strong> to <strong>Realistic</strong> in the mode settings. Parked on the ground, the pitch should be close to the parked pitch Hooks printed (12.99° in the example), with all three wheels down and the airframe clear of the ground. Then try taxiing, braking, take-off, gear retraction, landing, and the looks of damaged and broken-off parts.</li>
 </ol>
@@ -805,8 +802,8 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>The material table lacks the row, or <code>name</code> differs from the FBX material name</td>
 </tr>
 <tr>
-<td><code>WheelColliders are … m off …</code></td>
-<td><code>wheels.hook</code> is not the extended contact point, or <code>frame</code> does not match the points' space</td>
+<td><code>WARN landing gear leg …: its ground is … m off the flight model's hook</code></td>
+<td><code>gear.legs[].deployed</code> is not the extended contact point, or <code>frame</code> does not match the points' space</td>
 </tr>
 <tr>
 <td>Profile: <code>… is &quot;realistic-aircraft/…&quot;; this reader takes …</code></td>
@@ -829,11 +826,12 @@ surface Aileron-L: AroneL_D0 local axis x (alignment 0.99)
 <td>Compare with the parked attitude from Hooks; check the profile's contact points and <code>contacts</code></td>
 </tr>
 <tr>
-<td>In a realistic room the aircraft is not spawned, the player sees a message and returns to the lobby, and the log says <code>realistic profile refused (profile schema …; the runtime reads …)</code></td>
-<td>The profile asset's schema version is not the current one: scheme A brings the assets to the new format by hand, scheme B updates the JSON and runs Profile</td>
+<td>In a realistic room the aircraft is not spawned (log <code>realistic profile refused (…); not spawned</code>), or it flies arcade (log <code>Realistic flight refused for … (…); flying arcade</code>, reason <code>no AeroLib data of this version</code>)</td>
+<td>The profile asset is incomplete (an installation lacks an engine or propeller asset, a flight model block is missing) or its schema version cannot be read: scheme A completes the assets and brings them to the new format, scheme B updates the JSON and runs Profile</td>
 </tr>
 </tbody>
 </table>
+<p>Next: <a href="aircraft-offline-ab.html">Offline simulation and A/B testing of aircraft data</a> (optional), then <a href="multi-platform-build.html">Build for multiple platforms</a>. Take <a href="flight-vehicles.html">Set up aircraft landing gear animation</a> only when you build the gear animation with an Animator yourself (optional).</p>
 
 </article>
           </div>

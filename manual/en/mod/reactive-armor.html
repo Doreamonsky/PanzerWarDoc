@@ -110,6 +110,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the <strong>HitBox</strong> armor parts configured in <a href="hitbox-naming-conventions.html">Damage model naming rules</a>.</p>
 <p>Configure reactive armor on a <strong>HitBox</strong> in the vehicle's damage model. Reactive armor tracks spent areas near valid impact points.</p>
 <h2 id="1-select-the-hitbox">1. Select the HitBox</h2>
 <p>Open the damage model prefab and select the part that will use reactive armor. Confirm that it has a <strong>HitBox</strong> component. The teaching recipe creates a separate armor sample.</p>
@@ -135,8 +136,8 @@
 </code></pre>
 </details>
 <h2 id="2-set-the-reactive-armor-fields">2. Set the reactive armor fields</h2>
-<p>Set <strong>Armor Type</strong> to <strong>反应 - Reactive</strong>. In the reactive armor group, set <strong>Reactive Armor Size</strong> to <code>0.5</code> and <strong>Reactive Armor Max Protect Penetration</strong> to <code>200</code>. These are the code defaults used for the example.</p>
-<p>The size is the distance from a recorded trigger point. A subsequent hit within that distance receives an armor value of <code>0</code> at that position. Unspent positions use the configured reactive armor value, with penetration resolved by the game's damage calculation.</p>
+<p>Set <strong>Armor Type</strong> to <strong>反应 - Reactive</strong>. In the <strong>反应装甲 - React Armor</strong> group, set <strong>Reactive Armor Size</strong> to <code>0.5</code> and <strong>Reactive Armor Max Protect Penetration</strong> to <code>200</code>. These are the code defaults used for the example.</p>
+<p>The effective armor of a reactive plate comes from <code>reactiveMaxProtectPenetration</code>; the <strong>Armor</strong> value on the same plate is not used. The size is a radius in metres around each recorded hit point: a later hit inside that radius receives an armor value of <code>0</code> at that position, while an unspent position uses <code>reactiveMaxProtectPenetration</code> as its armor value and penetration is still resolved by the game's damage calculation. A hit point is recorded only while that position still has armor; repairs clear the record.</p>
 <p><img src="../../mod/imgs/reactive-armor-armor.en.png" alt="Reactive armor type and settings"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -199,6 +200,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-active-protection.html">Tank active protection system</a>.</p>
 
 </article>
           </div>

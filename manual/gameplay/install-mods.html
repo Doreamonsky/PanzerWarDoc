@@ -208,7 +208,7 @@
 }
 </code></pre>
 </details>
-<p>先下载与当前运行平台匹配的 <code>.modpack</code>，再把文件放入游戏的安装队列。Windows、Android 和 iOS 各用对应平台构建的包。</p>
+<p>前置：<a href="../mod/pack-and-install-mod.html">打包、安装与试驾模组</a>。下载与当前运行平台匹配的 <code>.modpack</code>，再把文件放入游戏的安装队列；Windows、Android 和 iOS 各用对应平台构建的包。</p>
 <h2 id="1-找到模组目录">1. 找到模组目录</h2>
 <p>Windows 使用实际启动的游戏可执行文件旁的 <code>mods</code> 目录。Android 和 iOS 使用游戏持久化数据目录下的 <code>mods</code>。在 iOS 的「文件」应用中，打开当前游戏对应的目录。</p>
 <details class="tutorial-mcp">
@@ -227,7 +227,7 @@
 </code></pre>
 </details>
 <h2 id="2-暂存安装包">2. 暂存安装包</h2>
-<p>在 <code>mods</code> 下找到或创建 <code>Installs</code>。将完整的 <code>.modpack</code> 直接复制进去，保留原扩展名和压缩包结构。</p>
+<p>在 <code>mods</code> 下找到或创建 <code>Installs</code>。将完整的 <code>.modpack</code> 直接复制进去，不要改名：保留原文件名、扩展名和压缩包结构，客户端按文件名开头识别目标平台。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <p>先生成可校验的 Windows 教学包，再复制进临时 mods/Installs。无需重建已经下载的模组包。</p>
@@ -399,6 +399,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="../mod/vehicle-playground.html">载具测试场</a>。</p>
 
 </article>
           </div>

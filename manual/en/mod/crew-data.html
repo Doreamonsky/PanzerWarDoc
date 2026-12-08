@@ -233,8 +233,8 @@
 </code></pre>
 </details>
 <h2 id="2-identity">2. Identity</h2>
-<p>In the Inspector set <code>Category = Tutorial</code> and <code>Age = 28</code>, and fill <code>Default Name</code> inside the <code>Name</code> foldout. <code>GUID</code> is generated once when empty and must stay stable for published assets. The GUID in the image, <code>9a719528-38a2-4fd4-8e70-f8f07dd56f81</code>, is teaching-only: not official, and not an ID to reuse for every asset.</p>
-<p>Fill in <strong>Short Description</strong> (<code>shortCrewDescription</code>) and <strong>Description</strong> (<code>crewDescription</code>) as well. The name and both descriptions have separate default text and language entries. Enter the default text first, then add the translations for each field.</p>
+<p>In the Inspector set <strong>Category</strong> (<code>category</code>) to <code>Tutorial</code> and <strong>Age</strong> (<code>age</code>) to 28, and fill <strong>Default Name</strong> (<code>defaultName</code>) with <code>Tutorial Commander</code> inside the <strong>Name</strong> (<code>crewName</code>) foldout. <strong>GUID</strong> (<code>guid</code>) is generated once when empty and must stay stable for published assets. The GUID in the image, <code>9a719528-38a2-4fd4-8e70-f8f07dd56f81</code>, is teaching-only: not official, and not an ID to reuse for every asset.</p>
+<p>Fill in <strong>Short Description</strong> (<code>shortCrewDescription</code>) and <strong>Description</strong> (<code>crewDescription</code>) as well. The name and both descriptions have separate default text and language entries. Enter the default text first, then add the translations for each field. With <strong>Is BuiltIn Localize Table</strong> on, the default text and the entry list are hidden and <strong>Table Key</strong> is used instead.</p>
 <p><img src="../../mod/imgs/crew-data-basic.en.png" alt="Set the commander GUID, category and age"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -292,7 +292,7 @@
 </code></pre>
 </details>
 <h2 id="3-unlock-and-art">3. Unlock and art</h2>
-<p>Example: <code>Is Unlock = true</code>, <code>Max Friendship = 100</code>, <code>Friendship Grow Coff = 1</code>. Assign actual textures to <code>avatarTex</code> (256x256 portrait) and <code>inGameAvatarTex</code> (360x720 in-game avatar). Skin entries can override both when needed.</p>
+<p>Example: <strong>Is Unlock</strong> (<code>isUnlock</code>) is on, <strong>Max Friendship</strong> (<code>maxFriendship</code>) = 100, <strong>Friendship Grow Coff</strong> (<code>friendshipGrowCoff</code>) = 1. Assign actual textures to <strong>Avatar</strong> (<code>avatarTex</code>, 256x256 portrait) and <strong>In Game Avatar</strong> (<code>inGameAvatarTex</code>, 360x720 in-game avatar). Skin entries can override both when needed.</p>
 <p>For each item in <strong>Skins</strong> (<code>skinContents</code>), fill its localized <code>skinName</code>, <code>friendshipRequirement</code>, and both portraits. Try thresholds of 50 and 80, then check both unlock points and the selected in-game portrait in the crew UI.</p>
 <p><img src="../../mod/imgs/crew-data-unlock.en.png" alt="Commander unlock and friendship fields"></p>
 <details class="tutorial-mcp">
@@ -371,7 +371,7 @@
 </code></pre>
 </details>
 <h2 id="4-buffs-and-skills">4. Buffs and skills</h2>
-<p>Add references to <code>buffRefs</code>; in <code>upgradableSkillContents[].skills[]</code> set <code>crewSkillRef</code> and <code>friendshipRequirement</code> (labelled Friendship Requirement). Skills use the selected slot choice and friendship thresholds; do not newly fill the deprecated <code>buffs</code> / <code>skillBuff</code>.</p>
+<p>Add references to <code>buffRefs</code> in the buff group; in the upgradable skills group (<code>upgradableSkillContents</code>) set <code>crewSkillRef</code> and <code>friendshipRequirement</code> (<strong>Friendship Requirement</strong>) in <code>skills[]</code>. Skills use the selected slot choice and friendship thresholds; do not newly fill the deprecated <code>buffs</code> / <code>skillBuff</code>.</p>
 <p>The legacy example shows a reload-related coefficient of <code>-0.1</code> and a damage-related coefficient of <code>0.05</code>. To try those effects, pick the corresponding entries in the current buff reference list, check whether the selected field takes a factor or a fixed value, and compare on the same test vehicle.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -491,7 +491,7 @@
 </code></pre>
 </details>
 <h2 id="6-packing-and-verification">6. Packing and verification</h2>
-<p>Add the <code>CrewData</code> asset to the build pipeline's <code>Linked Objects</code> (field <code>linkedObjects</code>). Assign valid portraits before packaging, and configure skill references and resources when skills are needed. The build emits a <code>crew</code> bundle keyed by the commander <code>guid</code> plus <code>avatar</code> bundles for portraits. After packaging, check the entry, portraits, unlock state and any configured skills offline.</p>
+<p>Add the <code>CrewData</code> asset to the build pipeline's <strong>Linked Objects</strong> (field <code>linkedObjects</code>). Assign valid portraits before packaging, and configure skill references and resources when skills are needed. The build emits a <code>crew</code> bundle keyed by the commander <code>guid</code> plus one <code>avatar</code> bundle per distinct portrait texture, named <code>&lt;texture guid&gt;-basic</code> and <code>&lt;texture guid&gt;-in-game</code>. After packaging, check the entry, portraits, unlock state and any configured skills offline.</p>
 <p>The shared recipe verifies editor operations, a Windows build, ZIP manifests and the sidecar for the teaching package. The package has not been installed or checked for skill effects in game. Screenshots illustrate field positions only.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>

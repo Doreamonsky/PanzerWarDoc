@@ -110,13 +110,14 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the vehicle prefab and light locator nodes from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>This example configures a circular low-beam light. <strong>VehicleLightAttachment</strong> is serialized configuration data; <strong>VehicleLightAttachmentMonoComponent</strong> is the component attached to a GameObject. Field names keep their original C# identifiers.</p>
 <h2 id="1-create-the-component-and-bind-the-object">1. Create the component and bind the object</h2>
 <ol>
 <li>Create a light object in the vehicle prefab and add <code>VehicleLightAttachmentMonoComponent</code>. Expand <code>lightAttachmentSlot</code>, then <code>attachment</code>, and assign the light origin to <code>lightTransform</code>. This example uses a separate <code>Tutorial_Light.prefab</code> with a node named <code>LightOrigin</code>.</li>
 <li>The same object needs <code>VehicleAttachmentMonoComponent</code> for runtime discovery. Set <code>attachmentSlotType</code> to <code>Specific</code> and assign the light component to <code>specificAttachmentMonoComponent</code>. The project's CustomEditor adds this companion when drawing the light Inspector; the recipe creates and saves it explicitly.</li>
 </ol>
-<p>For a complete vehicle, create separate origin nodes under <code>MainBody</code> for left and right low beams, high beams, brake lights, reverse lights and indicators. Line up one side, then use <strong>Create Mirror</strong> and check the other side. Use <strong>Duplicate</strong> to make another independent light.</p>
+<p>For a complete vehicle, create separate origin nodes under <code>MainBody</code> for left and right low beams, high beams, brake lights, reverse lights and indicators. Line up one side, then use <strong>创建镜像 - Create Mirror</strong> and check the other side; it copies size, colors and blink settings, swaps <code>LeftBlinker</code>/<code>RightBlinker</code> and the navigation light's red/green pair, and links both lights through <code>mirrorLightCom</code>. Use <strong>复制 - Duplicate</strong> to make another independent light; the copy has <code>mirrorLightCom</code> cleared.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -194,8 +195,8 @@
 </details>
 <h2 id="2-shape-and-size">2. Shape and size</h2>
 <ol>
-<li>Set the shape to <code>Circle</code>. <code>Circle</code> and <code>HalfCircle</code> show <code>radiusSize</code>; this example uses 0.3.</li>
-<li>Rectangles use <code>rectSize</code> instead, and <code>CustomShape</code> uses <code>customShapeRenderers</code>; the existing Light/AuthoringSamples assets are a reference.</li>
+<li>Set <code>lightSizeType</code> (<strong>Light Size Type</strong>) to <code>Circle</code>. <code>Circle</code> and <code>HalfCircle</code> show <code>radiusSize</code> (<strong>Size</strong>); this example uses 0.3.</li>
+<li>Rectangles use <code>rectSize</code> instead through <code>RectSmall</code>, <code>RectMiddle</code> or <code>RectLarge</code>, and <code>CustomShape</code> uses <code>customShapeRenderers</code> (<strong>Custom Shape</strong>). The dropdown offers only <code>Circle</code>, <code>HalfCircle</code>, <code>RectSmall</code>, <code>RectMiddle</code>, <code>RectLarge</code> and <code>CustomShape</code>; the other <code>EVehicleLightSizeType</code> values belong to the DIY lamp.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-light-component-shape.en.png" alt="Numbered configuration fields in the actual Inspector"></p>
 <details class="tutorial-mcp">
@@ -229,9 +230,9 @@
 </details>
 <h2 id="3-appearance-and-visibility">3. Appearance and visibility</h2>
 <ol>
-<li>Set <code>lightType</code> to <code>LowBeam</code>, then use <strong>Set From Preset</strong> to fill its colors. To tune the light by hand, edit <code>baseColor</code> and HDR <code>emissionColor</code> separately. The brightness and radius in the older VT-1A example suit that vehicle.</li>
-<li>Keep <code>isAlwaysVisible = true</code> and <code>isBlinker = false</code>, and turn off <code>isAutoNaming</code> for this example. Enabling <code>isBlinker</code> reveals frequency and the fraction of each cycle spent on. At <code>blinkerFrequency = 1</code> and <code>blinkerStep = 0.5</code>, the light stays on for about half a second per cycle.</li>
-<li><code>lensEmitters</code> holds up to eight lens-glare sampling nodes. <code>beamOrigin</code> sets a separate beam origin, whose local <strong>+Z</strong> points along the beam. Both are optional for this basic Circle setup. With <code>CustomShape</code>, use <strong>Preview lights on/off</strong> to check the renderers.</li>
+<li>Set <code>lightType</code> (<strong>Light Type</strong>) to <code>LowBeam</code>, then use <strong>使用预设 - Set From Preset</strong> to fill its colors; the low-beam preset writes a white <code>baseColor</code> and an HDR <code>emissionColor</code> at about 3.5 times the base, and each other type has its own preset. To tune the light by hand, edit <code>baseColor</code> and HDR <code>emissionColor</code> separately. The brightness and radius in the older VT-1A example suit that vehicle. <code>NavigationLight</code>, <code>AntiCollisionLight</code>, <code>StrobeLight</code>, <code>LandingLight</code> and <code>TaxiLight</code> are aircraft-only types switched by <code>FlightLightManagementComponent</code>; a tank lamp uses the ground types listed in <a href="tank-light-settings.html">Tank Light Settings</a>.</li>
+<li>Keep <code>isAlwaysVisible = true</code> and <code>isBlinker = false</code>, and turn off <code>isAutoNaming</code> for this example; while <code>isAutoNaming</code> is on, the Inspector renames <code>lightTransform</code> to the <code>lightType</code> name, prefixed <code>R_</code> or <code>L_</code> on a mirrored light. Enabling <code>isBlinker</code> reveals frequency and the fraction of each cycle spent on. At <code>blinkerFrequency = 1</code> and <code>blinkerStep = 0.5</code>, the light stays on for about half a second per cycle.</li>
+<li><code>lensEmitters</code> (<strong>Emitters (empty uses legacy placement)</strong>) holds up to eight lens-glare sampling nodes, placed at the lamp faces and oriented along local +Z. <code>beamOrigin</code> (<strong>Beam origin (+Z is the final beam direction)</strong>) sets a separate beam origin, whose local <strong>+Z</strong> points along the beam; orient its arrow in Scene View to confirm the final beam direction. Both are optional for this basic Circle setup. With <code>CustomShape</code>, use <strong>Preview lights on</strong> and <strong>Preview lights off</strong> to check the renderers. For a lamp with its own lens surface, turn off <code>isAlwaysVisible</code> to check the unlit appearance, then use the Inspector's lit preview to check the emissive material.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-light-component-appearance.en.png" alt="Numbered configuration fields in the actual Inspector"></p>
 <details class="tutorial-mcp">
@@ -280,6 +281,8 @@
 <h2 id="4-verify">4. Verify</h2>
 <ol>
 <li>Check the object binding to <code>lightTransform</code>, that the companion runtime components were saved, that the Circle radius and colors were written, and that <code>lensEmitters</code> has at most 8 entries; Inspector screenshots show field locations and values, not runtime behavior, so look at the light in game once as well.</li>
+<li>The lamp Inspector prints an authoring error as a red help box and the build rejects the prefab with <code>BuildFailedException</code>. The checks are: <code>lightTransform</code> assigned, <code>beamOrigin</code> a child of it, a finite size above zero for Circle, HalfCircle and the rectangle types, at least one renderer with a mesh for <code>CustomShape</code>, one material slot and one submesh per lens once emitters are explicit, unique emitters inside <code>lightTransform</code>, finite non-negative <code>glareScale</code> and <code>glareWeight</code> with a total above zero, and no more than 8 emitters.</li>
+<li>With the <code>VehicleAttachmentMonoComponent</code> Inspector open, the Scene view outlines the lamp in <code>emissionColor</code>, boxes <code>customShapeRenderers</code> in yellow, draws a numbered green disc and arrow on each emitter, and draws a cyan arrow labelled with the beam origin label on <code>beamOrigin</code>.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -323,6 +326,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-light-settings.html">Tank Light Settings</a>.</p>
 
 </article>
           </div>

@@ -96,17 +96,19 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="set-steam-game-folder.html">设置 Steam 游戏资源路径</a>，以及一辆带 <strong>VehicleInfo</strong> 的 <strong>VehicleData</strong>。</p>
 <p>测试场在 Unity 内加载模组，让你快速检查当前载具，无需先在正式客户端安装。测试工程仅供调试使用，禁止重新打包分发。软件著作权归 WINDYVERSE PTE. LTD. 所有。</p>
 <h2 id="1-启动测试场">1. 启动测试场</h2>
 <ol>
 <li>按<a href="set-steam-game-folder.html">绑定 Steam LuaProject</a>配置 SDK 工程，然后保存当前场景。</li>
-<li>在 Project 选中目标 <strong>VehicleData</strong>，在 Inspector 底部点击<strong>试驾（Drive）</strong>。刚改过模型、伤害模型或关键数据时，选择**试驾（重打包）**并确认。编辑器会为这辆车生成临时资源，再打开测试场并进入 Play。</li>
+<li>在 Project 选中目标 <strong>VehicleData</strong>，在 Inspector 底部点击<strong>试驾</strong>。按钮上方的 <strong>试驾模型质量 - Drive Model Quality</strong> 下拉可选择 <code>默认 - Default</code>、<code>高质量 - High Quality</code> 或 <code>低质量 - Low Quality</code>。刚改过模型、伤害模型或关键数据时，选择**试驾（重打包）**并确认。编辑器会先打开测试场场景，再为这辆车生成临时资源，然后进入 Play。</li>
 <li>单独打开测试场时，在 <strong>Framework - 框架 → 0. Home Page</strong> 点击 <strong>打开测试场</strong>。也可在 Project 双击 <code>Packages/com.shanghaiwindy.middlelayer/Tools/RuntimeDebugger/VehiclePlayground.unity</code>，检查下面的模式设置，再按 <strong>Play</strong>。</li>
 </ol>
+<p>只有当前载具数据没有缺失引用时才会显示试驾按钮；试驾要求存在一个<strong>车辆名与 <code>VehicleTextData</code> 资产名一致</strong>的 <strong>VehicleInfo</strong>，若提示找不到载具，先补建该资产。</p>
 <h2 id="2-模块模式和血条模式">2. 模块模式和血条模式</h2>
 <ol>
 <li>在 <strong>Edit Mode</strong> 的 Hierarchy 展开 <strong>RuntimeDebugTool</strong>，选中 <strong>Scripts</strong>。</li>
-<li>在 <strong>Editor Mode Startup</strong> 组件找到 <strong>Damage Mode</strong>。保持默认 <strong>Module Based</strong> 可测试装甲和模块。测试未完成内构的载具时，用 <strong>Health Based</strong>。</li>
+<li>在 <strong>Editor Mode Startup</strong> 组件找到 <strong>Damage Mode</strong>。保持默认 <strong>Module Based</strong> 可测试装甲和模块。测试未完成内构的载具时，用 <strong>Health Based</strong>，两者之间还有 <strong>Hybrid Health Module Based</strong>。该值在测试场启动时会写入 <code>GameDataManager.DamageMode</code>，因此需在 Edit 模式下修改。</li>
 <li>进入 <strong>Play</strong>，选择要测试的车。检查移动和转向、炮塔和主炮动作。测试装甲或模块时，核对命中效果和预期部件。</li>
 </ol>
 <h2 id="3-退出并重新测试">3. 退出并重新测试</h2>
@@ -138,6 +140,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="multi-platform-build.html">多平台打包</a>。</p>
 
 </article>
           </div>

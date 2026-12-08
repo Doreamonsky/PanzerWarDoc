@@ -117,7 +117,8 @@
 }
 </code></pre>
 </details>
-<p>Existing vehicles can keep using <strong>VehicleTextData → Old Multi-Turret</strong>. For new configurations, see <strong>New Multi-Turret</strong> in the same Inspector.</p>
+<p>Prerequisites: the main gun hierarchy and <strong>VehicleTextData</strong> from <a href="tank-turret-settings.html">Tank turret traverse, elevation and stabilizers</a>.</p>
+<p>Existing vehicles can keep using <strong>旧版多炮塔系统 (弃用) - Old Multi-Turret (Deprecated)</strong> (<code>MultiFireSystemData</code>) in the <strong>多炮塔 - Multi-Turret</strong> tab of <strong>VehicleTextData</strong>. For new configurations, see <strong>新版多炮塔系统 - New Multi-Turret</strong> in the same tab.</p>
 <ol>
 <li>Give the secondary weapon three nested model nodes. The example places <code>TutorialSubTurret</code> under <code>Turret</code>, followed by <code>TutorialSubGun</code> and <code>TutorialSubDym</code>.</li>
 </ol>
@@ -169,8 +170,8 @@
 </code></pre>
 </details>
 <ol start="2">
-<li>Add a <code>MultiFireSystemData</code> entry. Resolve <code>turretPath</code> from the model root, <code>gunPath</code> from the secondary turret, and <code>dymPath</code> from the secondary gun. The example uses <code>Turret/TutorialSubTurret</code>, <code>TutorialSubGun</code>, and <code>TutorialSubDym</code> in that order.</li>
-<li>Set <code>ffPointOffSet</code> and <code>effectStartOffSet</code> to distances from the barrel origin along local +Z. The sample uses <strong>2.5</strong> and <strong>1.25</strong>. Configure ammunition, reload and sound along with traverse and elevation parameters, or assign shared gun and turret assets. For a turret-mounted anti-tank missile, put the launcher under <code>Turret</code> and align its local forward direction with the launch direction.</li>
+<li>Add a <code>FireSystemData</code> entry to the <code>MultiFireSystemData</code> list. Resolve <code>turretPath</code> from the model root, <code>gunPath</code> from the secondary turret, and <code>dymPath</code> from the secondary gun. The example uses <code>Turret/TutorialSubTurret</code>, <code>TutorialSubGun</code>, and <code>TutorialSubDym</code> in that order.</li>
+<li>Set <code>ffPointOffSet</code> and <code>effectStartOffSet</code> to distances from the barrel origin along local +Z. The sample uses <strong>2.5</strong> and <strong>1.25</strong>. Configure ammunition, reload and sound along with traverse and elevation parameters, or assign shared gun and turret assets. For a turret-mounted anti-tank missile, put the launcher under <code>Turret</code> and align its local forward direction with the launch direction. <code>isTurretWrapper</code> (<strong>Is Turret Has Empty Object Wrapper</strong>) defaults to on and gives each of the three nodes an empty wrapper; <code>gunFollowerOffSet</code> and <code>turretFollowerOffSet</code> set where the generated <code>GunFollowerTrans</code> and <code>TurretFollowerTrans</code> sit relative to the gun root (the generated <code>SubGunTransform</code>).</li>
 </ol>
 <p><img src="../../mod/imgs/multi-turret-legacy-settings.en.png" alt="The three relative node paths in the legacy turret entry"></p>
 <details class="tutorial-mcp">
@@ -371,7 +372,7 @@
 </code></pre>
 </details>
 <ol start="4">
-<li>Pack VehicleData again. Check <strong>FFPoint</strong> and <strong>EffectStart</strong> in the resulting prefab, then test firing in game.</li>
+<li>Pack VehicleData again. The three nodes in the resulting prefab are renamed <code>SubTurretTransform</code>, <code>SubGunTransform</code> and <code>SubGunDym</code>, and <code>FFPoint</code> and <code>EffectStart</code> are parented to <code>SubGunDym</code> at the <code>ffPointOffSet</code> and <code>effectStartOffSet</code> distances along its local +Z. Check both points, then test firing in game.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -422,6 +423,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-fire-settings.html">Tank gun setup, firing and reloading</a>.</p>
 
 </article>
           </div>

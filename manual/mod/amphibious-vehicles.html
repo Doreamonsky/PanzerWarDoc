@@ -113,7 +113,8 @@
 }
 </code></pre>
 </details>
-<p>从一辆已有地面控制的<a href="vehicle-basics.html">载具</a>开始。下面保留地面控制，并添加船只控制器。</p>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 做出已有地面控制的载具。</p>
+<p>下面保留地面控制，并添加船只控制器。</p>
 <h2 id="1-打开两栖控制">1. 打开两栖控制</h2>
 <p>在 <strong>VehicleTextData</strong> 的「移动」页签展开「船只参数」。保持「是否完全由船只控制器接管载具」关闭，勾选「是否启用船只控制器」。将「自动切换船只控制器方式」设为「当重心被淹」。</p>
 <p>该选项会在车轮离地且重心入水时切换到船只控制，恢复接地时切回地面控制。全程使用船只控制的载具可改用 <code>isShip</code>。只需被动水面交互的载具可保持两项关闭，使用单独的 <code>PassiveWaterInteractParameter</code>。</p>
@@ -179,7 +180,7 @@
 </details>
 <h2 id="2-准备螺旋桨路径引擎和浮力">2. 准备螺旋桨路径、引擎和浮力</h2>
 <p>在载具模型 prefab 中布置螺旋桨节点，把相对模型根节点的路径添加到「螺旋桨路径」。本例使用 <code>MainBody/Propeller</code>。</p>
-<p>在 Project 窗口打开 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据</code>，创建 <code>Ship Engine - 船舶引擎</code> 和 <code>Ship Buoyancy - 船舶浮力</code> 资产。示例引擎的 <code>maxSpeedInKnots</code> 为 12，示例浮力的 <code>buoyancyObjectLength</code> 为 6。回到「船只参数」，将两个资产分别赋给「引擎数据」和「浮力数据」。</p>
+<p>在 Project 窗口打开 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据</code>，创建 <code>Ship Engine - 船舶引擎</code> 和 <code>Ship Buoyancy - 船舶浮力</code> 资产。示例引擎的 <code>maxSpeedInKnots</code> 为 12，示例浮力的 <code>buoyancyObjectLength</code> 为 6。回到「船只参数」，将两个资产分别赋给「引擎数据」和「浮力数据」；这两个槽位只在上面两个船只开关至少一个打开时显示。</p>
 <p><img src="imgs/amphibious-vehicles-water.zh-CN.png" alt="螺旋桨路径、引擎资产与浮力资产"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -283,7 +284,7 @@
 </code></pre>
 </details>
 <h2 id="3-保存并核对">3. 保存并核对</h2>
-<p>保存后核对地面控制仍使用 <code>TrackController</code>、船只控制已启用、两个共享资产均已绑定，并确认螺旋桨路径能在模型中找到。实际水线、推进和离岸切换取决于完整载具及测试地图。本例验证了编辑器中的配置和模型路径。</p>
+<p>保存后核对地面控制仍使用 <code>TrackController</code>、船只控制已启用、两个共享资产均已绑定，并确认螺旋桨路径能在模型中找到；路径写错时打包报 <code>无法找到螺旋桨点 - Failed to find propeller point</code> 并中止。实际水线、推进和离岸切换取决于完整载具及测试地图。本例验证了编辑器中的配置和模型路径。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -353,6 +354,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-turret-settings.html">坦克炮塔、俯仰和稳定器</a>。</p>
 
 </article>
           </div>

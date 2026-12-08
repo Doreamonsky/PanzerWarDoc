@@ -110,6 +110,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the collision prefab and road wheel hierarchy from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p><strong>TrackIK</strong> rotates a suspension arm as its road wheel moves. This example uses one arm and one road wheel in the same model prefab.</p>
 <h2 id="1-prepare-the-model-hierarchy">1. Prepare the model hierarchy</h2>
 <p>Separate the suspension arm into its own node and put its pivot at the hull connection. Add <code>SuspensionArm</code> and <code>RoadWheel</code> under <code>MainBody</code>. Add an empty <code>StandardUCS</code> node in the same prefab and align its up and right axes to the hull. Place the wheel forward of the arm pivot. The example wheel's local position is <code>(0, -0.25, 1)</code>.</p>
@@ -163,7 +164,7 @@
 </code></pre>
 </details>
 <h2 id="2-configure-trackik">2. Configure TrackIK</h2>
-<p>Add <strong>TrackIK</strong> to <code>SuspensionArm</code>. Set <strong>Target Wheel</strong> to <code>RoadWheel</code> and <strong>Standard UCS</strong> to <code>StandardUCS</code>. The example uses a <strong>Height</strong> of <code>0.1</code> and a <strong>Flip Sign</strong> of <code>1</code>.</p>
+<p>Add <strong>TrackIK</strong> to <code>SuspensionArm</code>. Set <strong>Target Wheel</strong> to <code>RoadWheel</code> and <strong>Standard UCS</strong> to <code>StandardUCS</code>. The example uses a <strong>Height</strong> of <code>0.1</code> and a <strong>Flip Sign</strong> of <code>1</code>. <strong>Height</strong> raises the aim point along the reference frame's up axis, so a positive value tilts the arm upwards. <strong>Flip Sign</strong> accepts only <code>-1</code> or <code>1</code>; use <code>-1</code> on the mirrored side.</p>
 <p>Leave <strong>Use Transform Wrapper</strong> enabled. In game, the wrapper at the pivot points its local Z+ toward the target direction while preserving the mesh's initial placement relative to the wrapper. With the wrapper disabled, the script rotates the arm directly, so the arm model's Z+ should point forward along the arm.</p>
 <p>Repeat on every arm on both sides. In the original KV-2 example, <code>MainBody/TrackIK_011</code> points to the sixth left road wheel, <code>L6</code>. Its reference is <code>StandardUCS</code> at the model root. Give each arm the wheel that matches its position. The original screenshot used a Height of <code>0</code>. This tutorial uses <code>0.1</code> to illustrate the offset.</p>
 <p><img src="../../mod/imgs/track-ik-suspension-ik.en.png" alt="Target wheel, reference frame and wrapper option on the suspension arm"></p>
@@ -207,7 +208,7 @@
 </code></pre>
 </details>
 <h2 id="3-save-and-verify">3. Save and verify</h2>
-<p>Save the collision prefab in Prefab Mode, then recheck both Transform references on each arm. Select an arm in Scene view and check that its guide line points to the intended road wheel. Pack again and check the rotation and height offset in the <a href="vehicle-playground.html">Vehicle Playground</a>.</p>
+<p>Save the collision prefab in Prefab Mode, then recheck both Transform references on each arm. With either reference empty the script neither rotates the arm nor reports an error, so confirm that <strong>Target Wheel</strong> and <strong>Standard UCS</strong> are both assigned. Select an arm in Scene view and check that its guide line points to the intended road wheel. Pack again and check the rotation and height offset in the <a href="vehicle-playground.html">Vehicle Playground</a>.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -259,6 +260,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="spg-td-hydraulic-suspension.html">Configure SPG, tank destroyer, and Strv hydraulic suspension actions</a>.</p>
 
 </article>
           </div>

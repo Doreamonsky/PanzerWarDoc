@@ -137,7 +137,8 @@
 }
 </code></pre>
 </details>
-<p>本篇从<a href="vehicle-basics.html">基础载具</a>的主炮模型出发。先把炮塔和炮管的支点摆对，再在参数页配置回转、俯仰和稳定器。</p>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的主炮模型与 <strong>VehicleTextData</strong>。</p>
+<p>先把炮塔和炮管的支点摆对，再在参数页配置回转、俯仰和稳定器。</p>
 <h2 id="1-整理主炮模型层级">1. 整理主炮模型层级</h2>
 <ol>
 <li>在显示模型根节点下建立 <code>Turret → Gun → Dym</code>。把炮塔网格放到 <code>Turret</code> 下，炮管网格放到 <code>Dym</code> 下。<code>Turret</code> 的支点在座圈旋转中心，<code>Gun</code> 的支点在炮管俯仰轴，<code>Dym</code> 随炮管执行后坐。</li>
@@ -178,7 +179,7 @@
 </code></pre>
 </details>
 <h2 id="2-设置回转稳定器和限位">2. 设置回转、稳定器和限位</h2>
-<p>打开 <strong>VehicleTextData → 炮塔</strong> 页签。未绑定 <strong>共享炮塔数据</strong>（<code>sharedTurretData</code>）时，编辑 <strong>炮塔参数</strong>（<code>MTParameter</code>）。绑定共享资产时，点对象槽打开并编辑其 <code>turretParameter</code>。对单车调校可复制一份共享数据。</p>
+<p>打开 <strong>VehicleTextData</strong> 的 <strong>炮塔</strong> 页签。未绑定 <strong>共享炮塔数据</strong>（<code>sharedTurretData</code>）时，编辑 <strong>炮塔参数</strong>（<code>MTParameter</code>）。绑定共享资产时，点对象槽打开并编辑其 <code>turretParameter</code>。对单车调校可复制一份共享数据。</p>
 <table>
 <thead>
 <tr>
@@ -204,18 +205,18 @@
 <td>教学车填 18°/s、12°/s，分别对应水平回转和炮管俯仰。</td>
 </tr>
 <tr>
-<td><code>offset</code></td>
-<td>炮塔的水平偏移，正前方定位正确时保持 0°。</td>
+<td><code>offset</code>（<strong>水平偏移角度</strong>）</td>
+<td>加在炮塔本地 Y 旋转上的水平角度偏移，正前方定位正确时保持 0°。</td>
 </tr>
 <tr>
 <td><code>ffPointAlignType</code></td>
-<td>配置瞄准对齐参照为炮管根（<code>Gun</code>）或运动炮管（<code>Dym</code>）。首次调校沿用现有配置，再用炮口方向核对。</td>
+<td>取值 <code>Gun</code>（0）或 <code>Dym</code>（1），配置瞄准对齐参照为炮管根或运动炮管。首次调校沿用现有配置，再用炮口方向核对。</td>
 </tr>
 </tbody>
 </table>
 <p><img src="imgs/tank-turret-settings-turret-fields.zh-CN.png" alt="主炮塔回转限位、俯仰范围和转速"></p>
-<p>需要避开发动机舱或附件时，展开 <strong>特殊的俯角、仰角设置</strong>。对称设置为左右镜像的方位范围。需要左右分别处理时，打开非对称范围，再填写相对车身的起止方位和该区间的仰角、俯角。沿方位边界来回瞄准，确认俯仰限制切换符合预期。</p>
-<p>垂直稳定器有独立的跟随速度、仰角和俯角，水平稳定器有自己的跟随速度与角度。先验证基础限位，再打开稳定器并在行驶时比较。模块模式下可以用 <code>moduleData.hasOverride</code> 单独覆盖水平和垂直转速。无炮塔战斗室、车体辅助转向及液压悬挂见<a href="spg-td-hydraulic-suspension.html">固定炮架与悬挂专题</a>。</p>
+<p>需要避开发动机舱或附件时，展开 <strong>特殊的俯角，仰角设置</strong>（<code>overrideRanges</code>）。对称条目的 <code>rangeBegin</code> 与 <code>rangeEnd</code> 取 0–180；需要左右分别处理时勾选 <strong>是否非对称特殊俯角，仰角</strong>（<code>isNonSymmetricOverrideRanges</code>），改在 <code>nonSymmetricOverrideRanges</code> 填相对车身的起止方位，取值 −180–180。两种条目的 <code>elevateDegree</code>、<code>depressDegree</code> 都取 −90–90。沿方位边界来回瞄准，确认俯仰限制切换符合预期。</p>
+<p>垂直稳定器由 <code>isVerticalStabilizer</code>、<code>verticalStabilizerSpeed</code> 和 <code>verticalStabilizerElevationAngle</code>、<code>verticalStabilizerDepressionAngle</code> 控制；水平稳定器用 <code>isHorizontalStabilizer</code>、<code>horizontalStabilizerSpeed</code>、<code>horizontalStabilizerAngle</code>。稳定器字段只在对应开关勾选后出现。先验证基础限位，再打开稳定器并在行驶时比较。模块模式下可以用 <code>moduleData.hasOverride</code> 单独覆盖水平和垂直转速。无炮塔战斗室、车体辅助转向及液压悬挂见<a href="spg-td-hydraulic-suspension.html">固定炮架与悬挂专题</a>。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -318,7 +319,7 @@
 </code></pre>
 </details>
 <h2 id="3-试驾并检查炮口">3. 试驾并检查炮口</h2>
-<p>保存并重打包。在平地停稳，将准星移到左右边界，检查短弧炮塔是否在限制处停止。再对比水平和垂直速度，用高低目标检查炮口方向与俯仰极限。打开稳定器后，在颠簸和转弯时重复。最后射击一发，观察炮管后坐、装甲板件和炮口效果跟随。</p>
+<p>保存并重打包，按<a href="vehicle-playground.html">载具测试场</a>试驾。在平地停稳，将准星移到左右边界，检查短弧炮塔是否在限制处停止。再对比水平和垂直速度，用高低目标检查炮口方向与俯仰极限。打开稳定器后，在颠簸和转弯时重复。最后射击一发，观察炮管后坐、装甲板件和炮口效果跟随。</p>
 <ul>
 <li>完全不动时，检查主炮层级、有效限位、速度和共享参数。</li>
 <li>模型旋转但视线偏离时，检查支点轴向、水平偏移和 <code>FFPoint</code>。</li>
@@ -362,6 +363,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="multi-turret-legacy.html">旧版多炮塔配置</a>。</p>
 
 </article>
           </div>

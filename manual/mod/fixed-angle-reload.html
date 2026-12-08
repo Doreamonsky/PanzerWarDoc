@@ -137,9 +137,10 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="tank-fire-settings.html">坦克火炮、开火与装填</a> 中的火炮参数（<code>SharedGunData</code> 或 <code>TFParameter</code>）。</p>
 <p>定角装填使用火控增益 <code>TankFireSpecificAngleReloadBuff</code>。开火或切换弹种后，它可按设定延迟约束炮塔角度、调整转速，并在装填完成后解除约束。</p>
 <h2 id="1-准备共享火炮参数">1. 准备共享火炮参数</h2>
-<p>在 Project 窗口选择 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据 &gt; Gun - 炮管</code>，创建 <code>SharedGunData</code>。展开 <code>tankFireParameter</code>，找到增益引用列表 <code>buffRefs</code>。</p>
+<p>在 Project 窗口选择 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据 &gt; Gun - 炮管</code>，创建 <code>SharedGunData</code>。展开 <code>tankFireParameter</code>（<strong>点击展开</strong>），找到增益引用列表 <code>buffRefs</code>。</p>
 <p>本配方复制一个现有火炮配置作为教学样例，保留必要的初始化数据。共享火炮的修改会影响所有引用它的载具；只调整一辆载具时，先创建独立的共享数据副本，或清除该载具的 <code>sharedGunData</code> 后编辑自己的 <code>TFParameter</code>。</p>
 <p><img src="imgs/fixed-angle-reload-gun.zh-CN.png" alt="共享火炮中的定角装填 SafeRef 配置"></p>
 <details class="tutorial-mcp">
@@ -168,7 +169,7 @@
 </code></pre>
 </details>
 <h2 id="2-添加定角装填增益">2. 添加定角装填增益</h2>
-<p>在主炮的 <strong>Tank Fire Params → Misc Settings → Buffs</strong>（<code>buffRefs</code>）点 <strong>+</strong> 新增一条。打开条目的 <strong>Value</strong> 类型下拉菜单，选 <code>TankFireSpecificAngleReloadBuff</code>。展开配置并设置下表的教学值：</p>
+<p>在主炮参数的 <strong>杂项设置 - Misc Settings → 增益</strong>（<code>buffRefs</code>）点 <strong>+</strong> 新增一条。在条目的 <strong>值</strong> 字段的类型下拉里选 <code>TankFireSpecificAngleReloadBuff</code>，展开配置并设置下表的教学值：</p>
 <table>
 <thead>
 <tr>
@@ -178,32 +179,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>hasDelay</code> / <code>delay</code></td>
+<td><code>hasDelay</code>（启用延迟）/ <code>delay</code>（延迟时间（秒））</td>
 <td>勾选启用延迟，填写 0.5 秒</td>
 </tr>
 <tr>
-<td><code>isTraverseLocked</code></td>
+<td><code>isTraverseLocked</code>（锁定水平旋转）</td>
 <td>勾选锁定水平旋转</td>
 </tr>
 <tr>
-<td><code>hasSpecificTraverseAngle</code> / <code>specificTraverseAngle</code></td>
+<td><code>hasSpecificTraverseAngle</code>（启用特定水平角度）/ <code>specificTraverseAngle</code>（指定水平角度（度））</td>
 <td>启用特定水平角度，填写 0 度</td>
 </tr>
 <tr>
-<td><code>hasSpecificElevationAngle</code> / <code>specificElevationAngle</code></td>
+<td><code>hasSpecificElevationAngle</code>（启用特定垂直角度）/ <code>specificElevationAngle</code>（指定垂直角度（度））</td>
 <td>启用特定垂直角度，填写 5 度</td>
 </tr>
 <tr>
-<td><code>isOverrideTraverseSpeed</code> / <code>overrideTraverseSpeedCoff</code></td>
+<td><code>isOverrideTraverseSpeed</code>（覆盖水平旋转速度）/ <code>overrideTraverseSpeedCoff</code>（水平旋转速度系数）</td>
 <td>覆盖水平旋转速度，系数填 -0.5，表示降低 50%</td>
 </tr>
 <tr>
-<td><code>isOverrideElevationSpeed</code></td>
+<td><code>isOverrideElevationSpeed</code>（覆盖垂直旋转速度）</td>
 <td>本例关闭，保持原垂直旋转速度</td>
 </tr>
 </tbody>
 </table>
-<p>各开关决定对应字段是否生效。锁定水平旋转后，炮塔保持指定水平角，或在未指定时保持进入装填状态的水平角。保持水平旋转解锁时，炮塔继续跟随瞄点。俯仰独立使用指定角度或进入状态时的俯仰角。填写后点击该引用项内的 <strong>Save</strong>，再保存火炮资产。</p>
+<p>各开关决定对应字段是否生效，未勾选的字段不会显示。延迟从 <code>TankFire.OnFired</code>（开火）或 <code>OnToggleBulletID</code>（切换弹种）开始计时；已经处于定角装填状态时不重复进入。事件发生时火炮若仍可开火（例如已装填完成、弹鼓里还有弹），则不计时也不进入约束。锁定水平旋转后，炮塔保持指定水平角，或在未指定时保持进入装填状态的水平角。保持水平旋转解锁时，炮塔继续跟随瞄点。俯仰独立使用指定角度或进入状态时的俯仰角。填写后点击该引用项内的 <strong>保存</strong>，再保存火炮资产。</p>
 <p>当前列表是 <code>AbstractTankFireBuffCasterSafeRef[]</code>，旧的 <code>buffs</code> 字段已弃用。MCP 配方会同时写入真实类型和配置 JSON，创建安全引用元素。</p>
 <p><img src="imgs/fixed-angle-reload-fields.zh-CN.png" alt="定角装填的水平角度、垂直角度和速度系数"></p>
 <details class="tutorial-mcp">
@@ -306,6 +307,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="sight-mod.html">制作载具瞄具模组</a>。</p>
 
 </article>
           </div>

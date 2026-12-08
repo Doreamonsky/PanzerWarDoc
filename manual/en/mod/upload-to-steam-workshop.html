@@ -274,8 +274,9 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="multi-platform-build.html">multi-platform builds</a>, <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>. This needs a Windows build and a working Steam account.</p>
 <ol>
-<li><a href="multi-platform-build.html">Build Windows assets</a>. Enable <strong>Workshop</strong> under <strong>Ship Type</strong> in the linked <strong>ModPackageData</strong>. Build to create a folder ending in <code>_ShipSteam</code> next to the mod archive. Use its mod content for the upload.</li>
+<li><a href="multi-platform-build.html">Build Windows assets</a>. Enable <strong>Workshop</strong> under <strong>Ship Type</strong> in the linked <strong>ModPackageData</strong>. Build to create a folder ending in <code>_ShipSteam</code> next to the mod archive (not for an entitlement-encrypted mod). Use its mod content for the upload.</li>
 </ol>
 <p><img src="../../mod/imgs/upload-to-steam-workshop-shipping.en.png" alt="Workshop selected in Ship Type"></p>
 <details class="tutorial-mcp">
@@ -484,6 +485,7 @@
 <li>Run <code>Mod-PW-Uploader/PW-Mod-Uploader.exe</code> from the Steam installation. Create an item for a new mod, or select your existing item to update it. Supply the content, title, description, tags, and visibility. Use a preview under 1 MB.</li>
 <li>Confirm the Steam account and submit. If Steam requests acceptance of the agreement, review it from the prompt. After the upload completes, check the Workshop item's status and visibility. <a href="https://partner.steamgames.com/doc/api/ISteamUGC#SubmitItemUpdateResult_t">Steamworks Workshop API</a></li>
 </ol>
+<p>Next: <a href="encrypted-mods.html">build an encrypted Mod</a> (optional).</p>
 
 </article>
           </div>

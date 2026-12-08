@@ -112,9 +112,10 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <strong>VehicleData</strong>, its main model and a saved scene from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <ol>
-<li>Save the open scene. In the <strong>VehicleData</strong> Inspector, assign the main model and set the thumbnail camera's orthographic size, <code>thumbnailSize</code>. Larger values show a wider area. The image stays <strong>640 × 360</strong>.</li>
-<li>Click <strong>Render Thumbnail</strong>. Unity switches to a preview scene, writes a transparent PNG named after the main model next to VehicleData, and imports it as a Sprite. An existing PNG with that name in the same folder is replaced.</li>
+<li>Save the open scene. Under <strong>Model Data</strong> in <strong>VehicleData</strong>, assign the main model to <strong>Main Model</strong> (<code>MainModel</code>), then set the thumbnail camera range in <strong>Generate Thumbnail</strong> (<code>thumbnailSize</code>, which is the camera's orthographic size). Larger values show a wider area. The image stays <strong>640 × 360</strong>.</li>
+<li>Click <strong>Render Thumbnail</strong>. The tool first prompts to save modified scenes, then opens a new empty scene to render in, writes a transparent PNG named after the main model next to VehicleData, and imports it as a Sprite. It stays in that empty scene afterwards and does not reopen your scene. An existing PNG with that name in the same folder is replaced.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -158,7 +159,7 @@
 </code></pre>
 </details>
 <ol start="3">
-<li>Open the streaming thumbnail field in <strong>VehicleInfo</strong> and check the assignment. The editor uses the VehicleTextData <code>AssetName</code> to find the appropriate VehicleInfo. If it finds no match, assign the thumbnail manually. You can also import your own 640 × 360 Sprite and assign it here.</li>
+<li>Open <strong>Streaming Thumbnail</strong> (<code>streamingThumnail</code>) in <strong>VehicleInfo</strong> and check the assignment. The editor uses the VehicleTextData <code>AssetName</code> to find the appropriate VehicleInfo. If it finds no match, assign the thumbnail manually. You can also import your own 640 × 360 Sprite and assign it here.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-thumbnail-binding.en.png" alt="Streaming thumbnail assigned in VehicleInfo"></p>
 <details class="tutorial-mcp">
@@ -262,6 +263,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="physics-wheels.html">Configure a Wheeled Vehicle</a>.</p>
 
 </article>
           </div>

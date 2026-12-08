@@ -113,6 +113,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: a model prefab with the turret nodes from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>Adapted from 樱花's original tank shell ejection tutorial. Build the casing and ejection mechanism under the turret in Blender, author the clip in Unity, then bind playback to the firing event in Lua.</p>
 <h2 id="1-prepare-and-import-the-model">1. Prepare and import the model</h2>
 <p>In Blender, place the casing inside the turret and parent it to the turret. The example names the casing <code>Casing</code>. Set the ejection mechanism's pivot at its center of rotation. If the rotation axis differs from the global axes, add an empty, orient it to the local axis, and parent the mechanism to it. The example calls this empty <code>MechanismPivot</code>.</p>
@@ -167,8 +168,8 @@
 </code></pre>
 </details>
 <h2 id="2-author-and-assign-the-animation">2. Author and assign the animation</h2>
-<p>Select the prefab root in Unity's Animation window and create <code>Tutorial_ShellEject.anim</code>. Add three keyframes to the casing's local Position for rest, ejection and return. The example moves the casing 0.35 units on local X at 0.2 seconds and returns it to its start at 0.4 seconds. The local Rotation curves on <code>MechanismPivot</code> open the mechanism by 35° at 0.2 seconds and then return it to rest.</p>
-<p>Set the clip to <strong>Legacy</strong> and leave its <strong>Wrap Mode</strong> at <strong>Default</strong>. Add <strong>Animation</strong> to the root, assign the default clip and turn off <strong>Play Automatically</strong> so Lua can start it.</p>
+<p>Select the prefab root in Unity's Animation window and create <code>Tutorial_ShellEject.anim</code>. Add three keyframes to the casing's local Position for rest, ejection and return. The example moves the casing 0.35 units on local X at 0.2 seconds and returns it to its start at 0.4 seconds. The local Rotation curves on <code>MechanismPivot</code> open the mechanism by 35° about its local X axis at 0.2 seconds and then return it to rest.</p>
+<p>The clip has to be a legacy clip (<code>AnimationClip.legacy</code> = true) with <strong>Wrap Mode</strong> at <strong>Default</strong>; a non-legacy clip is rejected when it is assigned. Add <strong>Animation</strong> to the root, assign the default clip and turn off <strong>Play Automatically</strong> so Lua can start it.</p>
 <p><img src="../../mod/imgs/tank-shell-ejection-animation-animation.en.png" alt="Default clip and playback settings on the Animation component"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -203,7 +204,7 @@
 </code></pre>
 </details>
 <h2 id="3-bind-the-firing-event">3. Bind the firing event</h2>
-<p>Add <strong>LuaBehaviorMono</strong> to the same root. Save this script as <code>PlayAnimationComponent.lua</code> and assign it to <strong>Behavior</strong>. The script registers for the first fire system after the vehicle loads. For a vehicle with multiple guns, use the index of the intended system in the fire list.</p>
+<p>Add <strong>LuaBehaviorMono</strong> to the same root. Save this script as <code>PlayAnimationComponent.lua</code> and assign it to <strong>Behavior</strong>. The script registers for the first fire system after the vehicle loads. For a vehicle with multiple guns, use the index of the intended system in the fire list; an index outside the list is clamped to the nearest system instead of failing.</p>
 <pre><code class="lang-lua">Behavior()
 Property = {}
 
@@ -267,7 +268,7 @@ return PlayAnimationComponent
 </code></pre>
 </details>
 <h2 id="4-save-and-verify">4. Save and verify</h2>
-<p>Save the prefab and confirm that <strong>Animation</strong> and <strong>LuaBehaviorMono</strong> are on the same node. Check the default clip, its Legacy setting and the Lua reference. The recipe reads back the position and rotation curves. Fire the assembled vehicle in game to check the callback and playback.</p>
+<p>Save the prefab and confirm that <strong>Animation</strong> and <strong>LuaBehaviorMono</strong> are on the same node. Check the default clip, its legacy flag, the default wrap mode and the Lua reference; the recipe reads back the position and rotation curves. Fire the assembled vehicle in game to check the callback and playback.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -328,6 +329,7 @@ return PlayAnimationComponent
 ]
 </code></pre>
 </details>
+<p>Next: <a href="hitbox-naming-conventions.html">Damage model naming rules</a>.</p>
 
 </article>
           </div>

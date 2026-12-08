@@ -82,10 +82,11 @@
 <link rel="stylesheet" href="../../tools/tutorials.css">
 <h1 id="project-download-reference">Project download reference</h1>
 <p><a href="../../mod/project-download-links.html">中文</a> | <strong>English</strong></p>
+<p>Prerequisites: none. The clone route needs <a href="install-git.html">Git</a> first.</p>
 <h2 id="1-get-the-release-package">1. Get the release package</h2>
 <ol>
-<li>Open the <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">Panzer War Mod SDK releases</a>, expand <strong>Assets</strong>, and download <code>Panzer-War-Mod-SDK-sdk-*.zip</code> (public release <code>sdk-2026.12.07.1</code> is about 600 MB).</li>
-<li>The same release's Assets include <code>SHA256SUMS.txt</code> and <code>release.json</code>; download both. <code>release.json</code> records that release's Unity information in a field named <code>sdk.unity</code>; the editor version string <code>m_EditorVersion</code> is not in <code>release.json</code> but in <code>UnityProject/ProjectSettings/ProjectVersion.txt</code> after extraction.</li>
+<li>Open the <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">Panzer War Mod SDK releases</a>, expand <strong>Assets</strong>, and download the latest <code>Panzer-War-Mod-SDK-sdk-*.zip</code>. The current public release is <code>sdk-2026.12.07.1</code>, about 600 MB. A release tag is pushed only after the client repository's <code>Publish mod SDK project</code> workflow has built the vehicle template, the map template and the Bf 109 F-2 sample with Unity 2022, checked the <code>.modpack</code> archives and then tagged the commit through <code>Tools/public_sdk.py</code>; the tag message is <code>Validated user mod SDK &lt;release name&gt;</code>.</li>
+<li>The same release's Assets include <code>SHA256SUMS.txt</code> and <code>release.json</code>; download both. <code>release.json</code> holds <code>tag</code>, <code>commit</code>, <code>sdk</code>, and <code>files</code>, where <code>sdk.unity</code> is that release's Unity version; the editor version string <code>m_EditorVersion</code> is not in <code>release.json</code> but in <code>UnityProject/ProjectSettings/ProjectVersion.txt</code> after extraction. If the release name or hash differs from the file names used on this page, use the names GitHub actually lists.</li>
 <li>Do not use the auto-generated <strong>Source code (zip)</strong> / <strong>Source code (tar.gz)</strong> archives; they may contain only Git LFS pointers. Follow <a href="get-started.html">project setup</a> to extract and open the project, or create a project through <a href="mod-env-setup-hub.html">GameHub</a> if it offers <strong>Create Project</strong>.</li>
 </ol>
 <h2 id="2-verify-the-download-on-windows">2. Verify the download on Windows</h2>
@@ -99,6 +100,7 @@
 <p>On Linux:</p>
 <pre><code class="lang-shell">sha256sum Panzer-War-Mod-SDK-sdk-2026.12.07.1.zip
 </code></pre>
+<p>Each line of <code>SHA256SUMS.txt</code> is a lowercase hexadecimal hash, two spaces, and the ZIP file name. Replace the file name in these commands with the release you downloaded; the same applies to the rest of this page.</p>
 <h2 id="3-release-zip-versus-git-and-lfs">3. Release ZIP versus Git and LFS</h2>
 <p><strong>Use the release ZIP (recommended):</strong> extract the whole archive, keep <code>UnityProject</code> next to <code>Packages</code>, and open <code>UnityProject</code> in Unity. The release bundles the real DLLs and local dependencies, so no Git or LFS install and no <code>git lfs pull</code> is needed.</p>
 <p><strong>Use a Git clone:</strong> for readers who want to track repository updates or history. Install Git LFS and finish the pull before opening the project:</p>
@@ -109,6 +111,7 @@ git lfs pull
 </code></pre>
 <p>If LFS has not finished, or you downloaded a source archive, binary files become pointer files. If a DLL opens as a few lines of text whose first line is <code>version https://git-lfs.github.com/spec/v1</code>, it is an LFS pointer rather than a real binary: for a Git checkout run <code>git lfs pull</code> again, and for a ZIP download use the named release ZIP instead of <strong>Source code</strong>. Pointer files cause Unity plugin-loading or DLL errors.</p>
 <p>The SDK is the public modding package. Official vehicles, maps and other assets live in the separate private Panzer-War-Mods repository, and the game itself is built from Panzer-War-Client. Use the SDK unless you are changing official assets or client code.</p>
+<p>Next: <a href="unity-engine-requirements.html">Unity Editor version requirements</a>.</p>
 
 </article>
           </div>

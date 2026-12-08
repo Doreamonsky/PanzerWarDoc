@@ -208,10 +208,11 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: a vehicle with a configured gun, see <a href="tank-fire-settings.html">Tank gun setup, firing and reloading</a>.</p>
 <ol>
-<li>Create a <strong>UserSightData</strong> asset in Unity. Set its display name and mil convention.</li>
-<li>In <strong>Ballistics</strong>, add a group. In <code>crosshairDistances</code>, enter <code>range</code> in meters, <code>number</code> for the label, and <code>notchSize</code> to adjust the mark's length. The horizontal scale uses mils in <code>crosshairHorRanges</code>.</li>
-<li>For a custom reticle, turn off the appropriate horizontal and vertical center lines, then add your own lines.</li>
+<li>Create a <strong>UserSightData</strong> asset from <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Base - 载具配置 &gt; Sight - 瞄具</code>. Set its <strong>Display Name</strong> (<code>displayName</code>) and pick <code>USSR</code> (1/6000), <code>NATO</code> (1/6400) or <code>REAL</code> (1/6283) for <strong>Thousandth</strong> (<code>thousandth</code>); that convention sets the horizontal mil conversion. The editor fills <code>guid</code> when the asset is created, and packing uses it to name the file.</li>
+<li>Add a group under <strong>Ballistic</strong> (<code>ballistics</code>). In <code>crosshairDistances</code>, <code>range</code> is the distance in meters, <code>number</code> is the label printed beside the mark (0 draws no label), and <code>notchSize</code> is the horizontal arm length as a fraction of screen width, negative to the left and positive to the right. In <code>crosshairHorRanges</code>, <code>range</code> is in mils and is converted to a horizontal screen position with the thousandth convention, while <code>notchSize</code> in that group is half the mark's height as a fraction of screen height. Ballistics read live velocity and gravity by default; <code>defaultVelocity</code> (1430 m/s) and <code>defaultGravity</code> (9.8 m/s²) are used only after <code>dynamicVelocity</code> or <code>dynamicGravity</code> is cleared.</li>
+<li>For a custom reticle, turn off <strong>Draw Central Line Horz</strong> (<code>drawCentralLineHorz</code>) and <strong>Draw Central Line Vert</strong> (<code>drawCentralLineVert</code>), then add your own lines under <strong>Lines</strong> (<code>lines</code>): with <code>isRelativeSize</code> enabled <code>points</code> are 0–1 screen fractions, otherwise they are pixel offsets from the screen centre, and <code>thickness</code> is the line width.</li>
 </ol>
 <p><img src="../../mod/imgs/sight-mod-ballistics.en.png" alt="Range, label, and length for a ballistic mark"></p>
 <details class="tutorial-mcp">
@@ -296,8 +297,8 @@
 </code></pre>
 </details>
 <ol start="4">
-<li>Add <strong>UserSightData</strong> to the build pipeline. To make it the vehicle's default sight, assign it to <code>TankFireParameter.customSightData</code>. If the vehicle uses shared firing data, set it in that asset.</li>
-<li>Build and install the mod, then check the sight in game. The game checks the player's override for the vehicle, the vehicle's own sight, and the global default in that order.</li>
+<li>Add <strong>UserSightData</strong> to the build pipeline: a build only collects the assets in the pipeline's <code>linkedObjects</code> and their dependencies. Only a sight listed in <code>linkedObjects</code> is built by <code>ModResourceCollectors</code> as its own <code>&lt;guid&gt;.usersight</code>; one that gun parameters merely reference ships inside the referencing asset's bundle; an asset that nothing references does not ship. To make it the vehicle's default sight, assign it to <code>TankFireParameter.customSightData</code> (<strong>Custom Sight Data</strong>). If the vehicle uses shared firing data, set it in that asset.</li>
+<li>Build and install the mod, then check the sight in game. The game checks the player's override for the vehicle, the vehicle's own sight (matched by name in the loaded list first, then used as the direct reference), and the global default in that order.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -461,6 +462,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="zoom-ratio-config.html">Configure Vehicle Zoom Ratios</a>.</p>
 
 </article>
           </div>

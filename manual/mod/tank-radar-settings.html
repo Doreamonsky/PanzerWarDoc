@@ -123,10 +123,11 @@
 }
 </code></pre>
 </details>
-<p>本指南面向已经做出<a href="vehicle-basics.html">基础坦克</a>的玩家，说明如何在载具文本数据中打开防空雷达、调整扫描参数，并在游戏中检查探测与锁定表现。</p>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的 <strong>VehicleTextData</strong> 与炮塔。</p>
+<p>本篇说明如何在载具文本数据中打开防空雷达、调整扫描参数，并在游戏中检查探测与锁定表现。</p>
 <h2 id="1-打开雷达">1. 打开雷达</h2>
 <p>选中坦克已分配的 <strong>VehicleTextData</strong>，依次展开 <strong>杂项</strong> / <strong>Misc</strong> 与 <strong>防空雷达</strong> / <strong>AA Radar</strong>，再展开 <strong>防空雷达数据</strong> / <strong>AA Radar Data</strong>（<code>groundAARadarData</code>），开启 <strong>是否有雷达</strong> / <strong>Has Radar</strong>（<code>hasRadar</code>）。该字段默认为 false。</p>
-<p>地面扫描由载具从这份数据加载，瞄准坐标系取自炮塔变换，找不到时退回到车体。若需要独立的装饰旋转天线，可在 <strong>Universal</strong> 挂点添加 <code>VehicleRadarAttachment</code>，它会按 <code>rotateSpeed</code>（度每秒）沿本地轴旋转 <code>radarTransform</code>。这具天线与功能雷达彼此独立。地面雷达开关与飞机雷达以及 Lua 显示集成也各自独立。</p>
+<p>地面扫描由载具从这份数据加载，瞄准坐标系取自炮塔变换，找不到时退回到车体。若需要独立的装饰旋转天线，可在 <strong>Universal</strong> 挂点添加 <code>VehicleRadarAttachment</code>，它会按 <code>axis</code>（「旋转轴」，默认向上）与 <code>rotateSpeed</code>（「旋转速度」，默认 30，度每秒）旋转 <code>radarTransform</code>，且只在车体可见时转动。这具天线与功能雷达彼此独立。地面雷达开关与飞机雷达以及 Lua 显示集成也各自独立。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -166,12 +167,12 @@
 <tr>
 <td><code>maxDetectionRange</code></td>
 <td>米，默认 15000</td>
-<td>以 5 m² 雷达截面积为参考的探测距离</td>
+<td>以 5 m² 雷达截面积为参考的探测距离，实际探测距离按 <code>(RCS / 5 m²)^(1/4)</code> 缩放</td>
 </tr>
 <tr>
 <td><code>searchAzimuthHalfAngle</code></td>
 <td>度，默认 45</td>
-<td>方位搜索半角</td>
+<td>方位搜索半角，天线扫掠到达该边界后反向</td>
 </tr>
 <tr>
 <td><code>searchElevationHalfAngle</code></td>
@@ -181,7 +182,7 @@
 <tr>
 <td><code>scanRate</code></td>
 <td>度每秒，默认 60</td>
-<td>定向模式的扫描速率</td>
+<td>扇区扫描时的天线扫掠速度</td>
 </tr>
 <tr>
 <td><code>isFullRotation</code></td>
@@ -196,12 +197,12 @@
 <tr>
 <td><code>minElevationAngle</code></td>
 <td>度，默认 2</td>
-<td>最低仰角</td>
+<td>低于此仰角的目标被当作地杂波过滤</td>
 </tr>
 <tr>
 <td><code>detectGroundTargets</code></td>
 <td>默认 false</td>
-<td>绕过仰角杂波抑制，仍受覆盖与距离限制</td>
+<td>绕过仰角杂波过滤，仍受覆盖与距离限制</td>
 </tr>
 <tr>
 <td><code>displayRanges</code></td>
@@ -221,7 +222,7 @@
 <tr>
 <td><code>pdMinDetectableSpeed</code></td>
 <td>米每秒，默认 30</td>
-<td>径向速度门限</td>
+<td>PD 陷波门限：径向速度低于该值的飞机被过滤</td>
 </tr>
 <tr>
 <td><code>twsMaxTracks</code></td>
@@ -245,7 +246,7 @@
 </tr>
 </tbody>
 </table>
-<p>Patriot 资源中 <code>maxDetectionRange</code> 显示为 16000，可将其视为示例数值，其余字段请以该资源自身配置为准。需要红外搜索时启用 <code>hasIRST</code>，其 <code>irstDetectionRange</code> 默认 10,000 m。还可以设置箔条数量、持续时间和投放间隔，以及抗干扰（ECCM）、敌我识别（IFF）和目标类型识别（NCTR）。</p>
+<p>Patriot 资源中 <code>maxDetectionRange</code> 显示为 16000，可将其视为示例数值，其余字段请以该资源自身配置为准。需要红外搜索时启用 <code>hasIRST</code>，其 <code>irstDetectionRange</code> 默认 10,000 m。还可以设置箔条数量、持续时间和投放间隔（<code>chaffCount</code> 默认 0，<code>chaffDuration</code> 默认 8 秒，<code>chaffDeployCooldown</code> 默认 0.5 秒），以及抗干扰（<code>eccm</code>，默认 0.3，单团箔条抢走波门的概率是 <code>箔条 RCS / (箔条 RCS + 目标 RCS) × (1 - eccm)</code>，1 表示不受干扰）、敌我识别（<code>hasIFF</code>，默认 true，友方目标会标记显示）和目标类型识别（<code>hasNCTR</code>，默认 false）。</p>
 <p>天线视觉转速与 <code>scanRate</code> 相互独立，因为前者只是装饰旋转的表现速度，后者决定功能雷达每次扫描覆盖扇区的快慢。</p>
 <p><img src="imgs/tank-radar-settings-radar-fields.zh-CN.png" alt="地面防空雷达的启用、距离与搜索半角"></p>
 <details class="tutorial-mcp">
@@ -365,6 +366,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="vehicle-playground.html">在载具测试场调试</a>。</p>
 
 </article>
           </div>

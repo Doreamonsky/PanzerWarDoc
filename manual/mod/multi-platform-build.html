@@ -207,13 +207,8 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>、<a href="unity-engine-requirements.html">Unity 版本和目标平台模块</a>。工程需已加入 GameHub（未加入时在 GameHub 中点 <strong>Add Path</strong> 指向该 Unity 工程），本地 <code>file:</code> 依赖（相邻 <code>UnityProject</code> / <code>Packages</code> 布局）可用，SDK 依赖与本平台构建保持一致。</p>
 <p>为每个目标平台分别构建 <code>.modpack</code>。游戏需要与运行平台匹配的 AssetBundle。</p>
-<h2 id="前提">前提</h2>
-<ul>
-<li>安装匹配的 <a href="unity-engine-requirements.html">Unity 版本和目标平台模块</a>。</li>
-<li>项目已加入 GameHub。若未加入，在 GameHub 中点 <strong>Add Path</strong> 指向该 Unity 工程。</li>
-<li>本地 <code>file:</code> 依赖（相邻 <code>UnityProject</code> / <code>Packages</code> 布局）可用，SDK 依赖与本平台构建保持一致。</li>
-</ul>
 <h2 id="创建软链接工程">创建软链接工程</h2>
 <ol>
 <li>在 GameHub 中选择要打包的目标平台。</li>
@@ -241,11 +236,10 @@
 </details>
 <h2 id="每个平台分别构建与校验">每个平台分别构建与校验</h2>
 <ol>
-<li>对该平台执行 BuildPipeline 的 <strong>Build Linked Objects to AssetBundle</strong>。</li>
-<li>再对关联 ModPackage 执行 <strong>Package Mod Now</strong>。</li>
-<li>保留生成的 <code>.modpack</code> 和同名 <code>.modpack.json</code>。核对包内平台、Unity 版本、资源清单与元数据，在对应平台的游戏中测试。</li>
+<li>打开该平台的工程，按<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>的步骤构建资源并打包：先 <strong>编译相关资源</strong>，再 <strong>Package Mod Now</strong>。</li>
+<li>保留生成的 <code>.modpack</code>（本地打包不会生成 <code>.modpack.json</code>）。核对包内平台、Unity 版本、资源清单与元数据，在对应平台的游戏中测试。</li>
 </ol>
-<p>资源改动或平台切换后，重新执行前两个打包步骤。下方回放验证 Windows 教学包，Android 和 iOS 包需在对应环境另行验证。</p>
+<p>资源改动或平台切换后，重新执行本节第 1 步。下方回放验证 Windows 教学包，Android 和 iOS 包需在对应环境另行验证。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <p>本机 MCP 使用 Windows 教学包，回放会校验归档、清单和 sidecar。</p>
@@ -382,6 +376,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="upload-to-modhub.html">上传模组</a>。</p>
 
 </article>
           </div>

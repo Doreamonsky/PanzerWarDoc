@@ -111,6 +111,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的模型预制体。</p>
 <p>本教程用独立的 <code>Tutorial_Hatch.prefab</code> 说明舱口标记、活动部件和双面网格配置。示例提供教学节点和网格，不包含完整载具；字段名保持源代码拼写。</p>
 <h2 id="1-添加并注册组件">1. 添加并注册组件</h2>
 <ul>
@@ -181,7 +182,7 @@
 <li><code>leftHandSlotTransform</code>、<code>rightHandSlotTransform</code> 是手部放置标记，不是运动的铰链或枢轴。</li>
 <li>运动枢轴来自各 <code>activeParts</code> 条目的 <code>activePartTransform</code>：把独立的运动枢轴赋予 <code>activePartTransform</code>，初始 local rotation 保持单位旋转。</li>
 </ul>
-<p>预期检查：舱口中心位于开口处，手部标记未被当作铰链，枢轴初始旋转为单位值。</p>
+<p>预期检查：舱口中心位于开口处，手部标记未被当作铰链，枢轴初始旋转为单位值。保持 <code>VehicleAttachmentMonoComponent</code> 的 Inspector 打开时，场景视图会在 <code>hatchTransform</code>（「舱盖」）处按 <code>hatchRadius</code>（「舱盖半径」）绘制绿色圆盘，在左手和右手标记处分别绘制蓝、红小方块并标注 <code>Left Hatch Slot</code>、<code>Right Hatch Slot</code>，并为每个 <code>activeParts</code> 条目绘制轴线与 <code>ActivePart: &lt;名称&gt;</code> 标签。</p>
 <p><img src="imgs/vehicle-hatches-pivots.zh-CN.png" alt="真实 Inspector 中带编号高亮的配置字段"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -230,7 +231,7 @@
 <li><code>isSemiOpen=false</code> 时显示 <code>activeParts</code>。</li>
 <li>每个条目：<code>axis=(1,0,0)</code>、<code>activeAngle=90</code>、<code>closeAngle=0</code>、<code>moveSpeed=120</code>。</li>
 <li>运行时按 <code>localRotation=Quaternion.AngleAxis(angle,axis)</code> 设置，直接覆盖原 local rotation，不叠加增量。</li>
-<li><code>isSemiOpen</code> 会隐藏活动字段，并参与运行时的开舱或半开状态判定。需要控制旋转时应检查相应的 <code>activeParts</code>。</li>
+<li><code>isSemiOpen</code> 会隐藏活动字段，并参与运行时的开舱或半开状态判定。需要控制旋转时应检查相应的 <code>activeParts</code>。舱盖激活时使用 <code>activeAngle</code>（「激活角度」），停用时使用 <code>closeAngle</code>（「关闭角度」）写入枢轴。</li>
 </ul>
 <p>双扇舱盖可为左右盖分别建 <code>Hatch_L</code>、<code>Hatch_R</code> 枢轴。旧示例两项都用局部 Z 轴 <code>(0,0,1)</code>，打开角分别为 <code>+160°</code>、<code>−160°</code>，关闭角为 <code>0°</code>，速度为 <code>120°/s</code>。根据自身模型的局部轴核对打开方向。</p>
 <p>预期检查：枢轴初始旋转为单位值，旋转结果不依赖原始朝向。</p>
@@ -320,7 +321,7 @@
 </code></pre>
 </details>
 <h2 id="5-按需烘焙双面网格">5. 按需烘焙双面网格</h2>
-<p>打开舱盖后如果需要显示网格背面，将相应 <code>MeshFilter</code> 填入 <code>doubleSidedMeshFilters</code>。在同一物体的 <strong>VehicleAttachmentMonoComponent</strong> 面板点 <strong>Bake Double-Side Mesh / 烘培双面模型</strong>，选择 Assets 内的输出目录。<code>doubleSidedMeshes</code> 会自动填入生成结果。只为必要的活动区域生成背面，避免整个载具的三角形数量翻倍。</p>
+<p>打开舱盖后如果需要显示网格背面，将相应 <code>MeshFilter</code> 填入 <code>doubleSidedMeshFilters</code>（「双面渲染」）。在同一物体的 <strong>VehicleAttachmentMonoComponent</strong> 面板点 <strong>烘培双面模型</strong>，选择 Assets 内的输出目录；对话框默认从 prefab 所在目录开始，并拒绝 Assets 之外的目录。<code>doubleSidedMeshes</code> 会自动填入生成结果。只为必要的活动区域生成背面，避免整个载具的三角形数量翻倍。运行时舱盖打开或运动时，这些条目会切换到 <code>doubleSidedMeshes</code>，关闭后恢复原网格。</p>
 <p>配方使用独立复制的方片网格演示输入和输出引用，通过同一个烘焙实现直接指定目录，跳过交互式文件夹对话框。重复烘焙会更新已有生成网格并保留 GUID；源模型临时开启的 Read/Write 会在结束后恢复。此步骤验证网格数据与引用，没有验证最终渲染效果。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -418,6 +419,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="vehicle-light-component.html">VehicleLightAttachment 使用说明</a>。</p>
 
 </article>
           </div>

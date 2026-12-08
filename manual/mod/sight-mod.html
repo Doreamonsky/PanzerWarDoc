@@ -208,10 +208,11 @@
 }
 </code></pre>
 </details>
+<p>前置：一辆已配置火炮的载具，见<a href="tank-fire-settings.html">坦克火炮、开火与装填</a>。</p>
 <ol>
-<li>在 Unity 的 Create 菜单创建 <strong>UserSightData</strong>，填写显示名并选择密位制。</li>
-<li>在 <strong>Ballistics</strong> 添加一组弹道。在 <code>crosshairDistances</code> 中为每条刻线填写 <code>range</code>（米）、<code>number</code>（旁边的数字）和 <code>notchSize</code>（线长调整值）。横向尺度 <code>crosshairHorRanges</code> 使用 mil。</li>
-<li>需要自定义准星时，关闭对应的水平与垂直中心线，再添加自己的线条。</li>
+<li>在 Project 选择 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Base - 载具配置 &gt; Sight - 瞄具</code> 创建 <strong>UserSightData</strong>。填写 <strong>显示名称</strong>（<code>displayName</code>），在 <strong>密位比例类型</strong>（<code>thousandth</code>）选 <code>USSR</code>（1/6000）、<code>NATO</code>（1/6400）或 <code>REAL</code>（1/6283）；这个比例决定横向密位刻度换算。创建资产时编辑器会自动填入 <code>guid</code>，打包用它命名文件。</li>
+<li>在 <strong>弹道下坠</strong>（<code>ballistics</code>）添加一组。<code>crosshairDistances</code> 里每条刻线的 <code>range</code> 是以米为单位的距离，<code>number</code> 是刻线旁显示的数字（填 0 不绘制），<code>notchSize</code> 是横臂长度，按屏幕宽度比例填写，负值向左、正值向右。<code>crosshairHorRanges</code> 的 <code>range</code> 以密位为单位，按密位比例类型换算成屏幕横向位置；同一组的 <code>notchSize</code> 是竖直刻线的一半高度，按屏幕高度比例填写。弹道默认读取实时弹速与重力，取消 <code>dynamicVelocity</code>、<code>dynamicGravity</code> 后才用 <code>defaultVelocity</code>（默认 1430 m/s）、<code>defaultGravity</code>（默认 9.8 m/s²）。</li>
+<li>需要自定义准星时，关闭 <strong>绘制中央水平线</strong>（<code>drawCentralLineHorz</code>）与 <strong>绘制中央垂直线</strong>（<code>drawCentralLineVert</code>），再到 <strong>绘制线</strong>（<code>lines</code>）添加自己的线条：勾选 <code>isRelativeSize</code> 时 <code>points</code> 是 0–1 的屏幕比例，否则是从画面中心起的像素偏移，<code>thickness</code> 是线宽。</li>
 </ol>
 <p><img src="imgs/sight-mod-ballistics.zh-CN.png" alt="弹道刻线的距离、数字与长度"></p>
 <details class="tutorial-mcp">
@@ -296,8 +297,8 @@
 </code></pre>
 </details>
 <ol start="4">
-<li>把 <strong>UserSightData</strong> 加入构建管线。要作为载具默认瞄具，将同一资源赋给 <code>TankFireParameter.customSightData</code>。使用共享开火数据的载具在共享数据中设置。</li>
-<li>构建和安装后进游戏检查。游戏依次查找玩家为该载具设置的覆盖、载具自带的瞄具和全局默认瞄具。</li>
+<li>把 <strong>UserSightData</strong> 加入构建管线：打包只收构建管线 <code>linkedObjects</code> 里的资源及其依赖。只有列在 <code>linkedObjects</code> 里的瞄具才会由 <code>ModResourceCollectors</code> 单独打成 <code>&lt;guid&gt;.usersight</code>；只被火炮参数引用时，它随引用方的资源包进包；工程里没有任何引用指向它时不会进包。要作为载具默认瞄具，将同一资源赋给 <code>TankFireParameter.customSightData</code>（<strong>覆盖默认瞄具</strong>）。使用共享开火数据的载具在共享数据中设置。</li>
+<li>构建和安装后进游戏检查。游戏依次查找玩家为该载具设置的覆盖、载具自带的瞄具（先按名称在已加载列表里找，再直接用引用）和全局默认瞄具。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -461,6 +462,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="zoom-ratio-config.html">配置载具缩放倍率</a>。</p>
 
 </article>
           </div>

@@ -112,11 +112,12 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the hull and model prefab from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>Current vehicles use the wheeled mode of <strong>TrackController</strong>. The old guide used <code>NPhysicCarController</code>, <code>Rigidbody</code>, <code>CenterOfMass</code>, and <code>NPhysic</code> on the hull root, with <code>WheelController</code> and a friction preset on each wheel. These names help identify an older setup during migration. The current mode and wheel settings use <code>PTCParameter</code> and the collider templates below.</p>
 <h2 id="1-prepare-the-hull-and-wheel-nodes">1. Prepare the hull and wheel nodes</h2>
 <ol>
-<li>Start from the <a href="vehicle-basics.html">vehicle setup guide</a>. Under the visual model root, create <code>Wheels</code> with <code>FrontLeft</code>, <code>FrontRight</code>, <code>RearLeft</code>, and <code>RearRight</code> as its children. Check the wheel origins from the side and front and make sure they are centered on their axles. In the cooked prefab, the builder creates <code>VehicleDynamics</code> as a sibling of <code>Wheels</code>.</li>
-<li>The builder uses an existing <strong>Rigidbody</strong> on the model root or creates one from the vehicle parameters. To adjust the center of gravity, open <strong>VehicleData → Edit</strong>, move the orange <strong>Center Of Gravity</strong> node, and press <strong>K</strong> in Scene view to save it.</li>
+<li>Start from the <a href="vehicle-basics.html">vehicle setup guide</a>. Under the visual model root, create <code>Wheels</code> with <code>FrontLeft</code>, <code>FrontRight</code>, <code>RearLeft</code>, and <code>RearRight</code> as its children. Check the wheel origins from the side and front and make sure they are centered on their axles. In the cooked prefab, the builder creates <code>VehicleDynamics</code> as a sibling of <code>Wheels</code>. The packer still searches the root for <code>RightWheel</code>, <code>LeftWheel</code>, <code>RightUpperWheel</code>, <code>LeftUpperWheel</code>, <code>LeftTrack</code>, and <code>RightTrack</code>; a wheeled vehicle does not use them, but keep them as empty groups. If one is missing, packing stops with <code>Can not find RightWheel</code>.</li>
+<li>The builder uses an existing <strong>Rigidbody</strong> on the model root or creates one from the vehicle parameters. To adjust the center of gravity, open <strong>VehicleData → Edit</strong>, move the orange <code>CenterOfGravity</code> node, and press <strong>K</strong> in Scene view to save it.</li>
 </ol>
 <p>The picture shows the finished Mobility configuration. <code>TankWheelCollider</code> supplies the tire collider parameters and <code>isWheelVehicle</code> enables wheeled mode.</p>
 <p><img src="../../mod/imgs/physics-wheels-root.en.png" alt="Wheel mode and collider template on the Mobility tab with numbered highlights"></p>
@@ -172,8 +173,8 @@
 </code></pre>
 </details>
 <h2 id="2-group-wheels-by-drive-and-steering">2. Group wheels by drive and steering</h2>
-<p>Open the Mobility tab of <strong>VehicleTextData</strong> and expand <code>PTCParameter</code>. Assign a template prefab with a Unity <code>WheelCollider</code> to <code>TankWheelCollider</code>. The runtime wheels copy its radius, suspension and friction settings. A group can override this with <code>steerData.wheelCollider</code>. An empty group template falls back to the main template.</p>
-<p>Add two entries to <code>steerableWheels</code>. All <code>wheels</code> paths are resolved relative to the parent of <code>VehicleDynamics</code>.</p>
+<p>Open the Mobility tab of <strong>VehicleTextData</strong> and expand <strong>Track Params</strong> (<code>PTCParameter</code>). Drag a template prefab that carries a Unity <code>WheelCollider</code> component into <strong>Wheel Collider</strong> (<code>TankWheelCollider</code>). The template's <code>mass</code>, <code>center</code>, <code>radius</code>, <code>suspensionDistance</code>, <code>suspensionSpring</code>, <code>forwardFriction</code>, <code>sidewaysFriction</code>, and <code>forceAppPointDistance</code> are copied field by field to the runtime wheels. A group can override this with its own <strong>Wheel Collider</strong> (<code>steerData.wheelCollider</code>). An empty group template falls back to the main template.</p>
+<p>Click + on <strong>Steerable Wheels</strong> (<code>steerableWheels</code>) and add two entries. Fill each entry's <strong>Wheel Path</strong> (<code>wheels</code>) and the <strong>Is Motor</strong> (<code>isMotor</code>), <strong>Is Steerable</strong> (<code>isSteerable</code>), and <strong>Max Steer Angle</strong> (<code>maxSteerAngle</code>) fields under <strong>Steer Data</strong> (<code>steerData</code>). All <code>wheels</code> paths are resolved relative to the parent of <code>VehicleDynamics</code>.</p>
 <table>
 <thead>
 <tr>
@@ -201,6 +202,7 @@
 </tr>
 </tbody>
 </table>
+<p>Keep <code>LeftWheel</code> and <code>RightWheel</code> empty: their children are handled as tracked road wheels and always receive drive torque, so a wheeled vehicle would get a second set of driven wheels.</p>
 <p><img src="../../mod/imgs/physics-wheels-wheels.en.png" alt="Front wheel paths, drive, steering and maximum steering angle with numbered highlights"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -242,7 +244,7 @@
 </code></pre>
 </details>
 <h2 id="3-enable-wheeled-mode">3. Enable wheeled mode</h2>
-<p>Enable <code>isWheelVehicle</code> in the same Mobility tab. This example uses no track data, so <code>TrackData</code> stays empty. Keep Stationary Base off so the ordinary ground vehicle uses TrackController.</p>
+<p>Enable <strong>Is Wheel Vehicle</strong> (<code>isWheelVehicle</code>) in the same Mobility tab. This example uses no track data, so <strong>Track Data</strong> (<code>TrackData</code>) stays empty. Keep Stationary Base off so the ordinary ground vehicle uses TrackController.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -270,7 +272,7 @@
 </code></pre>
 </details>
 <h2 id="4-save-and-check">4. Save and check</h2>
-<p>Save the hull and configuration, then pack again. Check that each configured path points to one axle node. Drive on flat ground in the <a href="vehicle-playground.html">Vehicle Playground</a> to check tire contact, front-wheel steering, and rear-wheel alignment, then try a slope. Check model axes and steering groups if a wheel faces the wrong way. Check the group's actual collider template if the tires lose grip unexpectedly.</p>
+<p>Save the hull and configuration, then pack again. Check that each configured path points to one axle node. The runtime resolves each path in turn, skips one that does not exist without an error, and simply builds fewer wheels; when the count is wrong, recheck node names and casing. If a test drive throws a null reference, the template slot is empty or the template prefab has no <code>WheelCollider</code>. Drive on flat ground in the <a href="vehicle-playground.html">Vehicle Playground</a> to check tire contact, front-wheel steering, and rear-wheel alignment, then try a slope. Check model axes and steering groups if a wheel faces the wrong way. Check the group's actual collider template if the tires lose grip unexpectedly.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -349,6 +351,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-engine-rpm.html">Tracked tank engine, gears and RPM</a>.</p>
 
 </article>
           </div>

@@ -96,9 +96,10 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="project-download-links.html">the download reference</a>.</p>
 <h2 id="1-check-your-projects-version">1. Check your project's version</h2>
 <ol>
-<li>Identify the project you are opening first, then read its version declaration. After extracting the public SDK, read <code>m_EditorVersion</code> in <code>UnityProject/ProjectSettings/ProjectVersion.txt</code>. <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/tag/sdk-2026.11.04.1">GitHub release <code>sdk-2026.11.04.1</code></a> declares <a href="https://unity.com/releases/editor/whats-new/2022.3.62f1">Unity 2022.3.62f1</a>; that release also ships <code>release.json</code> and <code>SHA256SUMS.txt</code> for checking the download.</li>
+<li>Identify the project you are opening first, then read its version declaration. After extracting the public SDK, read <code>m_EditorVersion</code> in <code>UnityProject/ProjectSettings/ProjectVersion.txt</code>. The current public release declares <a href="https://unity.com/releases/editor/whats-new/2022.3.62f1">Unity 2022.3.62f1</a>; its <code>m_EditorVersionWithRevision</code> is <code>2022.3.62f1 (4af31df58517)</code>, and <code>sdk.unity</code> in <code>release.json</code> carries the same value. The release name, its size and the checksum files are on the <a href="project-download-links.html">download reference</a>.</li>
 <li>For later releases, GameHub output, or a migrated project, always use the value in that project's <code>ProjectVersion.txt</code> instead of a version quoted in older guides.</li>
 <li>The DE, Free, and FreeCN client source projects use <a href="https://unity.com/releases/editor/whats-new/2022.3.62f2">Unity 2022.3.62f2</a>. The client's <code>f2</code> and the SDK's <code>f1</code> are separate declarations for separate projects; do not mix them.</li>
 </ol>
@@ -150,6 +151,7 @@
 <li>Verify the installed version and modules in <strong>Installs</strong>, then <a href="get-started.html">open the SDK project</a>.</li>
 </ol>
 <p>The MCP replay checks the public SDK's declared version along with the open client project's declaration and running Editor version.</p>
+<p>Next: <a href="get-started.html">set up the project</a>.</p>
 
 </article>
           </div>

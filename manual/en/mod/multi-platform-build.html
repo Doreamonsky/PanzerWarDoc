@@ -207,13 +207,8 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>, <a href="unity-engine-requirements.html">Unity version and platform modules</a>. The project is registered in GameHub (otherwise click <strong>Add Path</strong> in GameHub and point it at that Unity project), local <code>file:</code> dependencies (adjacent <code>UnityProject</code> / <code>Packages</code> layout) resolve correctly, and the SDK dependency matches the build for this platform.</p>
 <p>Build a separate <code>.modpack</code> for each target. The game requires AssetBundles built for the platform it runs on.</p>
-<h2 id="prerequisites">Prerequisites</h2>
-<ul>
-<li>Install the matching <a href="unity-engine-requirements.html">Unity version and platform modules</a>.</li>
-<li>The project is registered in GameHub. If it is not, click <strong>Add Path</strong> in GameHub and point it at that Unity project.</li>
-<li>Local <code>file:</code> dependencies (adjacent <code>UnityProject</code> / <code>Packages</code> layout) resolve correctly, and the SDK dependency matches the build for this platform.</li>
-</ul>
 <h2 id="create-the-soft-linked-project">Create the soft-linked project</h2>
 <ol>
 <li>In GameHub, select the target platform you want to build for.</li>
@@ -241,11 +236,10 @@
 </details>
 <h2 id="build-and-validate-each-platform-separately">Build and validate each platform separately</h2>
 <ol>
-<li>For that platform, run <strong>Build Linked Objects to AssetBundle</strong> on the BuildPipeline.</li>
-<li>Then run <strong>Package Mod Now</strong> on the associated ModPackage.</li>
-<li>Keep the generated <code>.modpack</code> and its <code>.modpack.json</code> sidecar. Check the platform, Unity version, resource manifest and metadata, then test it in the game on that platform.</li>
+<li>Open the project for that platform and build and package as described in <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>: <strong>Build Linked Objects to AssetBundle</strong>, then <strong>Package Mod Now</strong>.</li>
+<li>Keep the generated <code>.modpack</code> (local packaging writes no <code>.modpack.json</code>). Check the platform, Unity version, resource manifest and metadata, then test it in the game on that platform.</li>
 </ol>
-<p>After changing resources or switching platforms, repeat the first two build steps. The replay below verifies a Windows teaching package. Check Android and iOS builds on their corresponding platforms.</p>
+<p>After changing resources or switching platforms, repeat step 1 of this section. The replay below verifies a Windows teaching package. Check Android and iOS builds on their corresponding platforms.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <p>Local MCP builds a Windows teaching package and checks its archive, manifest and sidecar.</p>
@@ -382,6 +376,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="upload-to-modhub.html">upload a Mod</a>.</p>
 
 </article>
           </div>

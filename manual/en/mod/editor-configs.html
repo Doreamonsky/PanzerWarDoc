@@ -85,6 +85,7 @@
 <p>Run this command at the repository root to replay the examples through the local Unity MCP.</p>
 <pre><code class="lang-sh">python Docs/Manual/manual/tools/tutorials.py run editor-configs
 </code></pre>
+<p>Prerequisites: the <strong>VehicleHitBox</strong> created as described in <a href="hitbox-naming-conventions.html">Damage model naming rules</a>.</p>
 <p>The module preset list in the damage model editor comes from two built-in folders and one local configuration array. Lay out the models and register your root folder in the order below to pick your own internal modules from the editor.</p>
 <h2 id="1-create-the-module-folders">1. Create the module folders</h2>
 <p>Create a root folder and module type subfolders in the SDK project, then put the models directly in the subfolders:</p>
@@ -95,76 +96,7 @@
     CrewA.fbx
 </code></pre>
 <p>The current scanner reads only direct <code>*.fbx</code> and <code>*.prefab</code> files under <code>&lt;root&gt;/&lt;type&gt;</code> and does not recurse into subfolders. A type folder name must be the <code>EInternalModuleType</code> member name, case-sensitive, such as <code>Engine</code>, <code>Crew</code>, <code>AmmoShell</code>, <code>Breech</code>, or <code>Transmission</code>. It is not the displayed caption or a string like <code>E 引擎 (Engine)</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Folder name</th>
-<th>Module</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Transmission</code></td>
-<td>Transmission</td>
-</tr>
-<tr>
-<td><code>Engine</code></td>
-<td>Engine</td>
-</tr>
-<tr>
-<td><code>HeatSink</code></td>
-<td>Heat sink</td>
-</tr>
-<tr>
-<td><code>OilTank</code></td>
-<td>Oil tank</td>
-</tr>
-<tr>
-<td><code>Traversing</code></td>
-<td>Traversing gear</td>
-</tr>
-<tr>
-<td><code>Breech</code></td>
-<td>Breech</td>
-</tr>
-<tr>
-<td><code>Elevator</code></td>
-<td>Elevator</td>
-</tr>
-<tr>
-<td><code>Sighting</code></td>
-<td>Sighting</td>
-</tr>
-<tr>
-<td><code>AmmoShell</code></td>
-<td>Ammo rack</td>
-</tr>
-<tr>
-<td><code>Crew</code></td>
-<td>Crew</td>
-</tr>
-<tr>
-<td><code>InternalArmor</code></td>
-<td>Internal armor</td>
-</tr>
-<tr>
-<td><code>Radiator</code></td>
-<td>Radar (Inspector: Radiator)</td>
-</tr>
-<tr>
-<td><code>AutoReloader</code></td>
-<td>Auto reloader</td>
-</tr>
-<tr>
-<td><code>OilPipline</code></td>
-<td>Oil pipeline</td>
-</tr>
-<tr>
-<td><code>SurfaceControlRope</code></td>
-<td>Surface control rope</td>
-</tr>
-</tbody>
-</table>
+<p>The <a href="hitbox-naming-conventions.html">Damage model naming rules</a> module type table lists every member and its category; copy its codes as folder names.</p>
 <h2 id="2-prepare-the-models">2. Prepare the models</h2>
 <p>The model root needs a usable <strong>MeshFilter</strong> and shared mesh. When a preset is picked, if the model has no collider, <code>ModulePresetUtil.SetupModule</code> adds a <code>MeshCollider</code> that references that shared mesh, plus a kinematic rigidbody. An empty mesh cannot produce the collider.</p>
 <p>You can also ship modules as prefabs, placed as <code>.prefab</code> in the same type folder. The file name is only used for display and does not affect the category.</p>
@@ -189,7 +121,7 @@
 </ul>
 <h2 id="4-use-the-preset-in-the-damage-model-editor">4. Use the preset in the damage model editor</h2>
 <ol>
-<li>Open the target vehicle with the <strong>伤害模型编辑器 - HitBox Editor</strong> (<code>VehicleHitBoxEditorWindow</code>) and enter prefab edit mode for that damage model prefab. Outside prefab mode the window only shows a hint.</li>
+<li>Select the target vehicle's <strong>VehicleHitBox</strong> and click <strong>编辑模式 - Open Edit Mode</strong> in the Inspector; it opens the damage model prefab and the <strong>伤害模型编辑器 - HitBox Editor</strong> window (<code>VehicleHitBoxEditorWindow</code>). Outside prefab mode the window only shows a hint.</li>
 <li>Press <strong>刷新预设 - Refresh</strong> so the scan re-reads the folders.</li>
 <li>Pick the target type in <strong>选择的模块类型 - Pick Module Type</strong>.</li>
 <li>Find its thumbnail. Clicking the thumbnail only pings the asset; the <strong>选择 - Pick</strong> button below it instantiates the module into the current prefab.</li>
@@ -244,8 +176,9 @@
 </tbody>
 </table>
 <h2 id="built-in-example-folders">Built-in example folders</h2>
-<p>The current code also scans <code>Assets/Res/InternalDamage/Preset/&lt;type&gt;</code> and <code>Packages/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;type&gt;</code> (package constant <code>PackageConst.MIDDLE_SHARED_RESOURCES</code>). Use their files as examples of naming and structure. The middle shared resources package is a dependency package and its sources are not necessarily present in the local <code>Packages</code> folder.</p>
+<p>The current code also scans <code>Assets/Res/InternalDamage/Preset/&lt;type&gt;</code> and <code>Packages/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;type&gt;</code> (package constant <code>PackageConst.MIDDLE_SHARED_RESOURCES</code>). Use their files as examples of naming and structure. In the public SDK these files are under <code>Packages/Sdk/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;type&gt;</code>.</p>
 <p>Related sources: <code>ModulePresetUtil.RefreshModuleMapping</code>, <code>ModulePresetUtil.AddModule</code>, <code>ModulePresetUtil.SetupModule</code>, <code>ModulePresetUtil.DrawModulePreset</code>, <code>EditorStorageInfo.modulePresetFolders</code>, <code>VehicleHitBoxEditorWindow.RefreshPresets</code>, <code>EInternalModuleType</code>.</p>
+<p>Next: <a href="reactive-armor.html">Configure reactive armor</a>.</p>
 
 </article>
           </div>

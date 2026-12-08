@@ -137,11 +137,12 @@
 }
 </code></pre>
 </details>
-<p>在<a href="vehicle-basics.html">基础载具</a>能前进和倒车后，再调整动力、换挡和音效。先用一段平路测试，记录原始速度和转速，之后每次只改一组参数。</p>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 做出能前进和倒车的载具。</p>
+<p>先用一段平路测试，记录原始速度和转速，之后每次只改一组参数。</p>
 <h2 id="1-找到车辆的引擎参数">1. 找到车辆的引擎参数</h2>
 <ol>
 <li>在 Project 选中 <strong>VehicleTextData</strong>，打开 <strong>移动 → 履带参数</strong>（<code>PTCParameter</code>）。核对质量（<code>Mass</code>）、轮碰撞器和履带引用。教学车质量为 30,000 kg。</li>
-<li>查看 <strong>共享引擎数据</strong>（<code>sharedEngineData</code>）。无引用时编辑本页。已有引用时，点对象槽进入 <strong>SharedEngineData</strong>，修改共享动力和音效。要只改一辆车，先复制共享资产并为这辆车绑定副本。</li>
+<li>查看「公用引擎数据」（<code>sharedEngineData</code>）。无引用时编辑本页，本页的「初始化挡位」按钮也在这种情况下才出现。已有引用时，点对象槽进入 <strong>SharedEngineData</strong>，修改共享动力和音效，挡位也在该资产内。要只改一辆车，先复制共享资产并为这辆车绑定副本。</li>
 <li>填写动力和限速。教学样例的 <code>engineTorque</code> 为 3500，<code>maxSpeed</code> 为 35 km/h，<code>minSpeed</code> 为 10 km/h。这里的 <code>minSpeed</code> 是倒车限速的大小，填正数。</li>
 </ol>
 <table>
@@ -259,10 +260,10 @@
 </details>
 <h2 id="2-生成挡位并设置-rpm">2. 生成挡位并设置 RPM</h2>
 <ol>
-<li>展开 <strong>挡位</strong>，把 <strong>挡位数</strong> 设为 5，点击 <strong>初始化挡位</strong>（<code>InitGear()</code>）。按钮会启用挡位并重建挡位列表。履带车本身会使用履带传动，<strong>启用挡位</strong> 在这里还控制这些字段的显示。已经手工调过的挡位先留备份。</li>
-<li>确认 <code>gears</code> 中的 <strong>RPM 比例</strong>为正数并逐挡递减。履带传动读取各挡比例的相对大小。它根据车速上限和扭矩曲线求终传比，轮式挡位的 <code>finalRatio</code> 和 <code>targetSpeedForNextGear</code> 不参与这一推算。</li>
+<li>展开 <strong>挡位</strong>，把 <strong>档位数</strong> 设为 5，点击 <strong>初始化挡位</strong>（<code>InitGear()</code>）。按钮会启用挡位并按 <code>totalGears</code> 重建挡位列表。履带车本身会使用履带传动，<strong>启用挡位</strong> 在这里还控制这些字段的显示。已经手工调过的挡位先留备份。</li>
+<li>确认 <code>gears</code> 中的 <strong>RPM 比例系数</strong>为正数并逐挡递减。履带传动读取各挡比例的相对大小；比例不是正数或没有逐挡变小（例如按 1、2、3 编号）时，它会丢掉整张表换成等比挡位，填的值不再生效。它根据车速上限和扭矩曲线求终传比，轮式挡位的 <code>finalRatio</code> 和 <code>targetSpeedForNextGear</code> 不参与这一推算。</li>
 <li>设置 <code>minEngineRPM = 600</code>、<code>gearShiftDownRPM = 800</code>、<code>gearShiftUpRPM = 1300</code>、<code>maxEngineRPM = 1500</code>。四个值以 RPM 计，保持最低转速、降挡、升挡、最高转速依次增大。履带传动会按节气门与负载调整实际换挡点。调 <code>gearShiftingDelay</code> 和 <code>engineInertia</code> 时分别对照换挡停顿与转速爬升。</li>
-<li>将可用的 <strong>VehicleEngineFmodSoundData</strong> 拖到 <strong>引擎音效</strong>（<code>vehicleEngineFmodSoundData</code>）。绝对 RPM 用于观察转速，FMOD 运行事件的 <code>RPM</code> 参数读取引擎从怠速到红线的 0–100 归一化值。可用 <a href="lua-api2-engine-gear.html">TankAPI 读取引擎状态</a>比较两项读数。前进挡位表为空时，可先初始化默认挡位后再调 RPM。</li>
+<li>将可用的 <strong>VehicleEngineFmodSoundData</strong> 拖到「引擎声音」（<code>vehicleEngineFmodSoundData</code>）。绝对 RPM 用于观察转速，FMOD 运行事件的 <code>RPM</code> 参数读取引擎从怠速到红线的 0–100 归一化值。可用 <a href="lua-api2-engine-gear.html">TankAPI 读取引擎状态</a>比较两项读数。前进挡位表为空时，可先初始化默认挡位后再调 RPM。</li>
 </ol>
 <p><img src="imgs/tank-engine-rpm-rpm-fields.zh-CN.png" alt="挡位启用后的升降挡和引擎 RPM"></p>
 <details class="tutorial-mcp">
@@ -378,7 +379,7 @@
 </code></pre>
 </details>
 <h2 id="3-验证驾驶和音效">3. 验证驾驶和音效</h2>
-<p>保存资产并重打包试驾。在平路从停车加速，观察车速与 RPM 逐步上升，升挡时转速回落，在松油门和减速时检查降挡。然后测试倒车和制动。最后检查驾驶视角和外部视角下能否听见随转速变化的引擎声。</p>
+<p>保存资产并重打包，按<a href="vehicle-playground.html">载具测试场</a>试驾。在平路从停车加速，观察车速与 RPM 逐步上升，升挡时转速回落，在松油门和减速时检查降挡。然后测试倒车和制动。最后检查驾驶视角和外部视角下能否听见随转速变化的引擎声。</p>
 <ul>
 <li>有转速、车不走时，先查轮碰撞体接地和动力是否传给车轮。</li>
 <li>车速上不去时，先看扭矩曲线在该速度的输出。修改上限后，要重新核对高挡表现。</li>
@@ -437,6 +438,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="track-ik-suspension.html">配置 Track IK 悬挂臂</a>。</p>
 
 </article>
           </div>

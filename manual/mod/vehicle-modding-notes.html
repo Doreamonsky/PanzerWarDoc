@@ -91,7 +91,7 @@
 <h3 id="2-没有炮塔的坦歼">2. 没有炮塔的坦歼</h3>
 <p>原例使用猎虎。按 <strong>Shift+A → Empty → Plain Axes</strong>，用 <strong>G</strong> 将空轴移到炮座位置，命名为 <code>Turret</code>。将 <code>Gun</code> 放到这个空轴下面，展开确认仍是 <code>Turret → Gun → Dym</code>。</p>
 <h3 id="3-内部模块不显示">3. 内部模块不显示</h3>
-<p>在 <strong>VehicleInfo</strong> 查 <strong>Is Module Ready</strong>，并确认测试场选择模块模式。若仍缺失，核对伤害预制体的内部模块组和当前载具的绑定。<a href="hitbox-naming-conventions.html">模块命名</a> · <a href="vehicle-playground.html">试车场模式</a></p>
+<p>在 <strong>VehicleInfo</strong> 打开 <strong>是否已配置模块化信息</strong>；它默认关闭，载具只有通过这个标记（<code>IsSupportModuleMode()</code>）才会报告支持模块，未打开时模块部件不会被当作可用。再确认测试场选择模块模式。若仍缺失，核对伤害预制体的内部模块组和当前载具的绑定。<a href="hitbox-naming-conventions.html">模块命名</a> · <a href="vehicle-playground.html">试车场模式</a></p>
 <h3 id="4-编辑时突然看不到-hitbox">4. 编辑时突然看不到 HitBox</h3>
 <p>先检查 Hierarchy 的可见性，再检查伤害编辑器的隐藏选项。原图通过右侧选择菜单恢复可见性。回到目标预制体选一个装甲板，确认它仍在 <code>HitBox</code> 分组里。<a href="hitbox-naming-conventions.html">伤害模型</a></p>
 <h3 id="5-车库里车辆腾空或翻倒">5. 车库里车辆腾空或翻倒</h3>
@@ -99,7 +99,7 @@
 <h3 id="6-命中贴图过大">6. 命中贴图过大</h3>
 <p>打开该弹种资产，检查 <strong>Caliber</strong> 是否用毫米填对，再比对匹配的 <strong>Bullet VFX</strong>。分别以近距和远距测试同一弹种。</p>
 <h3 id="7-模组出包后在列表找不到">7. 模组出包后在列表找不到</h3>
-<p>旧案例中缺的是音效引用。现在先看<a href="../gameplay/runtime-log.html">运行日志</a>，确认包的平台和版本、发动机／开火音效与 <strong>VehicleInfo → Spawn Policy</strong>。普通载具使用 <strong>Player Pick</strong>。 <a href="vehicle-dev-qa.html">载具排查</a></p>
+<p>旧案例中缺的是音效引用。现在先看<a href="../gameplay/runtime-log.html">运行日志</a>，确认包的平台和版本、发动机／开火音效与 <strong>VehicleInfo → Spawn Policy</strong>。普通载具保持 <strong>出生方式（Spawn Policy）</strong> 为 <strong>玩家选择（Player Pick）</strong>，这已是默认值；选 <strong>只能召唤（Ability）</strong> 时载具只由技能或武器召唤，不进车库和选车列表。 <a href="vehicle-dev-qa.html">载具排查</a></p>
 <h2 id="做出更完整的载具">做出更完整的载具</h2>
 <h3 id="1-让雷达绕自己的轴旋转">1. 让雷达绕自己的轴旋转</h3>
 <p>在 Blender 将雷达挂到轴心空物体，再把空物体挂在炮塔下。Unity 中选中该轴，打开 <strong>Window → Animation → Animation</strong>，创建旋转片段，为开始和结束的旋转设关键帧。激活播放此片段的 <strong>Animator</strong> 和控制器。应用材质，配置物理碰撞并保存碰撞预制体。进场检查雷达随炮塔转动时还能独立转动。 <a href="https://www.bilibili.com/video/BV1zR4y1G7rt/">原动画操作视频</a></p>
@@ -122,9 +122,9 @@
 <h3 id="10-旧版车顶与同轴武器">10. 旧版车顶与同轴武器</h3>
 <p>原例的 <code>SubTurret02</code> 是车顶机枪，用空轴当 <code>Dym</code>。同轴的 <code>SubTurret01</code> 用三个空节点套在主炮 <code>Dym</code> 下，让它随主炮移动。把三段路径和开火点逐项核对。 <a href="multi-turret-legacy.html">旧版多炮塔</a> · <a href="../component/vehicle-text-data.html">当前多炮塔参数</a></p>
 <h3 id="11-配对节点与重力节点">11. 配对节点与重力节点</h3>
-<p>打开 <code>VehicleTrackData</code>。在 <code>SpringNode</code> 填允许自然下垂的路径节点。用 <code>PairNodes</code> 将上层与负重轮附近节点配对，让上下履带随轮子移动。旧图的节距为 <code>0.12 m</code>，重力节点为 15，配对为 2→14、3→13、4→12、5→11、6→10。先确认自己模型编号，再用 <strong>Preview Track</strong> 看悬挂压缩时的形状。</p>
+<p>打开 <code>VehicleTrackData</code>。在 <code>SpringNode</code> 填允许自然下垂的路径节点。用 <code>PairNodes</code> 将上层与负重轮附近节点配对，让上下履带随轮子移动。旧图的节距为 <code>0.12 m</code>，重力节点为 15，配对为 2→14、3→13、4→12、5→11、6→10。先确认自己模型编号，再用 <strong>编辑悬挂</strong> 打开履带编辑器，点 <strong>预览悬挂（Preview Track）</strong> 看悬挂压缩时的形状；预览需要先读取悬挂数据。</p>
 <h3 id="12-起步和刹车时车体点头">12. 起步和刹车时车体点头</h3>
-<p>在 <strong>VehicleData</strong> 编辑 <code>CenterOfGravity</code>，小幅下移，按 <strong>K</strong> 保存。再用 <strong>WheelCollider → Forward Friction / Sideways Friction</strong> 调整轮胎摩擦。旧图示例纵向刚度 1.7、横向刚度 4。每次改一个变量，用相同速度测试起步和制动。 <a href="physics-wheels.html">物理车轮</a> · <a href="https://blog.csdn.net/weixin_43147385/article/details/124266796">原 WheelCollider 讨论</a></p>
+<p>用 <strong>VehicleData</strong> 上的 <strong>编辑</strong> 打开变换编辑器，小幅下移 <code>CenterOfGravity</code>，在 Scene 视图按 <strong>K</strong> 把各节点的位置和旋转一次写回 <strong>VehicleData</strong>，再点 <strong>VehicleData</strong> 上的 <strong>打包</strong>，改动才会进入打包出的模型。再用 <strong>WheelCollider → Forward Friction / Sideways Friction</strong> 调整轮胎摩擦。旧图示例纵向刚度 1.7、横向刚度 4。每次改一个变量，用相同速度测试起步和制动。 <a href="physics-wheels.html">物理车轮</a> · <a href="https://blog.csdn.net/weixin_43147385/article/details/124266796">原 WheelCollider 讨论</a></p>
 
 </article>
           </div>

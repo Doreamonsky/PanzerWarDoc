@@ -137,7 +137,8 @@
 }
 </code></pre>
 </details>
-<p>Start with the main gun model from the <a href="vehicle-basics.html">first-tank guide</a>. Set up the turret and gun pivots first, then configure traverse, elevation and stabilizers.</p>
+<p>Prerequisites: the main gun model and <strong>VehicleTextData</strong> from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
+<p>Set up the turret and gun pivots first, then configure traverse, elevation and stabilizers.</p>
 <h2 id="1-set-up-the-main-gun-hierarchy">1. Set up the main gun hierarchy</h2>
 <ol>
 <li>Create <code>Turret → Gun → Dym</code> below the visual model root. Parent the turret mesh to <code>Turret</code> and the recoiling barrel mesh to <code>Dym</code>. Put the turret pivot on the turret ring and the <code>Gun</code> pivot at the elevation axis. <code>Dym</code> moves with recoil.</li>
@@ -204,18 +205,18 @@
 <td>Set 18°/s for horizontal traverse and 12°/s for elevation.</td>
 </tr>
 <tr>
-<td><code>offset</code></td>
-<td>Horizontal offset. Keep 0° when the turret's zero pose already faces forward.</td>
+<td><code>offset</code> (<strong>OffSet</strong>)</td>
+<td>Horizontal angle added to the turret's local Y rotation. Keep 0° when the turret's zero pose already faces forward.</td>
 </tr>
 <tr>
 <td><code>ffPointAlignType</code></td>
-<td>Selects the aiming alignment reference, the <code>Gun</code> root or the recoiling <code>Dym</code> barrel. Keep the working setup for the first test and compare the resulting muzzle direction.</td>
+<td><code>Gun</code> (0) or <code>Dym</code> (1): the aiming alignment reference, the gun root or the recoiling barrel. Keep the working setup for the first test and compare the resulting muzzle direction.</td>
 </tr>
 </tbody>
 </table>
 <p><img src="../../mod/imgs/tank-turret-settings-turret-fields.en.png" alt="Main turret traverse, elevation limits and slew rates"></p>
-<p>To clear the engine deck or another fixture, add an <strong>Override Range</strong> for that sector. Symmetric ranges mirror on both sides. Enable asymmetric override ranges for separate sectors, then fill in their start and end azimuths and the elevation and depression available inside each. Aim across the boundary to test how the limits change.</p>
-<p>The vertical stabilizer has its own speed, elevation and depression limits. The horizontal stabilizer has its own speed and angle. Verify the base limits first. Enable stabilization and compare while moving. In module mode, <code>moduleData.hasOverride</code> can select separate traverse and elevation rates. See the <a href="spg-td-hydraulic-suspension.html">fixed-mount and suspension guide</a> for casemates, hull-assisted traverse and hydraulic suspension.</p>
+<p>To clear the engine deck or another fixture, expand <strong>Override Ranges</strong> (<code>overrideRanges</code>). A symmetric entry takes <code>rangeBegin</code> and <code>rangeEnd</code> from 0 to 180. For separate left and right sectors, enable <strong>Non-Symmetric Elevation and Depression Angles</strong> (<code>isNonSymmetricOverrideRanges</code>) and fill <code>nonSymmetricOverrideRanges</code> with start and end azimuths from −180 to 180. In both variants <code>elevateDegree</code> and <code>depressDegree</code> take −90 to 90. Aim across the boundary to test how the limits change.</p>
+<p>The vertical stabilizer is controlled by <code>isVerticalStabilizer</code>, <code>verticalStabilizerSpeed</code>, <code>verticalStabilizerElevationAngle</code> and <code>verticalStabilizerDepressionAngle</code>; the horizontal stabilizer by <code>isHorizontalStabilizer</code>, <code>horizontalStabilizerSpeed</code> and <code>horizontalStabilizerAngle</code>. The stabilizer fields appear only when their switch is enabled. Verify the base limits first. Enable stabilization and compare while moving. In module mode, <code>moduleData.hasOverride</code> can select separate traverse and elevation rates. See the <a href="spg-td-hydraulic-suspension.html">fixed-mount and suspension guide</a> for casemates, hull-assisted traverse and hydraulic suspension.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -318,7 +319,7 @@
 </code></pre>
 </details>
 <h2 id="3-test-the-turret-and-muzzle">3. Test the turret and muzzle</h2>
-<p>Save and rebuild. Stop on level ground and aim at both ends of the travel. A limited turret should stop at its configured bounds. Compare traverse and elevation rates. Use high and low targets to verify the muzzle orientation and elevation limits. Enable stabilization and repeat while turning and driving over rough ground. Fire once and watch the recoil, armor hitboxes and muzzle effect follow their parts.</p>
+<p>Save and rebuild, then test-drive in the <a href="vehicle-playground.html">Vehicle Playground</a>. Stop on level ground and aim at both ends of the travel. A limited turret should stop at its configured bounds. Compare traverse and elevation rates. Use high and low targets to verify the muzzle orientation and elevation limits. Enable stabilization and repeat while turning and driving over rough ground. Fire once and watch the recoil, armor hitboxes and muzzle effect follow their parts.</p>
 <ul>
 <li>If the turret never moves, check the source hierarchy, effective limits and rates, and the shared asset.</li>
 <li>If the model rotates while the sight points elsewhere, check pivot axes, horizontal offset and <code>FFPoint</code>.</li>
@@ -362,6 +363,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="multi-turret-legacy.html">Configure legacy multiple turrets</a>.</p>
 
 </article>
           </div>

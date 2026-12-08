@@ -82,6 +82,7 @@
 <link rel="stylesheet" href="../tools/tutorials.css">
 <h1 id="飞机参数离线仿真与-ab-对比">飞机参数离线仿真与 A/B 对比</h1>
 <p><strong>中文</strong> | <a href="../en/mod/aircraft-offline-ab.html">English</a></p>
+<p>前置：一架带拟真数据的飞机，或一份 <code>Data/Profile.json</code>，见<a href="aircraft-import.html">从零导入一架飞机</a>；调试服务器与 MCP 客户端见第 2 节。</p>
 <p><code>aero_sim</code> 在 SDK 的 Unity 编辑器里离线飞一架飞机和它的几份改动副本，不需要场景，也不需要进入 Play，最后返回一张对比表。这个页面讲怎么做这项对比，以及怎么读结果。</p>
 <h2 id="1-它做什么不回答什么">1. 它做什么，不回答什么</h2>
 <p><code>aero_sim</code> 随 Panzer War Mod SDK <code>sdk-2026.12.07.1</code> 及之后的版本提供，下载见 <a href="project-download-links.html">Mod SDK 下载</a>。</p>
@@ -406,11 +407,12 @@ curl -X POST &quot;http://localhost:19840/aero_sim?action=run&amp;aircraft=Sampl
 <li><code>(unsettled)</code>：用例没有进入稳定窗口。这个数不是结果，也没有差值。</li>
 <li><code>(not measured)</code>：用例失败。原因在 <code>result.json</code> 里那个变体单元格的 <code>note</code>。</li>
 <li><code>conditions</code> 里出现 <code>at the lowest tried</code> 或 <code>at the highest tried</code> 时，最好值落在所试速度的端点，可能不是真正的最好值：用 <code>climbIasKmh</code> 或 <code>turnTasKmh</code> 指定速度再试。</li>
-<li>一个变体不改动任何数值时报告如下：<code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
+<li>一个变体不改动任何数值时报告如下（本例的变体名是 <code>empty</code>，实际显示你那个变体的 <code>name</code>）：<code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
 <li>带绝对差值的完整行在 <code>result.json</code> 里，路径由回复给出。</li>
 </ul>
 <h2 id="9-把数值带回你的飞机">9. 把数值带回你的飞机</h2>
-<p>工具不写任何东西。某个变体达到你想要的效果后，自己到飞机的数据所在处改这个值（它的飞行数据资产，或 <code>Data/Profile.json</code> 再重新导入，见 <a href="aircraft-import.html">飞机导入</a>），然后不带变体再跑一次 <code>aero_sim</code>，确认新的 base 数值。</p>
+<p>工具不改动飞机资产，只把结果写进结果目录。某个变体达到你想要的效果后，自己到飞机的数据所在处改这个值（它的飞行数据资产，或 <code>Data/Profile.json</code> 再重新导入，见 <a href="aircraft-import.html">飞机导入</a>），然后不带变体再跑一次 <code>aero_sim</code>，确认新的 base 数值。</p>
+<p>下一步：<a href="multi-platform-build.html">多平台打包</a>。</p>
 
 </article>
           </div>

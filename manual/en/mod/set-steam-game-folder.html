@@ -135,6 +135,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="get-started.html">set up the project</a>, with the game itself installed.</p>
 <h2 id="1-find-luaproject-in-the-steam-installation">1. Find LuaProject in the Steam installation</h2>
 <p>In the Steam Library, right-click the game and choose <strong>Manage → Browse local files</strong>. Open <code>dlc/LuaProject</code> under the installation and check for <code>main.lua</code> and <code>resources/windows/default</code>. For example, older DE installs used <code>steamapps\common\PanzerWar-DE\dlc\LuaProject</code>. Use the actual location Steam opens.</p>
 <details class="tutorial-mcp">
@@ -169,7 +170,7 @@
 </code></pre>
 </details>
 <h2 id="2-set-the-folder-in-the-editor">2. Set the folder in the Editor</h2>
-<p>Open <strong>Framework - 框架 → 0. Home Page</strong>. Enter the <code>LuaProject</code> path in <strong>Steam Game Path</strong>, or click <strong>Browse</strong>, select the folder and confirm. The current home page saves changes to <code>Assets/EditorStorage.json</code> automatically. Older versions used a <strong>Save</strong> button. A valid path makes shortcuts such as the test range available.</p>
+<p>Open <strong>Framework - 框架 → 0. Home Page</strong>. While no folder is bound, the home page shows the <strong>Steam Game Path</strong> field and <strong>Browse</strong>: enter the <code>LuaProject</code> path you found, or select that folder with <strong>Browse</strong>. A changed path is written to <code>Assets/EditorStorage.json</code> right away; there is no separate save step. A valid binding adds the <strong>Open Test Field</strong>, <strong>Editor Tools</strong> and <strong>Vehicle Creation Guide</strong> quick actions.</p>
 <p><img src="../../mod/imgs/set-steam-game-folder-steam-path.en.png" alt="Unity home page with Steam Game Path and Browse highlighted"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -213,6 +214,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="vehicle-basics.html">build your first tank</a> or <a href="aircraft-import.html">import your first aircraft</a>.</p>
 
 </article>
           </div>

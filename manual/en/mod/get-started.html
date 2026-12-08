@@ -96,10 +96,11 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="project-download-links.html">the download reference</a>, <a href="unity-engine-requirements.html">Unity Editor version requirements</a>.</p>
 <h2 id="1-download-and-extract-the-sdk">1. Download and extract the SDK</h2>
 <ol>
 <li>Open the <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">Panzer War Mod SDK release page</a> and expand <strong>Assets</strong>.</li>
-<li>Download the release ZIP named <code>Panzer-War-Mod-SDK-sdk-*.zip</code> (public release <code>sdk-2026.12.07.1</code> is about 600 MB). It contains the DLLs and local dependencies and opens without Git; GitHub's auto-generated <strong>Source code (zip)</strong> may only contain Git LFS pointers.</li>
+<li>Download the release ZIP named <code>Panzer-War-Mod-SDK-sdk-*.zip</code>. It contains the DLLs and local dependencies and opens without Git; GitHub's auto-generated <strong>Source code (zip)</strong> may only contain Git LFS pointers. The release name, its size and the checksum files are on the <a href="project-download-links.html">download reference</a>.</li>
 <li>Check the ZIP against the release’s <code>SHA256SUMS.txt</code> using the <a href="project-download-links.html">download verification steps</a>. Then extract the whole archive into a new folder and keep the layout below.</li>
 </ol>
 <pre><code class="lang-text">&lt;your extract folder&gt;/
@@ -115,8 +116,8 @@
 <h2 id="2-check-the-project-folder-and-version">2. Check the project folder and version</h2>
 <ol>
 <li>Open <code>UnityProject</code> and check that it contains <code>Assets/</code>, <code>Packages/manifest.json</code>, and <code>ProjectSettings/ProjectVersion.txt</code>.</li>
-<li>Open <code>ProjectVersion.txt</code> and note <code>m_EditorVersion</code>. The verified public release <code>sdk-2026.11.04.1</code> declares Unity <strong>2022.3.62f1</strong>.</li>
-<li>For a later release, read <code>m_EditorVersion</code> from that download and follow the <a href="unity-engine-requirements.html">Unity version guide</a> to install the same version.</li>
+<li>Open <code>ProjectVersion.txt</code>, note <code>m_EditorVersion</code>, and install the editor that matches the project as described in the <a href="unity-engine-requirements.html">Unity version guide</a>.</li>
+<li>A later release, GameHub output or a migrated project is no exception: use that project's own <code>ProjectVersion.txt</code>, not a version quoted by another project or an older guide.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -211,7 +212,16 @@
 <li>Select <code>Assets/ModManager/Template-Blank-Vehicle.asset</code> and click <strong>Package Mod Now</strong>. The Windows example outputs to <code>UnityProject/Build/Mod-Package/StandaloneWindows64/Template-Blank-Vehicle/</code>. After changing assets or platform, build the linked objects again before packaging.</li>
 <li>Follow <a href="../gameplay/install-mods.html">Install mods</a> to add the <code>.modpack</code> for your game's platform. For a map template, use <code>BuildPipline-Template-Blank.asset</code> and <code>Template-Blank-Scene.asset</code> in the same Project folder.</li>
 </ol>
-<p>Packaging the template and loading it in the game confirms the project and editor setup. Next, <a href="set-steam-game-folder.html">set the Steam game folder</a> if needed or <a href="vehicle-basics.html">build your first tank</a>. If your GameHub build can create projects, you can use the <a href="mod-env-setup-hub.html">GameHub workflow</a> to open the result.</p>
+<p>Packaging the template and loading it in the game confirms the project and editor setup. If your GameHub build can create projects, you can use the <a href="mod-env-setup-hub.html">GameHub workflow</a> to open the result instead.</p>
+<h2 id="5-editor-mcp-and-the-debug-server-optional">5. Editor MCP and the debug server (optional)</h2>
+<p>This section is only needed to drive the editor from an AI assistant over MCP. Manual work and direct calls to the HTTP routes do not depend on it.</p>
+<ol>
+<li>The editor starts its debug server when the project opens. In the GM window (<strong>Framework - 框架 → 1. Editor Tools - 编辑器工具</strong>), select the item <strong># MCP Agent Debug Server</strong> to see the port and to stop or start the server. The first time, this menu shows the modding agreement instead; accept it and open the menu again. The default port is 19840; when it is taken, the next free port is used.</li>
+<li>Install Node.js 18 or newer (the <code>unity_focus</code> tool also needs <code>python</code> on <code>PATH</code>) and run <code>npm ci</code> once in <code>Packages/Sdk/com.shanghaiwindy.middlelayer/Tools~/mcp-unity-debug</code>.</li>
+<li>The <code>.mcp.json</code> at the SDK root already registers the server <code>unity-debug</code> with <code>UNITY_DEBUG_PROJECT</code> pointing at <code>UnityProject</code>. Start a client that reads <code>.mcp.json</code> from the SDK root; other clients need the same command and environment variable.</li>
+<li>Open the project and wait for compilation before starting the client. The tool list comes from the running editor and <code>unity_reload_tools</code> reads it again; <code>unity_focus</code> brings the editor to the front, and with <code>compile=true</code> waits for the compile result, on Windows only.</li>
+</ol>
+<p>Next: <a href="set-steam-game-folder.html">set the Steam game folder</a>, then <a href="vehicle-basics.html">build your first tank</a> or <a href="aircraft-import.html">import your first aircraft</a>.</p>
 
 </article>
           </div>
