@@ -96,9 +96,10 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="project-download-links.html">下载参考</a>。</p>
 <h2 id="1-确认工程版本">1. 确认工程版本</h2>
 <ol>
-<li>先确定要打开的工程，再读它的版本声明。公开 SDK 解压后，查看 <code>UnityProject/ProjectSettings/ProjectVersion.txt</code> 中的 <code>m_EditorVersion</code>。<a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/tag/sdk-2026.11.04.1">GitHub 发行版 <code>sdk-2026.11.04.1</code></a> 声明 <a href="https://unity.com/releases/editor/whats-new/2022.3.62f1">Unity 2022.3.62f1</a>；该发行版同时提供 <code>release.json</code> 与 <code>SHA256SUMS.txt</code> 供核对。</li>
+<li>先确定要打开的工程，再读它的版本声明。公开 SDK 解压后，查看 <code>UnityProject/ProjectSettings/ProjectVersion.txt</code> 中的 <code>m_EditorVersion</code>。当前公开发行包声明 <a href="https://unity.com/releases/editor/whats-new/2022.3.62f1">Unity 2022.3.62f1</a>，<code>m_EditorVersionWithRevision</code> 为 <code>2022.3.62f1 (4af31df58517)</code>，<code>release.json</code> 的 <code>sdk.unity</code> 同为该值。发行名、大小与校验文件见<a href="project-download-links.html">下载参考</a>。</li>
 <li>使用新发行版、GameHub 生成的工程或已迁移的工程时，一律以该工程 <code>ProjectVersion.txt</code> 的值为准，不要沿用旧教程里的版本号。</li>
 <li>维护客户端 DE、Free 或 FreeCN 源码时，按客户端工程要求使用 <a href="https://unity.com/releases/editor/whats-new/2022.3.62f2">Unity 2022.3.62f2</a>。客户端工程的 <code>f2</code> 与 SDK 的 <code>f1</code> 是不同工程各自的声明，不要混用。</li>
 </ol>
@@ -150,6 +151,7 @@
 <li>在 <strong>Installs</strong> 查看编辑器版本与模块，再回到<a href="get-started.html">项目初始化</a>打开 SDK 工程。</li>
 </ol>
 <p>MCP 回放核对公开 SDK 文件中的版本，以及本地打开的客户端工程与编辑器版本。</p>
+<p>下一步：<a href="get-started.html">项目初始化</a>。</p>
 
 </article>
           </div>

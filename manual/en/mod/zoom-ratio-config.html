@@ -112,6 +112,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the gun parameters and <strong>VehicleTextData</strong> from <a href="tank-fire-settings.html">Tank gun setup, firing and reloading</a>.</p>
 <p>This tutorial sets the binocular and sight zoom ratio ranges of a vehicle with a ZoomProfileData asset. Field names are kept exactly as they appear in the source.</p>
 <h2 id="1-create-a-zoomprofiledata-asset">1. Create a ZoomProfileData asset</h2>
 <p>In the Project window choose <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Base - 载具配置 &gt; Zoom - 倍率</code> to create a <code>ZoomProfileData</code> asset. Expand Zoom Name (<code>zoomName</code>) and set Default Name to Tutorial Zoom.</p>
@@ -157,7 +158,7 @@
 </details>
 <h2 id="2-set-the-zoom-ratio-range">2. Set the zoom ratio range</h2>
 <p>minRatio defaults to 1.9 and maxRatio defaults to 3.5. Use positive ratios and keep minRatio less than or equal to maxRatio; this is an author constraint, with no validation here in code. The example sets minRatio = 2 and maxRatio = 8 as the low and high endpoints.</p>
-<p>At runtime these two values become the available ratio range: BaseVehiclePawn.GetZoomRatio reads minRatio and maxRatio from binocularZoomProfileData for binocular zoom and from zoomProfileData for sight zoom, and falls back to built-in ranges when the asset is null. VehicleCameraZoom then converts the ratio into a horizontal field of view and interpolates within that range.</p>
+<p>At runtime these two values become the available ratio range: BaseVehiclePawn.GetZoomRatio reads minRatio and maxRatio from binocularZoomProfileData for binocular zoom and from zoomProfileData for sight zoom, and falls back to built-in ranges when the asset is null (3–12× for binoculars). VehicleCameraZoom converts the ratio into a horizontal field of view (<code>VehicleCameraLens.defaultHozFov</code> divided by the ratio) and interpolates between the two ends from the zoom input.</p>
 <p><img src="../../mod/imgs/zoom-ratio-config-ratios.en.png" alt="Teaching profile with minimum ratio 2 and maximum ratio 8"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -244,7 +245,7 @@
 </details>
 <h2 id="4-assign-it-to-vehicle-parameters">4. Assign it to vehicle parameters</h2>
 <p>Choose the reference slot by purpose: binoculars use <code>VehicleTextData.PSParameter.binocularZoomProfileData</code>; the sight uses <code>zoomProfileData</code> on the active gun parameters. With <code>sharedGunData</code>, set <code>tankFireParameter.zoomProfileData</code> on that asset. Without a shared reference, set <code>TFParameter.zoomProfileData</code> on the vehicle. The same profile asset can be assigned to both slots.</p>
-<p>In the Inspector, open <strong>PSParameter → Zoom → Binocular</strong> for binoculars, or <strong>Misc Settings → Sight Zoom</strong> on the main gun for the sight. Set <strong>Zoom Ratio</strong> in the game to a mode other than Arcade before testing. Arcade forces 3–12× for binoculars and 4–30× for sights. With Arcade off and no sight profile assigned, the sight defaults to 1.9–3.5× below rank 8 and 3–12× at rank 8 or above.</p>
+<p>In the Inspector, the binocular entry is <strong>Player State Params</strong> (<code>PSParameter</code>) → <strong>开镜 - Zoom</strong> → <strong>Binocular</strong>, and the sight entry is <strong>Misc Settings</strong> → <strong>Sight Zoom</strong> (<code>zoomProfileData</code>) on the main gun. Set <strong>Zoom Ratio</strong> in the game to <strong>Realistic</strong> (<code>EGameDifficult.Realistic</code>) before testing; <strong>Arcade</strong> (<code>EGameDifficult.Arcade</code>) forces 3–12× for binoculars and 4–30× for sights and skips both references. In Realistic mode with no sight profile assigned, the sight defaults to 1.9–3.5× below rank 8 and 3–12× at rank 8 or above.</p>
 <p>Save the parameter assets and read the references back. This recipe verifies editor assets and references; in-game FOV, thermal effects and mod loading remain unverified.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -327,6 +328,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-shell-ejection-animation.html">Create a tank shell ejection animation</a>.</p>
 
 </article>
           </div>

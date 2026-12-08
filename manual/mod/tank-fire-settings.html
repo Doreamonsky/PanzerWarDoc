@@ -151,12 +151,13 @@
 }
 </code></pre>
 </details>
-<p>从<a href="vehicle-basics.html">基础载具</a>做出一辆可试驾的坦克后，用本篇配置主炮和开火表现。炮弹的弹道、穿深和命中特效见<a href="tank-ammo-effects.html">炮弹与特效</a>。</p>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 做出一辆可试驾的坦克。</p>
+<p>炮弹的弹道、穿深和命中特效见<a href="tank-ammo-effects.html">炮弹与特效</a>。</p>
 <h2 id="1-找到主炮实际使用的数据">1. 找到主炮实际使用的数据</h2>
 <ol>
-<li>在 Project 选中这辆车的 <strong>VehicleTextData</strong>，打开 <strong>开火</strong> 页签。</li>
-<li>查看 <strong>共享主炮数据</strong>（<code>sharedGunData</code>）。引用为空时，编辑当前页签下的主炮参数（<code>TFParameter</code>）。如果已引用 <strong>SharedGunData</strong>，点该对象槽打开资产，展开它的 <code>tankFireParameter</code>。游戏会优先读取这份共享数据。只调一辆车时，复制共享资产后给这辆车重新绑定。</li>
-<li>在 <strong>弹药数组</strong>（<code>bulletData</code>）点 <strong>+</strong>，把第一发试验弹拖到列表第 0 项。将 <strong>开火音效</strong>（<code>fmodBulletSound</code>）绑定到已有音效资产，将 <strong>开火效果</strong>（<code>muzzleFire</code>）选为 <strong>中 (Muzzle Middle)</strong>。</li>
+<li>在 Project 选中这辆车的 <strong>VehicleTextData</strong>，打开 <strong>开火 - Fire</strong> 页签。</li>
+<li>查看 <strong>共享主炮数据</strong>（<code>sharedGunData</code>）。引用为空时，编辑当前页签下的主炮参数（<code>TFParameter</code>）。如果已引用 <strong>SharedGunData</strong>，点该对象槽打开资产，展开它的 <code>tankFireParameter</code>（<strong>点击展开</strong>）。游戏会优先读取这份共享数据。只调一辆车时，复制共享资产后给这辆车重新绑定。</li>
+<li>在 <strong>弹药数组</strong>（<code>bulletData</code>）点 <strong>+</strong>，把第一发试验弹拖到列表第 0 项。在 <strong>开火音效</strong>（<code>fmodBulletSound</code>）的类型下拉里选一个已有的 <code>BulletFmodSound</code> 资产（首项 <strong>空 - None</strong> 表示不播放），把 <strong>开火效果</strong>（<code>muzzleFire</code>）选为 <strong>中 (Muzzle Middle)</strong>。</li>
 <li>在主模型里检查 <code>FFPoint</code> 与 <code>EffectStart</code>。将它们放在实际炮口附近，局部 +Z 指向射击方向。先看<a href="vehicle-basics.html">基础载具的主模型配置</a>，再对照副炮塔各自的发射点。</li>
 </ol>
 <p><img src="imgs/tank-fire-settings-gun-fields.zh-CN.png" alt="主炮的弹种与炮口特效引用"></p>
@@ -196,7 +197,7 @@
 </code></pre>
 </details>
 <h2 id="2-设置装填方式和散布">2. 设置装填方式和散布</h2>
-<p>在火炮参数里先把 <strong>开火类型</strong>（<code>fireState</code>）设为 <strong>标准 (Standard)</strong>，<strong>装弹时间</strong>（<code>ReloadTime</code>）填 6 秒，<strong>载弹量</strong>（<code>AmmoCount</code>）填 30 发。载弹量是该武器的备弹配置。切换模式后，按新模式填装填参数。</p>
+<p>在火炮参数里先把 <strong>开火类型</strong>（<code>fireState</code>）设为 <strong>标准 (Standard)</strong>，<strong>装弹时间</strong>（<code>ReloadTime</code>）填 6 秒，<strong>载弹量</strong>（<code>AmmoCount</code>）填 30 发。载弹量是该武器的备弹总量；没有玩家弹药配置存档时，它按弹药数组里的弹种数量平均分配。切换模式后，按新模式填装填参数。</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +208,7 @@
 <tbody>
 <tr>
 <td>标准 (Standard)</td>
-<td><code>ReloadTime</code> 为每次标准装填的秒数。<code>hasSlot</code> 会显示 <strong>Slot Count</strong> 和 <strong>Slot Duration</strong>，用于需要连发窗口的武器。</td>
+<td><code>ReloadTime</code> 为每次标准装填的秒数。</td>
 </tr>
 <tr>
 <td>弹夹炮 (Advance)</td>
@@ -219,13 +220,15 @@
 </tr>
 <tr>
 <td>能量武器 (Energy)</td>
-<td><code>energyFire</code> 中填写单发消耗（<code>perShotEnergy</code>）、总能量（<code>totalEnergy</code>）、发射间隔（<code>perShotInterval</code>）和特效持续时间（<code>vfxDuration</code>）。</td>
+<td><code>energyFire</code> 中填写单发耗能（<code>perShotEnergy</code>）、总能耗（<code>totalEnergy</code>）、发射间隔（<code>perShotInterval</code>）和特效持续时间（<code>vfxDuration</code>）。</td>
 </tr>
 </tbody>
 </table>
+<p><code>hasSlot</code>（<strong>是否连发</strong>）不属于某一种开火类型，任何模式都可设置。勾选后出现 <code>slotCount</code>（<strong>连发数量</strong>）和 <code>slotDuration</code>（<strong>连发间隔</strong>）：一次扣扳机连打 <code>slotCount</code> 发，两发间隔是 <code>slotDuration</code> / <code>slotCount</code> 秒。</p>
 <p><img src="imgs/tank-fire-settings-reload-fields.zh-CN.png" alt="简单装填模式的时长和总弹量"></p>
-<p>在 <strong>百米精度</strong> 所在的散布区域可见两组参数。最外层 <code>dispersion</code> 用于固定散布，百米统计散布由该数值乘以 100 得到。展开 <strong>Spread</strong>（<code>fireSpread</code>）配置缩圈模式。教学样例的 <code>aimTime</code> 填 2 秒，<code>dispersion</code> 填 0.35。缩圈逐渐收敛，<code>aimTime</code> 越大，收敛越慢。正的 <code>aimTime</code> 也用来判断这组参数是否已配置。</p>
-<p><code>moveSpreadCoff</code>、<code>traverseSpreadCoff</code>、<code>gunSpreadCoff</code>、<code>afterFiredCoff</code> 和 <code>damagedCoff</code> 分别控制移动、车体转向、炮管动作、开火和受损的散布影响。先保留已知可用样例的系数，再逐项调整。需要装填时让炮管回到指定角度时，另看<a href="fixed-angle-reload.html">定角装填配置</a>。</p>
+<p><strong>精度- Dispersion</strong> 分组里有两组参数。外层 <code>dispersion</code>（<strong>百米精度</strong>）在游戏设置 <strong>扩圈模式</strong>（<code>GameDataManager.DispersionMode</code>）关闭时生效；打开 <strong>扩圈模式</strong> 后，游戏改用 <strong>散布</strong>（<code>fireSpread</code>）里的 <code>dispersion</code>（<strong>百米散布</strong>）。两者都是百米处的散布系数（约为 1.96 倍标准差），命中半径按「距离 ÷ 100 × 该系数 × 当前收圈状态」计算。教学样例只改 <code>fireSpread</code> 里的值，外层 <code>dispersion</code> 保持原值，只在 <strong>扩圈模式</strong> 关闭时起作用。</p>
+<p>展开 <strong>散布</strong>（<code>fireSpread</code>）可以配置缩圈模式：教学样例的 <code>aimTime</code> 填 2 秒，<code>fireSpread.dispersion</code> 填 0.35。缩圈按 <code>aimTime</code> 收敛，<code>aimTime</code> 越大收敛越慢。<code>aimTime</code> 大于 0 才算这组参数已配置；扩圈模式下未配置时，<code>TankFire.InitializeParam</code> 会用 <code>FireSpreadParameter.GetDefault(caliber)</code> 覆盖整组参数，并把外层 <code>dispersion</code> 改成 0.35，所以先填 <code>aimTime</code> 再调系数。</p>
+<p><code>moveSpreadCoff</code>、<code>traverseSpreadCoff</code>、<code>gunSpreadCoff</code>、<code>afterFiredCoff</code> 分别控制移动、车体转向、炮管动作和开火的散布影响。<code>damagedCoff</code> 可以填写，但当前坦克的散布计算不使用它。先保留已知可用样例的系数，再逐项调整。需要装填时让炮管回到指定角度时，另看<a href="fixed-angle-reload.html">定角装填配置</a>。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -319,7 +322,7 @@
 </code></pre>
 </details>
 <h2 id="3-在试验场验收">3. 在试验场验收</h2>
-<p>保存资产，重打包试驾。在平地停稳后，用第 0 项弹药发射一发。检查炮弹从炮口飞出、声音和火焰位置对齐、弹数减一，约 6 秒后可以再次发射。再分别行驶、转动炮塔、停稳开火，用多发比较散布和收敛。切到弹夹模式时，对比夹内短装填和打空后的长装填。</p>
+<p>保存资产，重打包后在<a href="vehicle-playground.html">载具测试场</a>试驾。在平地停稳后，用第 0 项弹药发射一发。检查炮弹从炮口飞出、声音和火焰位置对齐、弹数减一，约 6 秒后可以再次发射。再分别行驶、转动炮塔、停稳开火，用多发比较散布和收敛。切到弹夹模式时，对比夹内短装填和打空后的长装填。</p>
 <ul>
 <li>改完没生效时，检查 <strong>Shared Gun Data</strong> 是否覆盖本地配置，并确认试驾载入的是新包。</li>
 <li>能对准但发不出时，检查弹药列表、剩余弹量、装填状态及武器所在的火控组。</li>
@@ -368,6 +371,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-ammo-effects.html">坦克炮弹与弹道、命中特效</a>。</p>
 
 </article>
           </div>

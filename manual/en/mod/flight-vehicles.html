@@ -112,6 +112,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the model and dynamics prefab from <a href="aircraft-import.html">Import an aircraft from scratch</a>, or a prefab of your own with the same structure.</p>
 <ol>
 <li>Prepare three clips on your model. <strong>Flying</strong> holds the retracted pose, <strong>Gear</strong> handles the transition, and <strong>Landing</strong> holds the deployed pose. Bind the clip paths relative to <strong>Refer</strong> in the aircraft dynamics prefab.</li>
 </ol>
@@ -432,7 +433,7 @@
 </code></pre>
 </details>
 <ol start="2">
-<li>Create an <strong>Animator Override Controller</strong>. Use the SDK's <code>Assets/Template-Flight/Collision/BF-110.controller</code> as the base controller. Replace <strong>BF-110_Flying</strong>, <strong>BF-110_Gear</strong>, and <strong>BF-110_Landing</strong> with your clips. In the template, the Gear clip plays forward to retract and backward to deploy.</li>
+<li>Create an <strong>Animator Override Controller</strong>. Use the SDK's <code>Assets/Template-Flight/Collision/BF-110.controller</code> as the base controller. The override lists the template's three clips <strong>BF-110_Flying</strong>, <strong>BF-110_Gear</strong> and <strong>BF-110_Landing</strong>; replace each with your clip. The base controller's states are <code>Flying</code>, <code>Landing</code>, and <code>GearUp</code> / <code>GearDown</code>, which share the one <code>BF-110_Gear</code> clip. In the template, the Gear clip plays forward to retract and backward to deploy.</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -796,6 +797,8 @@
 </code></pre>
 </details>
 <p>For other animations controlled by Lua, see the <a href="lua-api2-engine-gear.html">landing gear events</a>.</p>
+<p>This page is for vehicles whose gear animation you build with an Animator. The import tools of <a href="aircraft-import.html">Import an aircraft from scratch</a> write landing gear data (<code>LandingGearData</code>) on <strong>Refer</strong> in the dynamics prefab, so those aircraft need no Animator: with both, validation logs the WARN <code>Refer has an Animator beside the landing gear data: two clocks for one gear</code>.</p>
+<p>Next: <a href="aircraft-offline-ab.html">Offline simulation and A/B testing of aircraft data</a> (optional), then <a href="multi-platform-build.html">Build for multiple platforms</a>.</p>
 
 </article>
           </div>

@@ -110,13 +110,14 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的载具预制体与灯光定位节点。</p>
 <p>本例配置一个圆形近光灯。<strong>VehicleLightAttachment</strong> 是序列化配置数据；挂载到 GameObject 的组件是 <strong>VehicleLightAttachmentMonoComponent</strong>。字段名保留 C# 原始标识符。</p>
 <h2 id="1-创建组件并绑定对象">1. 创建组件并绑定对象</h2>
 <ol>
 <li>在载具 prefab 中创建灯光物体，添加 <code>VehicleLightAttachmentMonoComponent</code>。展开 <code>lightAttachmentSlot</code> 和其中的 <code>attachment</code>，将灯光定位节点赋给 <code>lightTransform</code>。本例使用独立的 <code>Tutorial_Light.prefab</code>，节点名为 <code>LightOrigin</code>。</li>
 <li>同一对象上还需要 <code>VehicleAttachmentMonoComponent</code>：<code>attachmentSlotType</code> 设为 <code>Specific</code>，<code>specificAttachmentMonoComponent</code> 指向灯光组件。项目 CustomEditor 显示灯光 Inspector 时会自动补这个伴随组件；配方会显式创建并保存它。</li>
 </ol>
-<p>配置整车时，在 <code>MainBody</code> 下为左右近光、远光、刹车、倒车和转向灯各建定位节点。先校好一侧，再用 <strong>创建镜像 - Create Mirror</strong> 检查另一侧。要添加独立实例时可用 <strong>复制 - Duplicate</strong>。</p>
+<p>配置整车时，在 <code>MainBody</code> 下为左右近光、远光、刹车、倒车和转向灯各建定位节点。先校好一侧，再用 <strong>创建镜像 - Create Mirror</strong> 检查另一侧；它会复制尺寸、颜色和闪烁参数，交换 <code>LeftBlinker</code>、<code>RightBlinker</code> 与航行灯的红绿灯对，并通过 <code>mirrorLightCom</code> 互相关联。要添加独立实例时可用 <strong>复制 - Duplicate</strong>，复制件会清空 <code>mirrorLightCom</code>。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -194,8 +195,8 @@
 </details>
 <h2 id="2-形状与尺寸">2. 形状与尺寸</h2>
 <ol>
-<li>把形状设为 <code>Circle</code>；<code>Circle</code> 与 <code>HalfCircle</code> 显示 <code>radiusSize</code>，本例填 0.3。</li>
-<li>矩形改用 <code>rectSize</code>；<code>CustomShape</code> 改用 <code>customShapeRenderers</code>，现有 Light/AuthoringSamples 资源可作参考。</li>
+<li>把 <code>lightSizeType</code>（「灯光大小类型」）设为 <code>Circle</code>；<code>Circle</code> 与 <code>HalfCircle</code> 显示 <code>radiusSize</code>（「大小」），本例填 0.3。</li>
+<li>矩形改用 <code>rectSize</code>，对应 <code>RectSmall</code>、<code>RectMiddle</code> 或 <code>RectLarge</code>；<code>CustomShape</code> 改用 <code>customShapeRenderers</code>（「自定义外形」）。下拉列表只有 <code>Circle</code>、<code>HalfCircle</code>、<code>RectSmall</code>、<code>RectMiddle</code>、<code>RectLarge</code> 与 <code>CustomShape</code>，其余 <code>EVehicleLightSizeType</code> 取值供 DIY 灯具使用。</li>
 </ol>
 <p><img src="imgs/vehicle-light-component-shape.zh-CN.png" alt="真实 Inspector 中带编号高亮的配置字段"></p>
 <details class="tutorial-mcp">
@@ -229,9 +230,9 @@
 </details>
 <h2 id="3-外观与可见性">3. 外观与可见性</h2>
 <ol>
-<li><code>lightType</code> 选 <code>LowBeam</code>。点击 <strong>使用预设 - Set From Preset</strong> 可应用近光的基础色和 HDR 自发光。手动配色时分别编辑 <code>baseColor</code> 与 <code>emissionColor</code>。旧 VT-1A 图中的亮度和半径是该车的示例值。</li>
-<li>本例保持 <code>isAlwaysVisible = true</code>、<code>isBlinker = false</code>，关闭 <code>isAutoNaming</code>。勾选 <code>isBlinker</code> 后会显示频率与点亮比例。以 <code>blinkerFrequency = 1</code>、<code>blinkerStep = 0.5</code> 为例，每秒约亮半秒。</li>
-<li><code>lensEmitters</code> 是镜片眩光采样节点，最多 8 个。可在 <code>beamOrigin</code> 指定光束的单独原点，节点的局部 <strong>+Z</strong> 是出光方向。基础 Circle 可将两项留空。使用 <code>CustomShape</code> 时，可用 <strong>预览开灯/关灯</strong> 查看 Renderer 的切换。</li>
+<li><code>lightType</code>（「灯光类型」）选 <code>LowBeam</code>。点击 <strong>使用预设 - Set From Preset</strong> 可应用近光预设：基础色为白色，自发光为约 3.5 倍基础色的 HDR 值；其他灯光类型各有自己的预设。手动配色时分别编辑 <code>baseColor</code> 与 <code>emissionColor</code>。旧 VT-1A 图中的亮度和半径是该车的示例值。<code>NavigationLight</code>、<code>AntiCollisionLight</code>、<code>StrobeLight</code>、<code>LandingLight</code>、<code>TaxiLight</code> 是仅飞机使用的类型，由 <code>FlightLightManagementComponent</code> 控制；坦克灯具只用地面类型，清单见<a href="tank-light-settings.html">坦克灯光设置</a>。</li>
+<li>本例保持 <code>isAlwaysVisible = true</code>、<code>isBlinker = false</code>，关闭 <code>isAutoNaming</code>；开启 <code>isAutoNaming</code> 时，Inspector 会把 <code>lightTransform</code> 重命名为 <code>lightType</code> 名称，镜像灯还会加上 <code>R_</code> 或 <code>L_</code> 前缀。勾选 <code>isBlinker</code> 后会显示频率与点亮比例。以 <code>blinkerFrequency = 1</code>、<code>blinkerStep = 0.5</code> 为例，每秒约亮半秒。</li>
+<li><code>lensEmitters</code>（「发光点（留空沿用旧配置）」）是镜片眩光采样节点，最多 8 个。可在 <code>beamOrigin</code>（「光束节点（+Z 为最终出光方向）」）指定光束的单独原点，节点的局部 <strong>+Z</strong> 是出光方向；选好后在 Scene View 中调整箭头方向，确认最终出光方向。发光点放在灯面位置并使用本地 +Z 作为朝向。基础 Circle 可将两项留空。使用 <code>CustomShape</code> 时，可用 <strong>预览开灯</strong> 与 <strong>预览关灯</strong> 查看 Renderer 的切换。若灯具使用自带反光面，可先关闭 <code>isAlwaysVisible</code> 校对熄灯外观，再用 Inspector 的亮灯预览检查发光材质。</li>
 </ol>
 <p><img src="imgs/vehicle-light-component-appearance.zh-CN.png" alt="真实 Inspector 中带编号高亮的配置字段"></p>
 <details class="tutorial-mcp">
@@ -280,6 +281,8 @@
 <h2 id="4-检查">4. 检查</h2>
 <ol>
 <li>确认对象与 <code>lightTransform</code> 绑定、伴随运行时组件已保存、Circle 半径与颜色写入正确、<code>lensEmitters</code> 不超过 8 个；Inspector 截图只证明字段位置与取值，代表不了实际表现，仍需在游戏里再看一次。</li>
+<li>灯光 Inspector 会把校验错误显示为红色提示框，构建只复检填了发光点或 <code>beamOrigin</code> 的灯具，不通过时抛出 <code>BuildFailedException</code>；其余灯具构建时跳过，要靠 Inspector 的提示框发现问题。校验项包括：必须指定 <code>lightTransform</code>；<code>beamOrigin</code> 必须是它的子节点；Circle、HalfCircle 和矩形类型的尺寸必须是大于 0 的有限值；<code>CustomShape</code> 至少要有一个带网格的 Renderer；显式填写发光点后，每个灯面只能有一个材质槽和一个子网格；发光点不得重复且必须属于 <code>lightTransform</code>；<code>glareScale</code> 与 <code>glareWeight</code> 必须是非负有限值且总和大于 0；发光点不超过 8 个。</li>
+<li>保持 <code>VehicleAttachmentMonoComponent</code> 的 Inspector 打开时，场景视图会用 <code>emissionColor</code> 绘制灯面轮廓，用黄色框标出 <code>customShapeRenderers</code>，在每个发光点上绘制带编号的绿色圆盘和箭头，并在 <code>beamOrigin</code> 位置绘制带标签的青色箭头。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -323,6 +326,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-light-settings.html">坦克灯光设置</a>。</p>
 
 </article>
           </div>

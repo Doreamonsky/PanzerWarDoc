@@ -113,6 +113,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的模型预制体与炮塔节点。</p>
 <p>本教程改编自樱花的《坦克抛壳动画》。示例先在 Blender 准备炮塔下的弹壳和抛壳装置，再在 Unity 制作动画，最后用 Lua 将剪辑接到开火事件。</p>
 <h2 id="1-准备并导入模型">1. 准备并导入模型</h2>
 <p>在 Blender 中将弹壳放到炮塔内，设为炮塔的子级。本例将弹壳节点命名为 <code>Casing</code>。把抛壳装置的枢轴设在旋转中心。如果旋转轴和全局坐标轴不重合，可以放置并旋转一个空物体作为父级。本例用 <code>MechanismPivot</code> 表示这个空物体。</p>
@@ -167,8 +168,8 @@
 </code></pre>
 </details>
 <h2 id="2-制作并分配动画">2. 制作并分配动画</h2>
-<p>在 Unity 的 Animation 窗口中选择 prefab 根节点，创建 <code>Tutorial_ShellEject.anim</code> 剪辑。为 <code>Casing</code> 的局部 Position 添加起点、抛出和复位三个关键帧。本例在 0.2 秒沿局部 X 轴移动 0.35 个单位，在 0.4 秒回到起点。装置通过 <code>MechanismPivot</code> 的局部 Rotation 曲线在 0.2 秒转到 35° 的打开姿态，随后复位。</p>
-<p>将剪辑设为 <strong>Legacy</strong>，<code>Wrap Mode</code> 保持 <code>Default</code>。在根节点添加 <strong>Animation</strong>，指定默认剪辑并关闭 <strong>Play Automatically</strong>，让 Lua 控制播放。</p>
+<p>在 Unity 的 Animation 窗口中选择 prefab 根节点，创建 <code>Tutorial_ShellEject.anim</code> 剪辑。为 <code>Casing</code> 的局部 Position 添加起点、抛出和复位三个关键帧。本例在 0.2 秒沿局部 X 轴移动 0.35 个单位，在 0.4 秒回到起点。装置通过 <code>MechanismPivot</code> 的局部 Rotation 曲线在 0.2 秒绕其本地 X 轴转到 35° 的打开姿态，随后复位。</p>
+<p>剪辑必须是旧版动画剪辑（<code>AnimationClip.legacy</code> = true），<code>Wrap Mode</code> 保持 <code>Default</code>；非旧版剪辑在指定时会报错。在根节点添加 <strong>Animation</strong>，指定默认剪辑并关闭 <strong>Play Automatically</strong>，让 Lua 控制播放。</p>
 <p><img src="imgs/tank-shell-ejection-animation-animation.zh-CN.png" alt="Animation 组件的默认剪辑与播放设置"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -203,7 +204,7 @@
 </code></pre>
 </details>
 <h2 id="3-绑定开火事件">3. 绑定开火事件</h2>
-<p>在同一个根节点添加 <strong>LuaBehaviorMono</strong>，将以下脚本保存为 <code>PlayAnimationComponent.lua</code> 并赋给「行为脚本」。脚本在载具加载后监听第一个火力系统的开火事件。多炮载具应按实际火力列表选择索引。</p>
+<p>在同一个根节点添加 <strong>LuaBehaviorMono</strong>，将以下脚本保存为 <code>PlayAnimationComponent.lua</code> 并赋给「行为脚本」。脚本在载具加载后监听第一个火力系统的开火事件。多炮载具应按实际火力列表选择索引；超出范围的索引会被限制到列表最近的系统，而不是报错。</p>
 <pre><code class="lang-lua">Behavior()
 Property = {}
 
@@ -267,7 +268,7 @@ return PlayAnimationComponent
 </code></pre>
 </details>
 <h2 id="4-保存并核对">4. 保存并核对</h2>
-<p>保存 prefab，检查 <strong>Animation</strong> 和 <strong>LuaBehaviorMono</strong> 在同一个节点上，再核对默认剪辑、Legacy 设置和 Lua 引用。配方回读了位置曲线和旋转曲线。还需在完整载具上试射，确认开火回调和动画在游戏中按预期运行。</p>
+<p>保存 prefab，检查 <strong>Animation</strong> 和 <strong>LuaBehaviorMono</strong> 在同一个节点上，再核对默认剪辑、旧版动画标记、默认环绕模式和 Lua 引用。配方回读了位置曲线和旋转曲线。还需在完整载具上试射，确认开火回调和动画在游戏中按预期运行。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -328,6 +329,7 @@ return PlayAnimationComponent
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="hitbox-naming-conventions.html">伤害模型命名规则</a>。</p>
 
 </article>
           </div>

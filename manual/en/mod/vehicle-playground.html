@@ -96,17 +96,19 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="set-steam-game-folder.html">Set the Steam game folder</a>, and a <strong>VehicleData</strong> with its <strong>VehicleInfo</strong>.</p>
 <p>The playground loads mods in the Unity Editor so you can test a vehicle before installing it in the game. The project is for debugging only. Do not repackage it for distribution. Copyright belongs to WINDYVERSE PTE. LTD.</p>
 <h2 id="1-launch-the-playground">1. Launch the playground</h2>
 <ol>
 <li><a href="set-steam-game-folder.html">Set the Steam LuaProject path</a> in the SDK project and save your current scene.</li>
-<li>Select the target <strong>VehicleData</strong> in Project and click <strong>Drive</strong> near the bottom of its Inspector. After changing the model, HitBox, or key data, choose <strong>Drive (Repack)</strong> and confirm. Unity builds temporary assets for the vehicle, opens the playground, and enters Play mode.</li>
+<li>Select the target <strong>VehicleData</strong> in Project and click <strong>Drive</strong> near the bottom of its Inspector. The <strong>试驾模型质量 / Drive Model Quality</strong> dropdown above the buttons chooses <code>Default</code>, <code>High Quality</code> or <code>Low Quality</code>. After changing the model, HitBox, or key data, choose <strong>Drive (Repack)</strong> and confirm. Unity builds temporary assets for the vehicle, opens the playground, and enters Play mode.</li>
 <li>To open the field directly, use <strong>Framework - 框架 → 0. Home Page → Open Test Field</strong>. You can also double-click <code>Packages/com.shanghaiwindy.middlelayer/Tools/RuntimeDebugger/VehiclePlayground.unity</code>, check the damage-mode setting below, and enter <strong>Play</strong>.</li>
 </ol>
+<p>The buttons appear only while the vehicle data has no missing reference, and Drive resolves a <strong>VehicleInfo</strong> whose vehicle name equals the vehicle's <code>VehicleTextData</code> asset name, so create that asset first if the drive reports a missing vehicle.</p>
 <h2 id="2-choose-module-or-hp-damage">2. Choose module or HP damage</h2>
 <ol>
 <li>In Edit mode, expand <strong>RuntimeDebugTool</strong> in Hierarchy and select <strong>Scripts</strong>.</li>
-<li>Find <strong>Damage Mode</strong> on <strong>Editor Mode Startup</strong>. Leave it on <strong>Module Based</strong> to test armor and damaged components. Choose <strong>Health Based</strong> when a vehicle's internal modules are still incomplete.</li>
+<li>Find <strong>Damage Mode</strong> on <strong>Editor Mode Startup</strong>. Leave it on <strong>Module Based</strong> to test armor and damaged components. Choose <strong>Health Based</strong> when a vehicle's internal modules are still incomplete, and <strong>Hybrid Health Module Based</strong> between the two. The value is copied into <code>GameDataManager.DamageMode</code> when the playground boots, so change it in Edit mode.</li>
 <li>Enter <strong>Play</strong> and choose the vehicle. Check its steering, movement, turret and gun, then check that damage affects the expected part.</li>
 </ol>
 <h2 id="3-exit-and-test-again">3. Exit and test again</h2>
@@ -138,6 +140,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="multi-platform-build.html">Build for multiple platforms</a>.</p>
 
 </article>
           </div>

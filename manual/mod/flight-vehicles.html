@@ -112,6 +112,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="aircraft-import.html">从零导入一架飞机</a> 的模型与气动预制体，或自建的同结构预制体。</p>
 <ol>
 <li>在自己的模型上准备三段动画。<strong>Flying</strong> 保存收起的常态，<strong>Gear</strong> 保存收放过渡，<strong>Landing</strong> 保存展开的常态。动画绑定路径从飞机气动预制体的 <strong>Refer</strong> 节点计算。</li>
 </ol>
@@ -432,7 +433,7 @@
 </code></pre>
 </details>
 <ol start="2">
-<li>创建 <strong>Animator Override Controller</strong>，将 SDK 的 <code>Assets/Template-Flight/Collision/BF-110.controller</code> 设为基础控制器。给 <strong>BF-110_Flying</strong>、<strong>BF-110_Gear</strong> 和 <strong>BF-110_Landing</strong> 分别绑定刚制作的动画。沿用模板时，Gear 动画正向从展开到收起，倒放时展开。</li>
+<li>创建 <strong>Animator Override Controller</strong>，将 SDK 的 <code>Assets/Template-Flight/Collision/BF-110.controller</code> 设为基础控制器。Override 列出的是模板的三个动画片段 <strong>BF-110_Flying</strong>、<strong>BF-110_Gear</strong> 和 <strong>BF-110_Landing</strong>，分别换成刚制作的动画；基础控制器里的状态是 <code>Flying</code>、<code>Landing</code> 和共用同一个 <code>BF-110_Gear</code> 片段的 <code>GearUp</code>、<code>GearDown</code>。沿用模板时，Gear 动画正向从展开到收起，倒放时展开。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -796,6 +797,8 @@
 </code></pre>
 </details>
 <p>用 Lua 驱动其他机体动画时，可参考<a href="lua-api2-engine-gear.html">起落架事件</a>。</p>
+<p>本节针对用 Animator 自己做起落架动画的载具。<a href="aircraft-import.html">从零导入一架飞机</a> 的导入工具会在气动预制体 <strong>Dynamics</strong> 节点的 <code>DynamicReferenceManager</code> 上写入起落架数据 <code>LandingGearData</code>，这类飞机不用再挂 Animator：两者同时存在时校验会报 <code>Refer has an Animator beside the landing gear data: two clocks for one gear</code> 的 WARN。</p>
+<p>下一步：<a href="aircraft-offline-ab.html">飞机参数离线仿真与 A/B 对比</a>（可选），之后是<a href="multi-platform-build.html">多平台打包</a>。</p>
 
 </article>
           </div>

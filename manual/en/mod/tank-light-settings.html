@@ -123,12 +123,13 @@
 }
 </code></pre>
 </details>
-<p>This guide is for players who already have a <a href="vehicle-basics.html">working tank</a> and want to install lights, configure beams and light types in Unity, then verify the result in game.</p>
+<p>Prerequisites: a tank and its <strong>MainBody</strong> node from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
+<p>This page installs lights on a tank, configures beams and light types in Unity, and verifies the result in game.</p>
 <h2 id="1-attach-lights-with-customshape">1. Attach lights with CustomShape</h2>
 <p>Under <strong>MainBody</strong>, create a separate child node for the left light and another for the right light. Each light root needs <code>VehicleLightAttachmentMonoComponent</code>, plus <code>VehicleAttachmentMonoComponent</code> with <strong>attachmentSlotType</strong> set to <strong>Specific</strong> and <strong>specificAttachmentMonoComponent</strong> pointing at the former. The custom editor adds the companion component while drawing the light node, so confirm the link exists before you save.</p>
 <p>Next, configure the slot data. Assign the light mount transform in <code>lightAttachmentSlot.attachment.lightTransform</code> (<strong>灯光位置</strong> / <strong>Light Transform</strong>).</p>
 <p>For multi-lens lights you can start from our Array4 sample as a teaching reference, or create separate <strong>LensSurface</strong> children under <strong>lightTransform</strong>, each using <strong>MeshFilter</strong> and <strong>MeshRenderer</strong> with the lamp material. See the <a href="vehicle-light-component.html">light component guide</a> for presets, duplication and mirroring.</p>
-<p>Then set <code>lightSizeType</code> (<strong>灯光大小类型</strong> / <strong>Light Size Type</strong>) to <strong>CustomShape</strong>. <strong>Circle</strong> and <strong>HalfCircle</strong> use <code>radiusSize</code>, <strong>RectSmall</strong>, <strong>RectMiddle</strong> and <strong>RectLarge</strong> use <code>rectSize</code>, and <strong>CustomShape</strong> uses <code>customShapeRenderers</code>.</p>
+<p>Then set <code>lightSizeType</code> (<strong>灯光大小类型</strong> / <strong>Light Size Type</strong>) to <strong>CustomShape</strong> and put the lamp-face renderers in <code>customShapeRenderers</code> (<strong>自定义外形</strong> / <strong>Custom Shape</strong>). The full list of size types and the fields each one uses is in the <a href="vehicle-light-component.html">light component guide</a>.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -154,9 +155,8 @@
 </code></pre>
 </details>
 <h2 id="2-aim-the-light-and-set-the-type">2. Aim the light and set the type</h2>
-<p>The Array4 sample uses four lens renderers, four emitter transforms and one beam origin. <code>lensEmitters</code> carries the label <strong>发光点（留空沿用旧配置）</strong> / <strong>Emitters (empty uses legacy placement)</strong>. Use up to eight unique child transforms under <strong>lightTransform</strong>, keep <code>glareScale</code> and <code>glareWeight</code> finite and non-negative with a positive total weight, and give each lens one material and one submesh when you fill emitters explicitly. Place emitters at the lamp faces and use local +Z as the forward direction.</p>
-<p><code>beamOrigin</code> carries the label <strong>光束节点（+Z 为最终出光方向）</strong> / <strong>Beam origin (+Z is the final beam direction)</strong>. It is an optional child node, so orient the arrows in Scene View to confirm the final beam direction.</p>
-<p>Set <code>lightType</code> (<strong>灯光类型</strong> / <strong>Light Type</strong>) to <strong>LowBeam</strong>, <strong>HighBeam</strong>, <strong>PositionLight</strong>, <strong>BrakeLight</strong>, <strong>ReverseLight</strong>, <strong>LeftBlinker</strong> or <strong>RightBlinker</strong>. Fill colors with <strong>Set From Preset</strong> when the interface offers it, and keep <code>baseColor</code> and <code>emissionColor</code> separate. <code>isBlinker</code> exposes a frequency and an on fraction, so frequency 1 with fraction 0.5 produces half a second on per second. <strong>CustomShape</strong> offers a preview for lights on and off.</p>
+<p>This page only picks the type for a tank lamp. Values and limits for <code>lensEmitters</code>, <code>beamOrigin</code>, colors and blink settings are in the <a href="vehicle-light-component.html">light component guide</a>.</p>
+<p>Set <code>lightType</code> (<strong>灯光类型</strong> / <strong>Light Type</strong>) to the tank's purpose: <strong>LowBeam</strong>, <strong>HighBeam</strong>, <strong>PositionLight</strong>, <strong>BrakeLight</strong>, <strong>ReverseLight</strong>, <strong>LeftBlinker</strong> or <strong>RightBlinker</strong>. <strong>使用预设 - Set From Preset</strong> fills <code>baseColor</code> and <code>emissionColor</code> for the selected type; tune them against the real lamp.</p>
 <p><img src="../../mod/imgs/tank-light-settings-light-fields.en.png" alt="Shape, lens renderers and beam references for the lamp array"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -177,8 +177,8 @@
 </code></pre>
 </details>
 <h2 id="3-test-and-diagnose">3. Test and diagnose</h2>
-<p>Save and repack the mod, then drive in a dim test scene and compare switchable beams, brake and reverse lights, and the indicators using the assigned controls. If a lens glows but the beam points the wrong way, check the local +Z direction of <code>beamOrigin</code>. If no light appears, check the slot, renderer, material and child references in the actual mod prefab before you adjust HDR.</p>
-<p>This workflow has two stages: the editor recipe checks the asset wiring, and a player session verifies runtime behavior.</p>
+<p>Save and repack the mod, then drive in a dim scene in the <a href="vehicle-playground.html">Vehicle Playground</a> and compare switchable beams, brake and reverse lights, and the indicators using the assigned controls. If a lens glows but the beam points the wrong way, check the local +Z direction of <code>beamOrigin</code>. If no light appears, check the slot, renderer, material and child references in the actual mod prefab before you adjust HDR.</p>
+<p>This workflow has two stages: the editor recipe checks the asset wiring, and a player session verifies runtime behavior. The build re-checks only lamps that have emitters or a <code>beamOrigin</code> and fails on an invalid one; other lamps are flagged only in the Inspector; the checks are listed in the <a href="vehicle-light-component.html">light component guide</a>.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -221,6 +221,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-radar-settings.html">Tank Radar Settings</a>.</p>
 
 </article>
           </div>

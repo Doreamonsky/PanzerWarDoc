@@ -274,8 +274,9 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="multi-platform-build.html">多平台打包</a>、<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>。需要 Windows 平台构建和可用的 Steam 账号。</p>
 <ol>
-<li>按<a href="multi-platform-build.html">多平台打包</a>准备 Windows 资产。在关联的 <strong>ModPackageData</strong> 的 <strong>Ship Type</strong> 勾选 <strong>Workshop</strong>，再构建。构建器会在模组包的同级目录生成以 <code>_ShipSteam</code> 结尾的文件夹。上传时选择该目录中的模组内容。</li>
+<li>按<a href="multi-platform-build.html">多平台打包</a>准备 Windows 资产。在关联的 <strong>ModPackageData</strong> 的 <strong>发布类型</strong> 勾选 <strong>Workshop</strong>，再构建。构建器会在模组包的同级目录生成以 <code>_ShipSteam</code> 结尾的文件夹（授权加密的模组不会生成）。上传时选择该目录中的模组内容。</li>
 </ol>
 <p><img src="imgs/upload-to-steam-workshop-shipping.zh-CN.png" alt="发布类型中的 Workshop 选项"></p>
 <details class="tutorial-mcp">
@@ -484,6 +485,7 @@
 <li>在游戏的 Steam 安装目录运行 <code>Mod-PW-Uploader/PW-Mod-Uploader.exe</code>。新模组选择创建条目，更新时选择自己已有的条目。设置内容、标题、简介、标签和可见范围，使用小于 1 MB 的预览图。</li>
 <li>在正确的 Steam 账号下确认并提交。若 Steam 要求接受协议，先打开提示中的协议。上传完成后打开工坊条目核对状态和可见性。<a href="https://partner.steamgames.com/doc/api/ISteamUGC#SubmitItemUpdateResult_t">Steamworks 创意工坊接口</a></li>
 </ol>
+<p>下一步：<a href="encrypted-mods.html">构建加密模组</a>（可选）。</p>
 
 </article>
           </div>

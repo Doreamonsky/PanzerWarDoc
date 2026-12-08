@@ -110,6 +110,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的碰撞预制体与负重轮层级。</p>
 <p><strong>TrackIK</strong> 让悬挂臂随负重轮的位移旋转。以下用同一模型 prefab 内的一根悬挂臂和一个负重轮演示。</p>
 <h2 id="1-准备模型层级">1. 准备模型层级</h2>
 <p>把悬挂臂拆成独立节点，将转轴放在车体连接处。在 <code>MainBody</code> 下准备 <code>SuspensionArm</code> 和 <code>RoadWheel</code>。在同一模型 prefab 内新建空节点 <code>StandardUCS</code>，将它的上轴和右轴分别对齐到车体的上方和侧方。负重轮应位于悬挂臂转轴前方。本例将轮节点放在局部坐标 <code>(0, -0.25, 1)</code>。</p>
@@ -163,7 +164,7 @@
 </code></pre>
 </details>
 <h2 id="2-配置-trackik">2. 配置 TrackIK</h2>
-<p>在 <code>SuspensionArm</code> 上添加 <strong>TrackIK</strong>，将「目标负重轮」设为 <code>RoadWheel</code>，将「参考坐标系」设为 <code>StandardUCS</code>。本例将高度设为 <code>0.1</code>，翻转符号设为 <code>1</code>。</p>
+<p>在 <code>SuspensionArm</code> 上添加 <strong>TrackIK</strong>，将「目标负重轮」设为 <code>RoadWheel</code>，将「参考坐标系」设为 <code>StandardUCS</code>。本例将高度设为 <code>0.1</code>，翻转符号设为 <code>1</code>。「高度」沿参考坐标系的上轴抬高瞄准点，正值让手臂朝上偏；「翻转符号」只接受 <code>-1</code> 或 <code>1</code>，左右镜像的一侧用 <code>-1</code>。</p>
 <p>保持「使用旋转包装节点」开启。运行时会在转轴处创建包装节点，用它的局部 Z+ 对准目标方向，同时保留网格相对于包装节点的初始摆放。关闭时脚本直接旋转悬挂臂，因此模型自身的 Z+ 要沿悬挂臂前向。</p>
 <p>对左右两侧的所有悬挂臂重复配置。以旧版 KV-2 示例为例，<code>MainBody/TrackIK_011</code> 指向左侧第六个负重轮 <code>L6</code>，参考坐标系使用模型根节点下的 <code>StandardUCS</code>。每根臂应按实际位置绑定对应轮子。旧图的 Height 为 <code>0</code>，本页教学值 <code>0.1</code> 用于演示高度偏移。</p>
 <p><img src="imgs/track-ik-suspension-ik.zh-CN.png" alt="悬挂臂的目标轮、参考坐标与包装节点选项"></p>
@@ -207,7 +208,7 @@
 </code></pre>
 </details>
 <h2 id="3-保存并核对">3. 保存并核对</h2>
-<p>在碰撞预制体的 Prefab Mode 保存并退出，重新检查每根臂的两个 Transform 引用。Scene 视图选中悬挂臂时，可用它指向负重轮的连线核对绑定。修改后重新打包，开进<a href="vehicle-playground.html">测试场</a>观察悬挂转向和高度偏移。</p>
+<p>在碰撞预制体的 Prefab Mode 保存并退出，重新检查每根臂的两个 Transform 引用。两个引用缺一个时脚本既不旋转也不报错，所以先确认「目标负重轮」和「参考坐标系」都已赋值。Scene 视图选中悬挂臂时，可用它指向负重轮的连线核对绑定。修改后重新打包，开进<a href="vehicle-playground.html">测试场</a>观察悬挂转向和高度偏移。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -259,6 +260,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="spg-td-hydraulic-suspension.html">配置自行火炮、坦克歼击车与 Strv 液压悬挂</a>。</p>
 
 </article>
           </div>

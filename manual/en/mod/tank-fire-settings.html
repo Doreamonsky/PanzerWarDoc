@@ -151,12 +151,13 @@
 }
 </code></pre>
 </details>
-<p>Once your <a href="vehicle-basics.html">first tank</a> can drive, configure its main gun and firing effects. See <a href="tank-ammo-effects.html">ammunition and effects</a> for projectile flight, penetration and impact effects.</p>
+<p>Prerequisites: a driveable tank from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
+<p>See <a href="tank-ammo-effects.html">ammunition and effects</a> for projectile flight, penetration and impact effects.</p>
 <h2 id="1-find-the-gun-data-the-vehicle-uses">1. Find the gun data the vehicle uses</h2>
 <ol>
-<li>Select the vehicle's <strong>VehicleTextData</strong> in Project and open the <strong>Fire</strong> tab.</li>
-<li>Check <strong>Shared Gun Data</strong> (<code>sharedGunData</code>). With an empty reference, edit the local <strong>Tank Fire Params</strong> (<code>TFParameter</code>). If a <strong>SharedGunData</strong> asset is assigned, open that asset and expand its <code>tankFireParameter</code>. The game reads the shared asset first. To tune one vehicle, duplicate the asset and assign the copy to that vehicle.</li>
-<li>Click <strong>+</strong> in <strong>Bullet Data</strong> (<code>bulletData</code>) and drag the first test round into slot 0. Assign an existing sound asset to <strong>Bullet Sound</strong> (<code>fmodBulletSound</code>) and select <strong>Muzzle Middle</strong> for <strong>Muzzle Fire</strong> (<code>muzzleFire</code>).</li>
+<li>Select the vehicle's <strong>VehicleTextData</strong> in Project and open the <strong>开火 - Fire</strong> tab.</li>
+<li>Check <strong>Shared Gun Data</strong> (<code>sharedGunData</code>). With an empty reference, edit the local <strong>Tank Fire Params</strong> (<code>TFParameter</code>). If a <strong>SharedGunData</strong> asset is assigned, open that asset and expand its <code>tankFireParameter</code> (<strong>Click to expand</strong>). The game reads the shared asset first. To tune one vehicle, duplicate the asset and assign the copy to that vehicle.</li>
+<li>Click <strong>+</strong> in <strong>Bullet Data</strong> (<code>bulletData</code>) and drag the first test round into slot 0. Pick an existing <code>BulletFmodSound</code> asset from the type dropdown on <strong>Bullet Sound</strong> (<code>fmodBulletSound</code>); the first entry, <strong>空 - None</strong>, plays nothing. Select <strong>Muzzle Middle</strong> for <strong>Muzzle Fire</strong> (<code>muzzleFire</code>).</li>
 <li>Check <code>FFPoint</code> and <code>EffectStart</code> in the model. Position them at the muzzle and point their local +Z down the line of fire. Use the <a href="vehicle-basics.html">first-tank model setup</a> as a reference, then check each secondary turret's own firing points.</li>
 </ol>
 <p><img src="../../mod/imgs/tank-fire-settings-gun-fields.en.png" alt="Main gun ammunition and muzzle effect references"></p>
@@ -196,7 +197,7 @@
 </code></pre>
 </details>
 <h2 id="2-set-the-reload-mode-and-dispersion">2. Set the reload mode and dispersion</h2>
-<p>Set <strong>Fire State</strong> (<code>fireState</code>) to <strong>Standard</strong>, <strong>Reload Time</strong> (<code>ReloadTime</code>) to 6 seconds and <strong>Ammo Count</strong> (<code>AmmoCount</code>) to 30 rounds. Ammo Count configures the gun's reserve. If you switch modes, fill in the timing fields for the new mode.</p>
+<p>Set <strong>Fire State</strong> (<code>fireState</code>) to <strong>Standard</strong>, <strong>Reload Time</strong> (<code>ReloadTime</code>) to 6 seconds and <strong>Ammo Count</strong> (<code>AmmoCount</code>) to 30 rounds. Ammo Count is the gun's total reserve; without a stored player ammunition arrangement it is split evenly across the rounds listed in Bullet Data. If you switch modes, fill in the timing fields for the new mode.</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +208,7 @@
 <tbody>
 <tr>
 <td>Standard</td>
-<td><code>ReloadTime</code> sets the standard reload time in seconds. <code>hasSlot</code> shows <strong>Slot Count</strong> and <strong>Slot Duration</strong> for weapons with a burst window.</td>
+<td><code>ReloadTime</code> sets the standard reload time in seconds.</td>
 </tr>
 <tr>
 <td>Advance</td>
@@ -219,13 +220,15 @@
 </tr>
 <tr>
 <td>Energy</td>
-<td>Under <code>energyFire</code>, configure the energy per shot (<code>perShotEnergy</code>), capacity (<code>totalEnergy</code>), shot interval (<code>perShotInterval</code>), and effect duration (<code>vfxDuration</code>).</td>
+<td>Under <code>energyFire</code>, configure the energy per shot (<code>perShotEnergy</code>), the total energy budget (<code>totalEnergy</code>), shot interval (<code>perShotInterval</code>), and effect duration (<code>vfxDuration</code>).</td>
 </tr>
 </tbody>
 </table>
+<p><code>hasSlot</code> (<strong>Has Slot</strong>) is independent of the fire state and can be set in any mode. Enabling it reveals <code>slotCount</code> (<strong>Slot Count</strong>) and <code>slotDuration</code> (<strong>Slot Duration</strong>): one trigger pull fires <code>slotCount</code> rounds, and the gap between rounds is <code>slotDuration</code> / <code>slotCount</code> seconds.</p>
 <p><img src="../../mod/imgs/tank-fire-settings-reload-fields.en.png" alt="Reload duration and total ammunition in Simple mode"></p>
-<p>The <strong>Dispersion</strong> area has two sets of controls. The outer <code>dispersion</code> field governs fixed spread, with a standard deviation at 100 m of 100 times that value. Expand <strong>Spread</strong> (<code>fireSpread</code>) for the shrinking reticle mode. The example sets <code>aimTime</code> to 2 seconds and <code>dispersion</code> to 0.35. A larger <code>aimTime</code> slows convergence. A positive value also marks the spread profile as configured.</p>
-<p><code>moveSpreadCoff</code>, <code>traverseSpreadCoff</code>, <code>gunSpreadCoff</code>, <code>afterFiredCoff</code>, and <code>damagedCoff</code> control the effect of motion, hull traverse, gun motion, firing, and damage. Keep the working sample coefficients for the first test, then tune them one at a time. See <a href="fixed-angle-reload.html">fixed-angle reload</a> to return the gun to a set angle during reloading.</p>
+<p>The <strong>精度- Dispersion</strong> group holds two sets of parameters. The outer <code>dispersion</code> (<strong>Dispersion</strong>) applies while the game setting <strong>RNG Accuracy (WoT Mode)</strong> (<code>GameDataManager.DispersionMode</code>) is off; with that mode on, the game uses <code>dispersion</code> inside <strong>Spread</strong> (<code>fireSpread</code>) instead. Both numbers are the spread coefficient at 100 m (about 1.96 standard deviations), and the hit radius is distance ÷ 100 × that coefficient × the current spread state. The example only changes the values inside <code>fireSpread</code>; the outer <code>dispersion</code> keeps its value and applies only while the mode is off.</p>
+<p>Expanding <strong>Spread</strong> (<code>fireSpread</code>) configures the shrinking-reticle mode: set <code>aimTime</code> to 2 seconds and <code>fireSpread.dispersion</code> to 0.35. The reticle converges over <code>aimTime</code>, and a larger value converges more slowly. Only a positive <code>aimTime</code> marks the profile as configured: with the RNG accuracy mode on, <code>TankFire.InitializeParam</code> replaces the whole profile with <code>FireSpreadParameter.GetDefault(caliber)</code> and sets the outer <code>dispersion</code> to 0.35 when it is not configured, so fill in <code>aimTime</code> before tuning the coefficients.</p>
+<p><code>moveSpreadCoff</code>, <code>traverseSpreadCoff</code>, <code>gunSpreadCoff</code>, and <code>afterFiredCoff</code> control the effect of motion, hull traverse, gun motion, and firing. <code>damagedCoff</code> can be filled in, but the tank spread calculation does not use it at present. Keep the working sample coefficients for the first test, then tune them one at a time. See <a href="fixed-angle-reload.html">fixed-angle reload</a> to return the gun to a set angle during reloading.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -319,7 +322,7 @@
 </code></pre>
 </details>
 <h2 id="3-check-the-gun-in-the-test-range">3. Check the gun in the test range</h2>
-<p>Save the asset and rebuild the test vehicle. Stop on level ground and fire a round from slot 0. Check the projectile leaves the muzzle, the sound and flash line up, the counter drops by one, and the gun can fire again after about 6 seconds. Compare groups of shots while moving, traversing, and stationary. For a magazine gun, time both the short reload inside the magazine and the long reload after it is empty.</p>
+<p>Save the asset and rebuild, then test-drive in the <a href="vehicle-playground.html">Vehicle Playground</a>. Stop on level ground and fire a round from slot 0. Check the projectile leaves the muzzle, the sound and flash line up, the counter drops by one, and the gun can fire again after about 6 seconds. Compare groups of shots while moving, traversing, and stationary. For a magazine gun, time both the short reload inside the magazine and the long reload after it is empty.</p>
 <ul>
 <li>If the changes have no effect, check whether <strong>Shared Gun Data</strong> overrides the local settings and confirm that the range loaded the rebuilt package.</li>
 <li>If the gun aims but cannot fire, check the ammo list, remaining rounds, reload state, and weapon group.</li>
@@ -368,6 +371,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="tank-ammo-effects.html">Tank ammunition, projectile effects and impacts</a>.</p>
 
 </article>
           </div>

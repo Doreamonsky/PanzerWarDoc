@@ -215,15 +215,16 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的模型预制体。</p>
 <p>在载具的模型 prefab 中，使用 <strong>VehicleAttachmentMonoComponent</strong> 的通用挂载槽配置外置弹药模型和防浪板。载具打包时会从模型层级收集这些挂载。</p>
 <h2 id="1-连接外置弹药模型">1. 连接外置弹药模型</h2>
 <p>在模型 prefab 内添加一个 <strong>VehicleAttachmentMonoComponent</strong>，将 <code>Attachment Slot Type</code> 保持为 <code>Universal</code>。展开「插槽」，在类型下拉菜单中选择 <strong>VehicleAmmoVisualAttachment</strong>。</p>
 <ol>
-<li>将「弹药可视化类型」设为 <code>Show Hide</code>。</li>
-<li>将「连接炮管唯一 ID」填为对应火炮模块的 GUID。图中是教学占位值。</li>
+<li>将「弹药可视化类型」设为 <code>ShowHide</code>。该模式下，连接的火炮处于已装填状态时模型显示，射击后直到装填完成前隐藏。</li>
+<li>将「连接炮管唯一 ID」填为对应火炮模块的 GUID。该 GUID 必须能解析到 <code>TankFire</code> 模块，匹配不到时挂载不会做任何事。图中是教学占位值。</li>
 <li>把 prefab 中的外置弹药物体拖到「显示模型」。本例物体为 <code>ExternalShell</code>。</li>
 </ol>
-<p>如需让模型跟随发射出的弹体，可选 <code>Follow Bullet</code>。此时才会显示跟随偏移和指定开火点的字段。</p>
+<p>如需让模型跟随发射出的弹体，可选 <code>FollowBullet</code>。此时才会显示 <code>followOffset</code>、<code>isSpecificFirePoint</code> 和 <code>specificFirePointIndex</code>。</p>
 <p><img src="imgs/native-vehicle-components-ammo.zh-CN.png" alt="弹药外观类型、模块 GUID 与显示模型"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -271,8 +272,8 @@
 </code></pre>
 </details>
 <h2 id="2-设置防浪板">2. 设置防浪板</h2>
-<p>在模型内另加一个通用挂载，选择 <strong>VehicleWaveShieldAttachment</strong>。将防浪板的转轴指定给「防浪板」字段。本例使用 <code>ShieldPivot</code>，将「默认角度」设为 0°、「激活角度」设为 35°、「角速度」设为每秒 30°。</p>
-<p>在场景视图可以通过红线和黄线检查两种姿态。船只控制器的启用状态决定运行时防浪板转向哪个姿态。</p>
+<p>在模型内另加一个通用挂载，选择 <strong>VehicleWaveShieldAttachment</strong>。将防浪板的转轴指定给「防浪板」（<code>waveShieldTransform</code>）。本例使用 <code>ShieldPivot</code>，将「默认角度」设为 0°、「激活角度」设为 35°、「角速度」设为每秒 30°。两个角度都绕转轴本地 X 轴旋转（<code>Quaternion.Euler(angle, 0, 0)</code>）。</p>
+<p>保持 <code>VehicleAttachmentMonoComponent</code> 的 Inspector 打开时，场景视图会从转轴绘制表示默认姿态的红线和表示激活姿态的黄线。船只控制器的 <code>isShipControllerActive</code> 状态决定运行时防浪板转向哪个姿态。</p>
 <p><img src="imgs/native-vehicle-components-shield.zh-CN.png" alt="防浪板转轴与角度"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -359,7 +360,7 @@
 </code></pre>
 </details>
 <h2 id="4-重新生成载具并打包">4. 重新生成载具并打包</h2>
-<p>在 <strong>VehicleData</strong> 中确认 <code>MainModel</code> 引用了修改后的模型，再重新生成打包 prefab。检查防浪板挂载是否生成了 <code>DefaultAngle</code> 和 <code>ActivateAngle</code> 两个姿态节点，随后用链接了这辆车 <strong>VehicleInfo</strong> 的构建管线生成模组包。数据和管线的创建见<a href="vehicle-basics.html">载具基础配置</a>。</p>
+<p>在 <strong>VehicleData</strong> 中确认 <code>MainModel</code> 引用了修改后的模型，再重新生成打包 prefab。检查防浪板挂载是否在转轴的父节点下生成了 <code>DefaultAngle</code> 和 <code>ActivateAngle</code> 两个姿态节点，随后用链接了这辆车 <strong>VehicleInfo</strong> 的构建管线生成模组包。数据和管线的创建见<a href="vehicle-basics.html">载具基础配置</a>。</p>
 <p>配方在完整载具副本上核对姿态节点、外置弹药引用及 Windows 教学包。游戏中的动作与显示效果留待实机查看。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -735,6 +736,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="vehicle-hatches.html">载具舱门配置教程</a>。</p>
 
 </article>
           </div>

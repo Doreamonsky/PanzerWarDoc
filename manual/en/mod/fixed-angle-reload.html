@@ -137,9 +137,10 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the gun parameters (<code>SharedGunData</code> or <code>TFParameter</code>) from <a href="tank-fire-settings.html">Tank gun setup, firing and reloading</a>.</p>
 <p>Fixed-angle reload uses the gun buff <code>TankFireSpecificAngleReloadBuff</code>. After firing or switching shell type, it can wait for a configured delay, constrain turret angles and scale rotation speeds. The constraint is removed after reloading finishes.</p>
 <h2 id="1-prepare-shared-gun-parameters">1. Prepare shared gun parameters</h2>
-<p>In the Project window choose <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据 &gt; Gun - 炮管</code> to create <code>SharedGunData</code>. Expand <code>tankFireParameter</code> and find the Buffs reference list, <code>buffRefs</code>.</p>
+<p>In the Project window choose <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Shared Data - 共享数据 &gt; Gun - 炮管</code> to create <code>SharedGunData</code>. Expand <code>tankFireParameter</code> (<strong>Click to expand</strong>) and find the Buffs reference list, <code>buffRefs</code>.</p>
 <p>This recipe copies an existing gun configuration to preserve its initialization data. Editing shared gun data affects all referencing vehicles. For a change to one vehicle, create a separate shared-data copy, or clear that vehicle's <code>sharedGunData</code> before editing its own <code>TFParameter</code>.</p>
 <p><img src="../../mod/imgs/fixed-angle-reload-gun.en.png" alt="Fixed-angle reload SafeRef on a shared gun"></p>
 <details class="tutorial-mcp">
@@ -168,7 +169,7 @@
 </code></pre>
 </details>
 <h2 id="2-add-the-fixed-angle-reload-buff">2. Add the fixed-angle reload buff</h2>
-<p>In the main gun's <strong>Tank Fire Params → Misc Settings → Buffs</strong> (<code>buffRefs</code>), click <strong>+</strong>. Open the entry's <strong>Value</strong> type menu and pick <code>TankFireSpecificAngleReloadBuff</code>. Expand it and enter the sample values:</p>
+<p>In the main gun's <strong>杂项设置 - Misc Settings → Buffs</strong> (<code>buffRefs</code>), click <strong>+</strong>. Open the type dropdown on the entry's <strong>Value</strong> field and pick <code>TankFireSpecificAngleReloadBuff</code>. Expand it and enter the sample values:</p>
 <table>
 <thead>
 <tr>
@@ -178,32 +179,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>hasDelay</code> / <code>delay</code></td>
+<td><code>hasDelay</code> (Has Delay) / <code>delay</code> (Delay Time (s))</td>
 <td>Enable the delay and set it to 0.5 seconds</td>
 </tr>
 <tr>
-<td><code>isTraverseLocked</code></td>
+<td><code>isTraverseLocked</code> (Lock Traverse)</td>
 <td>Enable Lock Traverse</td>
 </tr>
 <tr>
-<td><code>hasSpecificTraverseAngle</code> / <code>specificTraverseAngle</code></td>
+<td><code>hasSpecificTraverseAngle</code> (Use Specific Traverse Angle) / <code>specificTraverseAngle</code> (Specific Traverse Angle (°))</td>
 <td>Enable the specific traverse angle and set 0 degrees</td>
 </tr>
 <tr>
-<td><code>hasSpecificElevationAngle</code> / <code>specificElevationAngle</code></td>
+<td><code>hasSpecificElevationAngle</code> (Use Specific Elevation Angle) / <code>specificElevationAngle</code> (Specific Elevation Angle (°))</td>
 <td>Enable the specific elevation angle and set 5 degrees</td>
 </tr>
 <tr>
-<td><code>isOverrideTraverseSpeed</code> / <code>overrideTraverseSpeedCoff</code></td>
+<td><code>isOverrideTraverseSpeed</code> (Override Traverse Speed) / <code>overrideTraverseSpeedCoff</code> (Traverse Speed Coff)</td>
 <td>Override traverse speed with -0.5, a 50% reduction</td>
 </tr>
 <tr>
-<td><code>isOverrideElevationSpeed</code></td>
+<td><code>isOverrideElevationSpeed</code> (Override Elevation Speed)</td>
 <td>Leave disabled to preserve elevation speed</td>
 </tr>
 </tbody>
 </table>
-<p>Each switch controls its corresponding field. With traverse locked, the turret holds the configured angle or the angle at the start of the reload state. With traverse unlocked, the turret continues following the aim point. Elevation independently holds its configured angle or its angle on entry. Click <strong>Save</strong> on the reference entry, then save the gun asset.</p>
+<p>Each switch controls its corresponding field, and a disabled switch hides it. The delay starts from <code>TankFire.OnFired</code> (firing) or <code>OnToggleBulletID</code> (switching shell type); the buff does not re-enter while the gun is already in the fixed-angle reload state. With traverse locked, the turret holds the configured angle or the angle at the start of the reload state. With traverse unlocked, the turret continues following the aim point. Elevation independently holds its configured angle or its angle on entry. Click <strong>Save</strong> on the reference entry, then save the gun asset.</p>
 <p>The current list is <code>AbstractTankFireBuffCasterSafeRef[]</code>; the legacy <code>buffs</code> field is deprecated. The MCP recipe creates a real SafeRef entry by supplying both its type and configuration JSON.</p>
 <p><img src="../../mod/imgs/fixed-angle-reload-fields.en.png" alt="Fixed-angle reload traverse, elevation and speed coefficient"></p>
 <details class="tutorial-mcp">
@@ -306,6 +307,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="sight-mod.html">Create a vehicle sight mod</a>.</p>
 
 </article>
           </div>

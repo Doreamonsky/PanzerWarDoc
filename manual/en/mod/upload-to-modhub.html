@@ -108,23 +108,24 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="multi-platform-build.html">multi-platform builds</a>, <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>.</p>
 <p>Send a finished package to ModHub to manage release through the service.</p>
 <h2 id="open-the-upload-center">Open the upload center</h2>
 <ol>
 <li>In Unity, open <strong>Framework → Editor Tools</strong> (Ctrl+G).</li>
 <li>Choose <strong>04. Mod &amp; Build → ModPackage Upload Center</strong>.</li>
-<li>Sign in through the panel's account section. If a <strong>Save Account</strong> option is offered, use it only on a machine you trust.</li>
+<li>Pick a saved account in the panel's <strong>Account</strong> field. Accounts are signed in under <strong>01. ♥ Core Tools/♥ Account Login</strong> and saved on this machine, so do that only on a machine you trust.</li>
 </ol>
 <h2 id="select-the-package">Select the package</h2>
 <ul>
 <li>Fill in the <code>.modpack</code> file field, or the folder field. A folder is searched recursively for <code>*.modpack</code> files.</li>
 <li>Build a separate package for each supported Unity build target, such as Windows (StandaloneWindows64), Android, or iOS. <a href="multi-platform-build.html">Multi-platform builds</a></li>
-<li>Updates to an existing mod must keep the same stable GUID and increment the version. Keep the matching <code>.modpack.json</code> sidecar next to every package.</li>
+<li>Updates to an existing Mod keep the same stable GUID and increment the version. Package name, version and sidecar handling are described in <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>.</li>
 </ul>
 <h2 id="confirm-before-sending">Confirm before sending</h2>
-<p><strong>Upload</strong> opens a confirmation. Check the signed-in account, package, and version. Cancelling there leaves the package unsent. After confirming, check the server result or package list before retrying. Check the result even if you closed the window.</p>
+<p><strong>Upload ModPackage</strong> (one file) or <strong>Upload Folder</strong> opens a confirmation. Check the signed-in account; for one file it also shows the package and version, for a folder only the file count. Cancelling there leaves the package unsent. After confirming, check the server result or package list before retrying. Check the result even if you closed the window.</p>
 <h2 id="check-the-result-locally">Check the result locally</h2>
-<p>Before uploading, run a local dry run: inspect the archive contents, confirm the platform and version, and verify the sidecar matches. A passing local check is not proof of publication; only the server result and the package list tell you what was accepted.</p>
+<p>The preflight list is in <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>: platform, version, matching sidecar and archive contents are checked there. A passing local check is not proof of publication; only the server result and the package list tell you what was accepted.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <p>The local sample reads the archive, writes its metadata, and checks the Cancel outcome.</p>
@@ -147,7 +148,8 @@
 </code></pre>
 </details>
 <h2 id="historical-note">Historical note</h2>
-<p>Earlier rules about who may publish, upload incentives, and illegal-use handling were written for a past service arrangement. Treat them as background, not as promises of immediate approval, eligibility, current legal terms or rewards. For current terms, refer to the service terms published with ModHub.</p>
+<p>Earlier rules about who may publish, upload incentives and illegal-use handling are background only, not promises of immediate approval, eligibility or rewards; the service terms published with ModHub govern the current rules.</p>
+<p>Next: <a href="upload-to-steam-workshop.html">upload to Steam Workshop</a> (optional), <a href="encrypted-mods.html">build an encrypted Mod</a> (optional).</p>
 
 </article>
           </div>

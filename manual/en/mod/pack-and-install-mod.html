@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Pack, install and test a Mod | Panzer War Document </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Pack, install and test a Mod | Panzer War Document ">
+    
+    
+      <link rel="shortcut icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../../styles/docfx.css">
+      <link rel="stylesheet" href="../../../styles/main.css">
+      <meta property="docfx:navrel" content="../../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../../index.html">
+                <img id="logo" class="svg" src="../../../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+
+<!-- Generated from tutorials/pack-and-install-mod/en.md and steps.json; edit those sources. -->
+<link rel="stylesheet" href="../../tools/tutorials.css">
+<h1 id="pack-install-and-test-a-mod">Pack, install and test a Mod</h1>
+<p><a href="../../mod/pack-and-install-mod.html">中文</a> | <strong>English</strong></p>
+<p>Prerequisites: <a href="get-started.html">project setup</a>, <a href="unity-engine-requirements.html">Unity version and platform modules</a>.</p>
+<p>Vehicles, aircraft, maps, skills and configs all follow one packaging flow: create a Mod package asset and build pipeline, link the assets to publish, build them for the target platform, fill in the release details and package, then install and test. Multi-platform projects and GameHub link projects are covered in <a href="multi-platform-build.html">multi-platform builds</a>; publishing is covered in <a href="upload-to-modhub.html">upload a Mod</a> and <a href="upload-to-steam-workshop.html">upload to Steam Workshop</a>.</p>
+<h2 id="1-create-the-mod-package-asset">1. Create the Mod package asset</h2>
+<ol>
+<li>Open the GM editor: <strong>Framework - 框架 → 1. Editor Tools - 编辑器工具</strong> (Ctrl+G).</li>
+<li>Choose <strong>04. Mod &amp; Build → ♥ Mod Package Creation</strong>.</li>
+<li>Fill in <strong>Mod Package Name</strong>, for example <code>Vehicle-Tutorial-Tank</code>. The name may only use English letters, digits and hyphens; an invalid name reports an invalid-name error and creates nothing.</li>
+<li>Keep <strong>Contain AssetBundle</strong> and confirm. Cancelling the confirmation writes no asset.</li>
+<li>The editor creates the build pipeline <code>Assets/ModManager/BuildPipline-&lt;name&gt;.asset</code> and the Mod package <code>Assets/ModManager/&lt;name&gt;.asset</code>, and pre-fills <strong>Mod Name</strong> with the package name. Without AssetBundle only the Mod package asset is created.</li>
+</ol>
+<h2 id="2-link-the-assets-to-publish">2. Link the assets to publish</h2>
+<ol>
+<li>Open the build pipeline and confirm <strong>Linked Mod Package</strong> points at the Mod package you just created.</li>
+<li>Add the entry assets to <strong>Linked Objects</strong>. A vehicle needs only its <code>VehicleInfo</code>; the packaging step carries the rest of its files. Set an AssetBundleName first on assets you made yourself rather than ones generated by the toolchain.</li>
+<li>Save the asset. A pipeline with no linked Mod package fails the build with <code>No build pipeline with a linked mod package</code>.</li>
+</ol>
+<h2 id="3-build-the-assets-per-platform">3. Build the assets per platform</h2>
+<ol>
+<li>Use <strong>File → Build Settings</strong> (Ctrl+Shift+B) to switch the active platform. The build pipeline and Mod package inspectors show the current packaging platform at the top.</li>
+<li>On the build pipeline click <strong>Build Linked Objects to AssetBundle</strong>. Output goes to <code>Build/Mod-BuildPipline/&lt;platform&gt;/&lt;pipeline asset name&gt;/packages/</code>.</li>
+<li>Rebuild after switching platform; AssetBundles are not interchangeable between platforms.</li>
+</ol>
+<h2 id="4-fill-in-the-release-details">4. Fill in the release details</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mod Name, Description, Author, Support URL</td>
+<td>Empty or default values fail validation: replace <code>Your Name</code> and <code>https://yourWebSite.com</code>. Fill both languages clearly.</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>When updating a released Mod, keep the original Mod package asset and only raise the version.</td>
+</tr>
+<tr>
+<td>Ship Type</td>
+<td>A bitmask. By default only <strong>ModPack</strong> is on; adding Mod.io also writes a <code>.zip</code>, and <strong>Workshop</strong> writes an extra <code>_ShipSteam</code> folder on Windows.</td>
+</tr>
+<tr>
+<td>Mod GUID</td>
+<td>Generated and saved the first time the Mod package inspector opens; the field is read-only. Do not recreate the asset, or the Mod gets a new GUID.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-package">5. Package</h2>
+<ol>
+<li>In the Mod package inspector click <strong>Package Mod Now</strong>. If the current platform has no bundle build, the inspector first asks you to build on the pipeline.</li>
+<li>The archive is written to <code>Build/Mod-Package/&lt;platform&gt;/&lt;Mod package asset name&gt;/&lt;platform&gt;_&lt;Mod package asset name&gt;.modpack</code>; an encrypted authorised pack uses <code>.umodpack</code>. Folder and file names use the asset name, not the <strong>Mod Name</strong> field.</li>
+<li>If the ship type includes ModPack and <code>Assets/EditorStorage.json</code> lists copy folders for that platform, packaging copies the archive into those folders.</li>
+<li>After deleting <code>Build/Mod-BuildPipline</code>, the files in the build record are missing and packaging fails; rebuild as in section 3.</li>
+</ol>
+<h2 id="6-the-modpackjson-metadata-file">6. The <code>.modpack.json</code> metadata file</h2>
+<p>Packaging on your machine produces only the <code>.modpack</code>. A <a href="continuous-build.html">continuous build</a> also delivers a <code>.modpack.json</code> metadata file with the same name; keep the two together after downloading. To generate it by hand, follow that page. The upload panel reads the contents of the archive itself.</p>
+<h2 id="7-install">7. Install</h2>
+<p>Copy the <code>.modpack</code> into the game's <code>mods/Installs</code> and restart the game: on Windows the folder beside the executable, on Android and iOS the persistent data folder. The platform must match the running game; see <a href="../gameplay/install-mods.html">install Mods</a> for the paths.</p>
+<h2 id="8-test-drive">8. Test drive</h2>
+<ol>
+<li>For a vehicle, verify in the local editor first: select the <code>VehicleData</code> and click <strong>Drive (Repack)</strong>. It builds the current assets into <code>Build/TemporarilyBuild</code> and opens the test range, so no packaged Mod is needed yet.</li>
+<li>Follow the <a href="vehicle-playground.html">vehicle playground</a> to pick a damage mode and check driving, gun and hit feedback.</li>
+<li>Then install the <code>.modpack</code> you just built and check again on the same platform. Maps, skills and config packages are confirmed in game by the method of their own tutorials.</li>
+</ol>
+<h2 id="9-publish">9. Publish</h2>
+<p>Before publishing, confirm the package passed on the target platform. ModHub: <a href="upload-to-modhub.html">upload a Mod</a>; Steam Workshop: <a href="upload-to-steam-workshop.html">upload to Steam Workshop</a>; entitlement control: <a href="encrypted-mods.html">build an encrypted Mod</a>.</p>
+<p>Next: <a href="multi-platform-build.html">multi-platform builds</a>.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/WindyVerse/Panzer-War-Client/blob/main/Docs/Manual/manual/en/mod/pack-and-install-mod.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Panzer War Document
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

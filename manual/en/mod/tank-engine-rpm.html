@@ -137,11 +137,12 @@
 }
 </code></pre>
 </details>
-<p>Once your <a href="vehicle-basics.html">first vehicle</a> can move forward and reverse, tune its engine, shifts and sound. Take a baseline speed and RPM reading on level ground, then change one group of settings at a time.</p>
+<p>Prerequisites: a vehicle that can already drive forward and reverse, from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
+<p>Take a baseline speed and RPM reading on level ground, then change one group of settings at a time.</p>
 <h2 id="1-find-the-vehicles-engine-parameters">1. Find the vehicle's engine parameters</h2>
 <ol>
 <li>Select <strong>VehicleTextData</strong> in Project and open <strong>Mobility → Track Params</strong> (<code>PTCParameter</code>). Check <strong>Mass</strong>, the wheel collider prefab and the track reference. The teaching tank has a mass of 30,000 kg.</li>
-<li>Check <strong>Shared Engine Data</strong> (<code>sharedEngineData</code>). With an empty reference, edit the local parameters. With a reference assigned, open <strong>SharedEngineData</strong> to edit the shared engine and sound. To tune a single vehicle, duplicate that asset and assign the copy.</li>
+<li>Check <strong>Shared Engine Data</strong> (<code>sharedEngineData</code>). With an empty reference, edit the local parameters; the local <strong>Gear</strong> initialization button only appears in that case. With a reference assigned, open <strong>SharedEngineData</strong> to edit the shared engine and sound, and set the gear table there. To tune a single vehicle, duplicate that asset and assign the copy.</li>
 <li>Set the power and speed limits. The example uses <code>engineTorque = 3500</code>, <code>maxSpeed = 35</code> km/h and <code>minSpeed = 10</code> km/h. Enter the reverse limit, <code>minSpeed</code>, as a positive magnitude.</li>
 </ol>
 <table>
@@ -259,10 +260,10 @@
 </details>
 <h2 id="2-generate-gears-and-set-the-rpm-range">2. Generate gears and set the RPM range</h2>
 <ol>
-<li>Expand <strong>Gear</strong>, set <strong>Total Gears</strong> to 5 and click the <strong>Gear</strong> initialization button (<code>InitGear()</code>). It enables gears and rebuilds the list. Tracked vehicles use the tracked drivetrain. <strong>Enable Gear</strong> also exposes these authoring fields. Save a copy before overwriting a custom gear table.</li>
-<li>Verify that the <strong>RPM Ratio</strong> values in <code>gears</code> are positive and decrease from one gear to the next. The tracked drivetrain uses their relative spacing. It derives the final drive from the speed cap and torque curve. The wheeled-drive fields <code>finalRatio</code> and <code>targetSpeedForNextGear</code> do not enter that calculation.</li>
+<li>Expand <strong>Gear</strong>, set <strong>Total Gears</strong> to 5 and click the <strong>Gear</strong> initialization button (<code>InitGear()</code>). It enables gears and rebuilds the list from <code>totalGears</code>. Tracked vehicles use the tracked drivetrain. <strong>Enable Gear</strong> also exposes these authoring fields. Save a copy before overwriting a custom gear table.</li>
+<li>Verify that the <strong>RPM Ratio</strong> values in <code>gears</code> are positive and decrease from one gear to the next. The tracked drivetrain uses their relative spacing. If a ratio is not positive, or the table does not fall gear by gear (for example gears numbered 1, 2, 3), it discards the whole table and substitutes geometric steps, so the authored values stop applying. It derives the final drive from the speed cap and torque curve. The wheeled-drive fields <code>finalRatio</code> and <code>targetSpeedForNextGear</code> do not enter that calculation.</li>
 <li>Set <code>minEngineRPM = 600</code>, <code>gearShiftDownRPM = 800</code>, <code>gearShiftUpRPM = 1300</code> and <code>maxEngineRPM = 1500</code>. Keep idle, downshift, upshift and redline in ascending RPM order. The tracked drivetrain adjusts actual shift points for throttle and load. Compare the shift delay and rev rise when tuning <code>gearShiftingDelay</code> and <code>engineInertia</code>.</li>
-<li>Assign a working <strong>VehicleEngineFmodSoundData</strong> to <strong>Engine Sound</strong> (<code>vehicleEngineFmodSoundData</code>). The vehicle reports physical revs per minute. FMOD's running event receives a normalized 0–100 <code>RPM</code> value between idle and redline. Read both values with <a href="lua-api2-engine-gear.html">the TankAPI engine state</a>.</li>
+<li>Assign a working <strong>VehicleEngineFmodSoundData</strong> to <strong>Engine Sound</strong> (<code>vehicleEngineFmodSoundData</code>). The vehicle reports physical revs per minute. FMOD's running event receives a normalized 0–100 <code>RPM</code> value between idle and redline. Read both values with <a href="lua-api2-engine-gear.html">the TankAPI engine state</a>. If the forward gear table is empty, initialize the default gears before tuning RPM.</li>
 </ol>
 <p><img src="../../mod/imgs/tank-engine-rpm-rpm-fields.en.png" alt="Shift thresholds and engine RPM with gears enabled"></p>
 <details class="tutorial-mcp">
@@ -378,7 +379,7 @@
 </code></pre>
 </details>
 <h2 id="3-check-driving-and-audio">3. Check driving and audio</h2>
-<p>Save, rebuild and test-drive the vehicle. Accelerate from a standstill on level ground. Observe rising speed and revs, an RPM drop on upshifts, and downshifts as the tank slows. Then reverse and brake. Check both driver and external views for engine sound that follows the revs.</p>
+<p>Save, rebuild and test-drive the vehicle in the <a href="vehicle-playground.html">Vehicle Playground</a>. Accelerate from a standstill on level ground. Observe rising speed and revs, an RPM drop on upshifts, and downshifts as the tank slows. Then reverse and brake. Check both driver and external views for engine sound that follows the revs.</p>
 <ul>
 <li>If revs rise and the tank stays in place, check for wheel contact and drive torque at the wheels.</li>
 <li>If it cannot reach the target speed, inspect the torque curve's output at that speed and retest the top gear after adjusting the cap.</li>
@@ -437,6 +438,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="track-ik-suspension.html">Set up a Track IK suspension arm</a>.</p>
 
 </article>
           </div>

@@ -82,6 +82,7 @@
 <link rel="stylesheet" href="../../tools/tutorials.css">
 <h1 id="offline-simulation-and-ab-testing-of-aircraft-data">Offline simulation and A/B testing of aircraft data</h1>
 <p><a href="../../mod/aircraft-offline-ab.html">中文</a> | <strong>English</strong></p>
+<p>Prerequisites: an aircraft with realistic data, or a <code>Data/Profile.json</code>, from <a href="aircraft-import.html">Import an aircraft from scratch</a>; the debug server and MCP client are covered in section 2.</p>
 <p><code>aero_sim</code> flies an aircraft and several changed copies of it offline inside the SDK's Unity editor. It needs no scene and no Play mode, and it returns one comparison table. This page shows how to run that comparison and how to read the result.</p>
 <h2 id="1-what-it-does-and-what-it-does-not-answer">1. What it does and what it does not answer</h2>
 <p><code>aero_sim</code> is part of Panzer War Mod SDK <code>sdk-2026.12.07.1</code> and later; download it from <a href="project-download-links.html">Mod SDK downloads</a>.</p>
@@ -93,7 +94,7 @@
 </ul>
 <h2 id="2-setup-one-time">2. Setup (one time)</h2>
 <ol>
-<li>Open <code>UnityProject</code> in Unity and wait for compilation. The editor starts the debug server by itself (GM window, item <code># MCP Agent 调试服务器</code>; default port 19840, the next free port when taken).</li>
+<li>Open <code>UnityProject</code> in Unity and wait for compilation. The editor starts the debug server by itself (GM window, item <code># MCP Agent Debug Server</code>; default port 19840, the next free port when taken).</li>
 <li>For use through an AI assistant (MCP): install Node.js 18 or newer, run <code>npm ci</code> once in <code>Packages/Sdk/com.shanghaiwindy.middlelayer/Tools~/mcp-unity-debug</code>. The <code>.mcp.json</code> in the SDK root already registers the server <code>unity-debug</code>; start the assistant in the SDK root.</li>
 <li>If the assistant does not list <code>aero_sim</code> (for example, it was started before the editor), call <code>unity_reload_tools</code>.</li>
 <li>Without an AI assistant, call the server over HTTP (examples below). In Windows PowerShell write <code>curl.exe</code>, not <code>curl</code>.</li>
@@ -406,11 +407,12 @@ curl -X POST &quot;http://localhost:19840/aero_sim?action=run&amp;aircraft=Sampl
 <li><code>(unsettled)</code>: the case never reached a steady window. The number is not a result and gets no difference.</li>
 <li><code>(not measured)</code>: the case failed. The reason is in <code>result.json</code>, in that variant cell's <code>note</code>.</li>
 <li>When <code>conditions</code> says <code>at the lowest tried</code> or <code>at the highest tried</code>, the best value sits at an end of the speeds flown and may not be the real best: set the speed with <code>climbIasKmh</code> or <code>turnTasKmh</code>.</li>
-<li>A variant that moves no number is reported like this: <code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
+<li>A variant that moves no number is reported like this (here the variant is named <code>empty</code>; yours shows its own <code>name</code>): <code>WARNING empty: changes no measured value. The flight model may not read these fields (a jet takes staticThrustKg, not powerHp), or the cases flown do not depend on them.</code></li>
 <li>The full rows with absolute differences are in the <code>result.json</code> whose path the reply names.</li>
 </ul>
 <h2 id="9-bringing-a-value-back-into-your-aircraft">9. Bringing a value back into your aircraft</h2>
-<p>The tool writes nothing. Once a variant is what you want, edit the value yourself where your aircraft's data lives (its flight data assets, or <code>Data/Profile.json</code> followed by importing again, see <a href="aircraft-import.html">aircraft import</a>), then run <code>aero_sim</code> again without variants to confirm the new base numbers.</p>
+<p>The tool changes no aircraft asset; it only writes into the result folder. Once a variant is what you want, edit the value yourself where your aircraft's data lives (its flight data assets, or <code>Data/Profile.json</code> followed by importing again, see <a href="aircraft-import.html">aircraft import</a>), then run <code>aero_sim</code> again without variants to confirm the new base numbers.</p>
+<p>Next: <a href="multi-platform-build.html">Build for multiple platforms</a>.</p>
 
 </article>
           </div>

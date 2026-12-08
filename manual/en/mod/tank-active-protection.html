@@ -124,13 +124,14 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the model prefab from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>This tutorial covers the APS data entry point, how coverage is evaluated, and how to validate one interception setup in the editor.</p>
 <h2 id="1-attach-the-aps-component">1. Attach the APS component</h2>
-<p>Find the visual model using the <a href="vehicle-basics.html">first-tank guide</a> and open it in Prefab Mode, pick the hull or a suitable mount child under it in the Hierarchy, then use Inspector &gt; Add Component &gt; Vehicle Aps Attachment Mono Component (C# type <code>VehicleApsAttachmentMonoComponent</code>).</p>
-<p>On the same node, check that <code>VehicleAttachmentMonoComponent</code> uses <strong>Specific</strong> and points to the APS component. Expand <code>apsAttachmentSlot</code>, then configure the APS Profile. The screenshot example assigns the <code>ApsMount</code> transform under the hull as the mount point and binds at least one <code>FirePoint</code> in <code>Fire Points</code>.</p>
-<p>The blue Z arrow sets forward; when no transform is assigned, the vehicle's own rotation is used for coverage.</p>
-<p>The Visual Profile controls audiovisual feedback, and the Turret Profile is optional, needed only when the launcher rotates.</p>
-<p>The built-in DIY example lives at <code>Packages/com.shanghaiwindy.coreresources/DIY/Function/Aps/Aps.asset</code> and is a <code>DIYApsData</code>; its visual prefab supplies the <code>ApsTurret</code> and <code>ApsTurret/ApsGun</code> paths, and presets may override the base DIY profile. That prefab stores the graphics hierarchy, while the screenshot shows the component configuration.</p>
+<p>Find the visual model using the <a href="vehicle-basics.html">first-tank guide</a> and open it in Prefab Mode, pick the hull or a suitable mount child under it in the Hierarchy, then use Inspector &gt; Add Component &gt; Vehicle Aps Attachment Mono Component (C# type <code>VehicleApsAttachmentMonoComponent</code>). When the APS Inspector draws, it adds the companion <code>VehicleAttachmentMonoComponent</code> with <code>attachmentSlotType</code> set to <strong>Specific</strong> and <code>specificAttachmentMonoComponent</code> pointing at the APS component.</p>
+<p>On the same node, confirm that the companion still points at the APS component; an empty slot prints <code>No attachment bound.</code> under the component name. Expand <code>apsAttachmentSlot</code>, then <code>attachment</code>, and configure <strong>APS Profile</strong>. The screenshot example assigns the <code>ApsMount</code> transform under the hull as the mount point and binds at least one <code>FirePoint</code> in <code>Fire Points</code>.</p>
+<p>The mount point is <code>apsAttachmentSlot.attachment.mountTransform</code> (<strong>Mount Transform</strong>); its local +Z, the blue axis of the Scene view gizmo, is the forward direction the APS covers. When no transform is assigned, the vehicle's own rotation is used for coverage.</p>
+<p><strong>APS Visual Profile</strong> provides the intercept effect through <code>interceptProjectileVFX</code> (<strong>Intercept Projectile VFX</strong>) and <code>projectileSpeed</code> (<strong>Intercept Projectile Speed</strong>, default 300), and the projectile is only spawned when <strong>Enable Intercept Visuals</strong> is on and <strong>Fire Points</strong> has an entry. <strong>APS Turret Profile</strong> is optional and needed only when the launcher rotates toward the threat.</p>
+<p>The game's built-in DIY example is a <code>DIYApsData</code> asset (its files are not in the public SDK project); its visual prefab supplies the <code>ApsTurret</code> and <code>ApsTurret/ApsGun</code> paths, and presets may override the base DIY profile. That prefab stores the graphics hierarchy, while the screenshot shows the component configuration.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -235,9 +236,9 @@
 </details>
 <h2 id="2-understand-coverage-and-interception-conditions">2. Understand coverage and interception conditions</h2>
 <p>The screenshot depicts the native <code>VehicleApsAttachmentMonoComponent</code> configured with an <code>ApsMount</code> and a <code>FirePoint</code>, 4 charges, a 1.5 s cooldown, and 270 degrees of coverage. These are the teaching values.</p>
-<p><code>detectionRadius</code> is the threat detection distance, <code>fireRadius</code> is where a tracked closing projectile can trigger an interception, and <code>minInterceptRadius</code> is the smallest qualifying distance. The 80 m, 40 m, and 8 m figures, along with 0.95 for <code>interceptProbability</code>, are <code>APSProfile</code> source defaults.</p>
-<p>Coverage is evaluated relative to the mounted forward direction. With no <code>useTraverseLimits</code>, coverage is a 3D cone; with it enabled, the check uses local yaw within half the coverage angle plus up/down elevation limits.</p>
-<p>HardKill uses interception and fires, while the other scanning branch detects without firing. Warhead mass and chance relate to whether an interception succeeds, not to detection. Cooldown and remaining charges likewise limit consecutive interceptions.</p>
+<p><code>detectionRadius</code> (<strong>Detection Radius</strong>) is the threat detection distance, <code>fireRadius</code> (<strong>Fire Radius (m)</strong>) is the sphere a tracked closing projectile must cross to trigger an interception, and <code>minInterceptRadius</code> (<strong>Min Intercept Radius</strong>) is the smallest qualifying distance. The 80 m, 40 m and 8 m figures, along with 0.95 for <code>interceptProbability</code> (<strong>Intercept Probability</strong>), are <code>APSProfile</code> source defaults.</p>
+<p>Coverage is evaluated relative to the mounted forward direction. With <strong>Use Traverse and Elevation Limits</strong> off, coverage is a 3D cone from <code>coverageAngle</code> (<strong>Coverage Angle</strong>); with it enabled, the check uses local yaw within half the coverage angle plus <strong>Elevate Angle</strong> and <strong>Depression Angle</strong> limits.</p>
+<p><code>apsType</code> (<strong>APS Type</strong>) currently defines one value, <code>HardKill</code>, which both reports threats and fires. Warhead mass (<code>maxInterceptMass</code>, <strong>Max Intercept Mass (kg)</strong>) and <code>interceptProbability</code> decide whether an interception succeeds, not whether the threat is detected; <code>maxInterceptSpeed</code> (<strong>Max Intercept Speed (m/s)</strong>) and the warhead list do gate detection. Cooldown (<strong>Cooldown</strong>) and remaining charges (<strong>Ammo Count</strong>) limit consecutive interceptions.</p>
 <p><img src="../../mod/imgs/tank-active-protection-aps-fields.en.png" alt="APS ammo, cooldown and coverage on the vehicle attachment"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -276,7 +277,7 @@
 <p>APS is enabled in the Editor. Packaged builds also check runtime feature availability.</p>
 <ol>
 <li>First open the visual model in Prefab Mode and check that <code>apsAttachmentSlot</code>, the APS Profile, <code>ApsMount</code>, and <code>Fire Points</code> point at the right nodes.</li>
-<li>Save, rebuild and enter the test range. Try a compatible incoming game projectile from within the mounted coverage, then watch whether it is intercepted and whether the status display and charge use match expectations.</li>
+<li>Save, rebuild and enter the <a href="vehicle-playground.html">Vehicle Playground</a>. Try a compatible incoming game projectile from within the mounted coverage, then watch whether it is intercepted and whether the status display and charge use match expectations.</li>
 <li>Repeat the shot from outside coverage and confirm nothing is intercepted.</li>
 <li>Run out of charges, fire once more, and confirm no further interception happens.</li>
 </ol>
@@ -314,6 +315,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="native-vehicle-components.html">Configure an external ammo model and wave shield</a>.</p>
 
 </article>
           </div>

@@ -110,13 +110,14 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 中导入的模型。</p>
 <p>这组操作适用于需要重设物体局部旋转基准的模型。先复制模型，用副本做以下调整。</p>
 <h2 id="1-调整旋转并导出">1. 调整旋转并导出</h2>
 <ol>
 <li>在 Unity 的 Scene 视图选择要排查的对象，把工具方向切为 <strong>Local</strong>，枢轴模式切为 <strong>Pivot</strong>。记录车体的已知长度，观察 Z 轴是否沿车头、Y 轴是否朝上。</li>
 <li>在 Blender 中用模型副本，进入<strong>物体模式</strong>，选中需要修正局部旋转基准的对象。按 <code>R</code>、<code>X</code>、<code>-90</code>，按 Enter。</li>
 <li>按 <strong>Ctrl+A</strong>，选择<strong>旋转（Rotation）</strong>。应用后检查对象的旋转值已经归零。</li>
-<li>再按 <code>R</code>、<code>X</code>、<code>90</code>，按 Enter。选择 <strong>File → Export → FBX</strong>。设置 <strong>Scale 1.00</strong>、<strong>Apply Scalings → FBX Units Scale</strong>、<strong>Forward → −Z Forward</strong>、<strong>Up → Y Up</strong>。把导出的 FBX 导入 Unity 的测试目录。</li>
+<li>再按 <code>R</code>、<code>X</code>、<code>90</code>，按 Enter。这一步不要再按 <strong>Ctrl+A</strong> 应用：应用会把这 90° 烘进网格，模型回到修正前的状态。选择 <strong>File → Export → FBX</strong>。设置 <strong>Scale 1.00</strong>、<strong>Apply Scalings → FBX Units Scale</strong>、<strong>Forward → −Z Forward</strong>、<strong>Up → Y Up</strong>。把导出的 FBX 导入 Unity 的测试目录。</li>
 </ol>
 <p>Blender 后台脚本可重做本页示例。下方 Unity MCP 配方导入由它生成的教学 FBX。</p>
 <pre><code class="lang-sh">blender --background --factory-startup --python-exit-code 1 --python Tools/ManualMcp/BlenderAxisFix/build_model.py -- Tutorial_AxisCheck.fbx
@@ -180,6 +181,7 @@
 </code></pre>
 </details>
 <p>有其他轴向问题时，分别核对源模型的局部轴、FBX 导出选项和 Unity 导入设置。载具结构见 <a href="vehicle-basics.html">基础载具</a>。</p>
+<p>下一步：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a>。</p>
 
 </article>
           </div>

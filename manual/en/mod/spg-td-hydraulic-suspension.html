@@ -114,9 +114,10 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <strong>VehicleTextData</strong> and the turret nodes from <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>Choose a turret action for the main turret in <strong>VehicleTextData</strong>. This example uses separate tutorial assets to demonstrate TD, SPG, and Strv configurations and how <strong>SharedTurretData</strong> takes precedence.</p>
 <h2 id="1-create-the-turret-action-assets">1. Create the turret action assets</h2>
-<p>In the Project window, choose <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Turret Action - 炮塔逻辑</code>. Create <code>TD - 反坦</code>, <code>SPG - 火炮</code>, and <code>Hydraulic - 液压</code> assets named <code>Tutorial_TD</code>, <code>Tutorial_SPG</code>, and <code>Tutorial_Hydraulic</code>. A turret parameter has one <code>actionData</code> slot. The TD asset enables hull steering assistance and has no extra settings.</p>
+<p>In the Project window, choose <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Turret Action - 炮塔逻辑</code>. Create <code>TD - 反坦</code>, <code>SPG - 火炮</code>, and <code>Hydraulic - 液压</code> assets named <code>Tutorial_TD</code>, <code>Tutorial_SPG</code>, and <code>Tutorial_Hydraulic</code>. A turret parameter has one <code>actionData</code> slot. Whenever that slot is not empty, the runtime adds the hull-steering component (<code>TurretHullSteerComponent</code>) and raises the turret traverse limit to at least <code>2</code>. The TD asset itself has no extra settings.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -209,7 +210,7 @@
 </tr>
 </tbody>
 </table>
-<p>Unity takes the absolute value of the first three fields during asset validation and caps <code>wheelElevateClamp</code> at <code>attackingSuspension</code>. The hydraulic action requires a tracked chassis with <code>TrackController</code> and working road wheels.</p>
+<p>Unity takes the absolute value of the first three fields during asset validation and caps <code>wheelElevateClamp</code> at <code>attackingSuspension</code>. The hydraulic action requires a tracked chassis with <code>TrackController</code> and working road wheels. On any other chassis the game log reports <code>StrvTurretAction requires a TrackController chassis; hydraulic suspension disabled.</code> and the hydraulic component is skipped.</p>
 <p><img src="../../mod/imgs/spg-td-hydraulic-suspension-strv.en.png" alt="Strv suspension and automatic control settings with numbered highlights"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
@@ -362,7 +363,7 @@
 </code></pre>
 </details>
 <h2 id="5-save-and-verify-the-action-references">5. Save and verify the action references</h2>
-<p>After saving, confirm that the local <code>actionData</code> still points to <code>Tutorial_SPG</code>. With the shared asset assigned, the effective action should be <code>Tutorial_Hydraulic</code> with a <code>wheelElevateClamp</code> of <code>0.45</code>. This example verifies references and values in the editor. Test hull steering, suspension travel, and aiming on a fully assembled vehicle.</p>
+<p>After saving, the local <code>actionData</code> should still point to <code>Tutorial_SPG</code> (with the shared asset assigned the Inspector hides the local <code>MTParameter</code>; clear <code>sharedTurretData</code> to look, then assign it again). With the shared asset assigned, the effective action should be <code>Tutorial_Hydraulic</code> with a <code>wheelElevateClamp</code> of <code>0.45</code>. This example verifies references and values in the editor. Test hull steering, suspension travel, and aiming on a fully assembled vehicle in the <a href="vehicle-playground.html">Vehicle Playground</a>.</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">Click to expand MCP actions</span><span class="tutorial-mcp-open">Click to collapse MCP actions</span></summary>
 <pre><code class="lang-json">[
@@ -396,6 +397,7 @@
 ]
 </code></pre>
 </details>
+<p>Next: <a href="amphibious-vehicles.html">Configure an amphibious vehicle</a>.</p>
 
 </article>
           </div>

@@ -112,11 +112,12 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的车体与模型预制体。</p>
 <p>当前载具使用 <strong>TrackController</strong> 的轮式模式。旧教程在车体根节点使用 <code>NPhysicCarController</code>、<code>Rigidbody</code>、<code>CenterOfMass</code> 和 <code>NPhysic</code>，并给每个轮子挂 <code>WheelController</code> 和摩擦预设。迁移旧工程时可以根据这些名字认出旧配置。当前模式由 <code>PTCParameter</code> 选择，车轮和摩擦使用下述轮碰撞器模板。</p>
 <h2 id="1-准备车体和轮子节点">1. 准备车体和轮子节点</h2>
 <ol>
-<li>按<a href="vehicle-basics.html">载具基础配置</a>准备车体。在显示模型根节点下建立 <code>Wheels</code>，下面放 <code>FrontLeft</code>、<code>FrontRight</code>、<code>RearLeft</code>、<code>RearRight</code>。从侧面和正面检查每个轮子原点在对应车轴中心，左右轮模型方向一致。构建后的 <code>VehicleDynamics</code> 和 <code>Wheels</code> 使用同一父节点，组装器会创建 <code>VehicleDynamics</code>。</li>
-<li>根节点已有 <strong>Rigidbody</strong> 时，打包器会用它。否则会根据载具参数生成。用 <strong>VehicleData → 编辑</strong>移动橙色的 <strong>Center Of Gravity</strong> 节点，在 Scene 视图按 <strong>K</strong> 保存重心调整。</li>
+<li>按<a href="vehicle-basics.html">载具基础配置</a>准备车体。在显示模型根节点下建立 <code>Wheels</code>，下面放 <code>FrontLeft</code>、<code>FrontRight</code>、<code>RearLeft</code>、<code>RearRight</code>。从侧面和正面检查每个轮子原点在对应车轴中心，左右轮模型方向一致。构建后的 <code>VehicleDynamics</code> 和 <code>Wheels</code> 使用同一父节点，组装器会创建 <code>VehicleDynamics</code>。打包器还会在根节点下强制查找 <code>RightWheel</code>、<code>LeftWheel</code>、<code>RightUpperWheel</code>、<code>LeftUpperWheel</code>、<code>LeftTrack</code>、<code>RightTrack</code>；轮式车用不到它们，但节点要保留为空分组，缺失时打包报 <code>Can not find RightWheel</code> 并中止。</li>
+<li>根节点已有 <strong>Rigidbody</strong> 时，打包器会用它。否则会根据载具参数生成。用 <strong>VehicleData → 编辑</strong>移动橙色的 <code>CenterOfGravity</code> 节点，在 Scene 视图按 <strong>K</strong> 保存重心调整。</li>
 </ol>
 <p>图中展示最终完成后的移动配置。<code>TankWheelCollider</code> 提供轮胎碰撞器参数，<code>isWheelVehicle</code> 打开轮式模式。</p>
 <p><img src="imgs/physics-wheels-root.zh-CN.png" alt="移动页签中的轮式模式和碰撞器模板，带编号高亮"></p>
@@ -172,8 +173,8 @@
 </code></pre>
 </details>
 <h2 id="2-按驱动和转向分组">2. 按驱动和转向分组</h2>
-<p>在 <strong>VehicleTextData</strong> 的「移动」页签展开 <code>PTCParameter</code>。把带 Unity <code>WheelCollider</code> 的模板 prefab 指给 <code>TankWheelCollider</code>。模板的半径、悬挂和摩擦参数会复制到运行时轮子。每组可用 <code>steerData.wheelCollider</code> 指定自己的模板，留空则沿用总模板。</p>
-<p>在 <code>steerableWheels</code> 中建两组。<code>wheels</code> 的路径从 <code>VehicleDynamics</code> 的父节点查找。</p>
+<p>在 <strong>VehicleTextData</strong> 的「移动」页签展开「履带参数」（<code>PTCParameter</code>）。把带 Unity <code>WheelCollider</code> 组件的模板 prefab 拖进「轮子属性」（<code>TankWheelCollider</code>）。模板的 <code>mass</code>、<code>center</code>、<code>radius</code>、<code>suspensionDistance</code>、<code>suspensionSpring</code>、<code>forwardFriction</code>、<code>sidewaysFriction</code> 和 <code>forceAppPointDistance</code> 会逐项复制到运行时轮子。每组内的「轮子属性」（<code>steerData.wheelCollider</code>）可指定自己的模板，留空则沿用总模板。</p>
+<p>在「轮子数组」（<code>steerableWheels</code>）中点 + 建两组，每组填「轮子相对路径数组」（<code>wheels</code>）和「轮子属性」（<code>steerData</code>）下的「是否提供动力」（<code>isMotor</code>）、「是否可以转动」（<code>isSteerable</code>）、「最大转动角度」（<code>maxSteerAngle</code>）。<code>wheels</code> 的路径从 <code>VehicleDynamics</code> 的父节点查找。</p>
 <table>
 <thead>
 <tr>
@@ -201,6 +202,7 @@
 </tr>
 </tbody>
 </table>
+<p><code>LeftWheel</code>、<code>RightWheel</code> 下保持空分组：它们的子节点会按履带负重轮处理并固定获得驱动力矩，轮式车会多出一套驱动轮。</p>
 <p><img src="imgs/physics-wheels-wheels.zh-CN.png" alt="前轮路径、驱动、转向和最大转向角，带编号高亮"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -242,7 +244,7 @@
 </code></pre>
 </details>
 <h2 id="3-启用轮式模式">3. 启用轮式模式</h2>
-<p>在相同的移动配置内勾选 <code>isWheelVehicle</code>。本例不使用履带数据，将 <code>TrackData</code> 留空。确认固定底座开关关闭，载具按普通地面载具进入 TrackController 分支。</p>
+<p>在相同的移动配置内勾选「是否为轮式战车」（<code>isWheelVehicle</code>）。本例不使用履带数据，将「履带数据」（<code>TrackData</code>）留空。确认固定底座开关关闭，载具按普通地面载具进入 TrackController 分支。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -270,7 +272,7 @@
 </code></pre>
 </details>
 <h2 id="4-保存并核对">4. 保存并核对</h2>
-<p>保存车体与配置并重打包。核对每个轮子的路径都指向一个车轴节点。用<a href="vehicle-playground.html">测试场</a>在平地试车，观察轮胎是否接地、前轮是否随输入转向、后轮是否保持方向，再测试有坡度的地面。方向不对时先查模型轴向和分组，抓地力异常时查当前组实际引用的 WheelCollider 模板。</p>
+<p>保存车体与配置并重打包。核对每个轮子的路径都指向一个车轴节点。运行时会逐个查找这些路径，找不到的路径被跳过且不报错，只会少一个轮子；轮子数量不对时核对节点名与大小写。试车时报空引用，说明模板槽为空或模板 prefab 没有 <code>WheelCollider</code>。用<a href="vehicle-playground.html">测试场</a>在平地试车，观察轮胎是否接地、前轮是否随输入转向、后轮是否保持方向，再测试有坡度的地面。方向不对时先查模型轴向和分组，抓地力异常时查当前组实际引用的 WheelCollider 模板。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -349,6 +351,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-engine-rpm.html">履带坦克的引擎、挡位和 RPM</a>。</p>
 
 </article>
           </div>

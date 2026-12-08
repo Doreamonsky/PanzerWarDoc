@@ -117,7 +117,8 @@
 }
 </code></pre>
 </details>
-<p>现有载具可以继续使用 <strong>VehicleTextData → 旧版多炮塔系统</strong>。新配置可先查看同一 Inspector 中的<strong>新版多炮塔系统</strong>。</p>
+<p>前置：<a href="tank-turret-settings.html">坦克炮塔、俯仰和稳定器</a> 的主炮层级与 <strong>VehicleTextData</strong>。</p>
+<p>现有载具可以继续使用 <strong>VehicleTextData</strong> 的 <strong>多炮塔 - Multi-Turret</strong> 页签里的 <strong>旧版多炮塔系统 (弃用) - Old Multi-Turret (Deprecated)</strong>（<code>MultiFireSystemData</code>）。新配置可先查看同一页签中的<strong>新版多炮塔系统 - New Multi-Turret</strong>。</p>
 <ol>
 <li>在模型中为副炮准备三层节点。示例中 <code>TutorialSubTurret</code> 位于主炮塔 <code>Turret</code> 下，再依次嵌套 <code>TutorialSubGun</code>、<code>TutorialSubDym</code>。</li>
 </ol>
@@ -169,8 +170,8 @@
 </code></pre>
 </details>
 <ol start="2">
-<li>在 <code>MultiFireSystemData</code> 添加一项。<code>turretPath</code> 从模型根节点开始，<code>gunPath</code> 从副炮塔开始，<code>dymPath</code> 从副炮开始。示例依次填 <code>Turret/TutorialSubTurret</code>、<code>TutorialSubGun</code>、<code>TutorialSubDym</code>。</li>
-<li>将 <code>ffPointOffSet</code> 和 <code>effectStartOffSet</code> 设为从炮管原点沿局部 +Z 的距离。教学样例分别填 <strong>2.5</strong> 和 <strong>1.25</strong>。为该项配置弹种、装填、射击音效，以及炮塔回转、俯仰速度和角度，也可绑定共享火炮和炮塔参数。以主炮塔上的反坦克导弹为例，发射模型放在 <code>Turret</code> 下，确保其局部前方与发射方向一致。</li>
+<li>在 <code>MultiFireSystemData</code> 列表里添加一项 <code>FireSystemData</code>。<code>turretPath</code> 从模型根节点开始，<code>gunPath</code> 从副炮塔开始，<code>dymPath</code> 从副炮开始。示例依次填 <code>Turret/TutorialSubTurret</code>、<code>TutorialSubGun</code>、<code>TutorialSubDym</code>。</li>
+<li>将 <code>ffPointOffSet</code> 和 <code>effectStartOffSet</code> 设为从炮管原点沿局部 +Z 的距离。教学样例分别填 <strong>2.5</strong> 和 <strong>1.25</strong>。为该项配置弹种、装填、射击音效，以及炮塔回转、俯仰速度和角度，也可绑定共享火炮和炮塔参数。以主炮塔上的反坦克导弹为例，发射模型放在 <code>Turret</code> 下，确保其局部前方与发射方向一致。<code>isTurretWrapper</code>（<strong>是否炮塔套空物体</strong>）默认为开启，生成器会给三层节点各套一层空物体；<code>gunFollowerOffSet</code>、<code>turretFollowerOffSet</code> 决定生成的 <code>GunFollowerTrans</code>、<code>TurretFollowerTrans</code> 相对炮根节点（生成的 <code>SubGunTransform</code>）的位置。</li>
 </ol>
 <p><img src="imgs/multi-turret-legacy-settings.zh-CN.png" alt="旧版多炮塔中三个逐级解析的节点路径"></p>
 <details class="tutorial-mcp">
@@ -371,7 +372,7 @@
 </code></pre>
 </details>
 <ol start="4">
-<li>在 VehicleData 重新打包。检查生成预制体的 <strong>FFPoint</strong> 和 <strong>EffectStart</strong>，再进游戏试射。</li>
+<li>在 VehicleData 重新打包。生成预制体里三层节点会改名为 <code>SubTurretTransform</code>、<code>SubGunTransform</code>、<code>SubGunDym</code>，<code>FFPoint</code> 和 <code>EffectStart</code> 挂到 <code>SubGunDym</code> 下，按 <code>ffPointOffSet</code>、<code>effectStartOffSet</code> 沿其局部 +Z 摆好。检查这两个点的位置，再进游戏试射。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -422,6 +423,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-fire-settings.html">坦克火炮、开火与装填</a>。</p>
 
 </article>
           </div>

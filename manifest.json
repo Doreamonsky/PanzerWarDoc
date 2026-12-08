@@ -10,7 +10,7 @@
     "baseUrl": "https://doc.game.windyverse.net/",
     "changefreq": "weekly"
   },
-  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/131587406067/scratchpad/sitesrc/Docs/Manual",
+  "source_base_path": "C:/Users/wer2er/AppData/Local/Temp/claude/s/494279683454/scratchpad/site-123832/Docs/Manual",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -3164,6 +3164,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/en/mod/official-art-assets.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/en/mod/pack-and-install-mod.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/en/mod/pack-and-install-mod.html"
         }
       },
       "version": ""
@@ -12817,6 +12827,16 @@
       "output": {
         ".html": {
           "relative_path": "manual/mod/official-art-assets.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/mod/pack-and-install-mod.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/mod/pack-and-install-mod.html"
         }
       },
       "version": ""

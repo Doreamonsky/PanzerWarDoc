@@ -112,9 +112,10 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的 <strong>VehicleData</strong>、主模型和已保存的场景。</p>
 <ol>
-<li>保存手头的场景。在 <strong>VehicleData</strong> 的 Inspector 绑定主模型并设置缩略图的相机范围 <code>thumbnailSize</code>。数值越大，画面包含的范围越广，图像仍固定为 <strong>640 × 360</strong>。</li>
-<li>点击 <strong>渲染缩略图</strong>。Unity 会切换到预览场景，在 VehicleData 同目录输出与主模型同名的透明 PNG，并将它导入为 Sprite。同目录已有的同名 PNG 会被覆盖。</li>
+<li>保存手头的场景。在 <strong>VehicleData</strong> 的「模型数据」里把主模型拖到「主模型」（<code>MainModel</code>），再设置缩略图的相机范围「是否生成缩略图」（<code>thumbnailSize</code>，实际是相机的正交尺寸）。数值越大，画面包含的范围越广，图像仍固定为 <strong>640 × 360</strong>。</li>
+<li>点击 <strong>渲染缩略图</strong>。工具会先弹出保存已修改场景的提示，再新建一个空场景渲染，在 VehicleData 同目录输出与主模型同名的透明 PNG，并将它导入为 Sprite；渲染结束后停在这个空场景里，不会自动切回原场景。同目录已有的同名 PNG 会被覆盖。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -158,7 +159,7 @@
 </code></pre>
 </details>
 <ol start="3">
-<li>打开 <strong>VehicleInfo</strong> 的流式缩略图字段，确认已经关联新图。编辑器根据 VehicleTextData 的 <code>AssetName</code> 查找要更新的 VehicleInfo。如果未匹配，手动赋图。也可以导入自己的 640 × 360 图片并赋给该字段。</li>
+<li>打开 <strong>VehicleInfo</strong> 的「流式载具图标」（<code>streamingThumnail</code>），确认已经关联新图。编辑器根据 VehicleTextData 的 <code>AssetName</code> 查找要更新的 VehicleInfo。如果未匹配，手动赋图。也可以导入自己的 640 × 360 图片并赋给该字段。</li>
 </ol>
 <p><img src="imgs/vehicle-thumbnail-binding.zh-CN.png" alt="VehicleInfo 中指定的流式缩略图"></p>
 <details class="tutorial-mcp">
@@ -262,6 +263,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="physics-wheels.html">配置轮式载具</a>。</p>
 
 </article>
           </div>

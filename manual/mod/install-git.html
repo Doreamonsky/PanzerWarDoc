@@ -112,7 +112,7 @@
 }
 </code></pre>
 </details>
-<p>如果要从 GitHub 克隆公开模组 SDK，先在 Windows 安装 Git 和 Git LFS。使用 <a href="project-download-links.html">GitHub 正式发行 ZIP</a>可直接开始项目初始化。</p>
+<p>前置：无。只有从 GitHub 克隆公开模组 SDK 时才走这条支线；直接用 <a href="project-download-links.html">GitHub 正式发行 ZIP</a> 的读者可以跳过本页。</p>
 <h2 id="步骤">步骤</h2>
 <ol>
 <li><p>从 <a href="https://git-scm.com/install/windows">Git for Windows 官方页</a> 下载适合 Windows 架构的安装包。</p>
@@ -164,14 +164,12 @@
 </code></pre>
 </details>
 <h2 id="如果要用-git-克隆-sdk">如果要用 Git 克隆 SDK</h2>
-<p>在新终端检查 Git LFS 是否可用，再为当前用户启用 LFS。</p>
+<p>Git for Windows 安装包自带 Git LFS。在新终端检查它能运行：</p>
 <pre><code>git lfs version
-git lfs install
 </code></pre>
-<p>按<a href="project-download-links.html">下载与克隆说明</a>获取 SDK。克隆后，在仓库根目录下载 Git LFS 文件，然后再用 Unity Hub 打开其中的 <code>UnityProject</code>。</p>
-<pre><code>git lfs pull
-</code></pre>
+<p>克隆命令、<code>git lfs install</code> 与 <code>git lfs pull</code> 的顺序，以及 LFS 指针的诊断，都在<a href="project-download-links.html">下载参考</a>的第 3 节。LFS 拉取没完成就打开 <code>UnityProject</code>，二进制文件仍是指针。</p>
 <p>MCP 检查默认安装位置的程序。下载、安装和克隆由读者执行。</p>
+<p>下一步：<a href="project-download-links.html">下载参考</a>。</p>
 
 </article>
           </div>

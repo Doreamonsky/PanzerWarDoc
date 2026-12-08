@@ -82,7 +82,7 @@
 <link rel="stylesheet" href="../../tools/tutorials.css">
 <h1 id="set-up-the-modding-environment">Set Up the Modding Environment</h1>
 <p><a href="../../mod/mod-env-setup.html">中文</a> | <strong>English</strong></p>
-<p>Choose the route that matches your situation. The detailed steps live in the linked guides; this page is only the entry point.</p>
+<p>Prerequisites: none; all three routes start from the <a href="project-download-links.html">download reference</a>. The detailed steps live in the linked guides, and this page is only the entry point.</p>
 <h2 id="first-time-install">First-time install</h2>
 <ol>
 <li>Download the named SDK ZIP from <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">GitHub Releases</a>, then verify its hash and extract it fully using the <a href="project-download-links.html">download reference</a>. The release bundles the binary files, so Git is not required.</li>
@@ -91,7 +91,7 @@
 </ol>
 <h2 id="maintain-the-project-with-git">Maintain the project with Git</h2>
 <ol>
-<li>Follow the <a href="project-download-links.html">download and clone guide</a> to install Git LFS, clone the repository, and complete <code>git lfs pull</code>.</li>
+<li>Install Git and Git LFS with <a href="install-git.html">install Git</a> (and <a href="install-tortoisegit.html">TortoiseGit</a> for a graphical client), then follow section 3 of the <a href="project-download-links.html">download reference</a> to clone the repository and finish <code>git lfs pull</code>.</li>
 <li>Open <code>UnityProject</code> with the version declared in the project's <code>ProjectVersion.txt</code> and finish importing as described in <a href="get-started.html">project setup</a>.</li>
 <li>When updating the SDK, extract or check out into a new folder. Do not overwrite the new package with the old SDK's <code>Packages</code> folder; carry your own assets forward with the migration steps.</li>
 </ol>
@@ -101,6 +101,7 @@
 <li>Confirm references resolve step by step, then rebuild the linked objects and package to test. See the <a href="migrate-old-project.html">migration guide</a> for the detailed rules.</li>
 <li>If your local GameHub build offers <strong>Create Project</strong>, you can also use the <a href="mod-env-setup-hub.html">GameHub workflow</a>.</li>
 </ol>
+<p>Next: <a href="unity-engine-requirements.html">Unity Editor version requirements</a>, then <a href="get-started.html">set up the project</a>.</p>
 
 </article>
           </div>

@@ -96,10 +96,11 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="project-download-links.html">下载参考</a>、<a href="unity-engine-requirements.html">Unity 编辑器版本要求</a>。</p>
 <h2 id="1-下载并解压-sdk">1. 下载并解压 SDK</h2>
 <ol>
 <li>打开 <a href="https://github.com/WindyVerse/Panzer-War-Mod-SDK/releases/latest">装甲纷争模组 SDK 发行页</a>，展开 <strong>Assets</strong>。</li>
-<li>下载名称为 <code>Panzer-War-Mod-SDK-sdk-*.zip</code> 的发行包（公开版 <code>sdk-2026.12.07.1</code> 约 600 MB）。它内含 DLL 和本地依赖，不需要 Git；自动生成的 <strong>Source code (zip)</strong> 可能只包含 Git LFS 指针。</li>
+<li>下载名称为 <code>Panzer-War-Mod-SDK-sdk-*.zip</code> 的发行包。它内含 DLL 和本地依赖，不需要 Git；自动生成的 <strong>Source code (zip)</strong> 可能只包含 Git LFS 指针。发行名、大小与校验文件见<a href="project-download-links.html">下载参考</a>。</li>
 <li>按<a href="project-download-links.html">下载校验步骤</a>对照发行版的 <code>SHA256SUMS.txt</code> 检查 ZIP。点击<strong>全部解压</strong>到新建目录，保留下方的目录结构。</li>
 </ol>
 <pre><code class="lang-text">&lt;任意解压目录&gt;/
@@ -115,8 +116,8 @@
 <h2 id="2-确认工程根目录和版本">2. 确认工程根目录和版本</h2>
 <ol>
 <li>打开 <code>UnityProject</code>，确认包含 <code>Assets/</code>、<code>Packages/manifest.json</code> 和 <code>ProjectSettings/ProjectVersion.txt</code>。</li>
-<li>打开 <code>ProjectVersion.txt</code>，记录 <code>m_EditorVersion</code>。已核验的公开发行版 <code>sdk-2026.11.04.1</code> 声明 Unity <strong>2022.3.62f1</strong>。</li>
-<li>若下载的是更新版，读取该包的 <code>m_EditorVersion</code>，按<a href="unity-engine-requirements.html">版本要求</a>安装同一版本。</li>
+<li>打开 <code>ProjectVersion.txt</code>，记录 <code>m_EditorVersion</code>，按<a href="unity-engine-requirements.html">版本要求</a>安装与工程声明一致的编辑器。</li>
+<li>更新版、GameHub 生成的工程或已迁移的工程一律以该工程自己的 <code>ProjectVersion.txt</code> 为准，不要沿用其他工程或旧教程里的版本号。</li>
 </ol>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -207,11 +208,20 @@
 <h2 id="4-先用随包模板验收项目">4. 先用随包模板验收项目</h2>
 <ol>
 <li>在 <strong>File → Build Settings</strong> 选择目标平台。Windows 选 <strong>PC, Mac &amp; Linux Standalone → Windows → x86_64</strong>，Android 选 <strong>Android</strong>，再点击 <strong>Switch Platform</strong>。</li>
-<li>在 Project 选中 <code>Assets/ModManager/BuildPipline-Template-Vehicle.asset</code>，点击 <strong>Build Linked Objects to AssetBundle</strong>，等待资源构建结束。</li>
+<li>在 Project 选中 <code>Assets/ModManager/BuildPipline-Template-Vehicle.asset</code>，点击 <strong>编译相关资源</strong>，等待资源构建结束。</li>
 <li>选 <code>Assets/ModManager/Template-Blank-Vehicle.asset</code>，点击 <strong>Package Mod Now</strong>。Windows 示例输出在 <code>UnityProject/Build/Mod-Package/StandaloneWindows64/Template-Blank-Vehicle/</code> 下。切平台或改资源后，先重新构建链接资源再打包。</li>
 <li>按<a href="../gameplay/install-mods.html">安装模组</a>导入与游戏平台一致的 <code>.modpack</code>。地图模板在同一目录下，改选 <code>BuildPipline-Template-Blank.asset</code> 与 <code>Template-Blank-Scene.asset</code>。</li>
 </ol>
-<p>第 3、4 步能生成模板包并在游戏中加载，说明工程与编辑器环境可用。接着按需<a href="set-steam-game-folder.html">设置 Steam 游戏目录</a>，或开始<a href="vehicle-basics.html">从零制作第一辆坦克</a>。如果使用能创建项目的 GameHub 版本，可参照<a href="mod-env-setup-hub.html">环境配置</a>打开它生成的工程。</p>
+<p>第 3、4 步能生成模板包并在游戏中加载，说明工程与编辑器环境可用。如果使用能创建项目的 GameHub 版本，可改用<a href="mod-env-setup-hub.html">环境配置</a>打开它生成的工程。</p>
+<h2 id="5-编辑器-mcp-与调试服务器可选">5. 编辑器 MCP 与调试服务器（可选）</h2>
+<p>只有用 AI 助手（MCP）操作编辑器时才需要本节。手工操作和直接调用 HTTP 路由都不依赖它。</p>
+<ol>
+<li>编辑器打开工程后会自动启动调试服务器。在 GM 窗口（<strong>Framework - 框架 → 1. Editor Tools - 编辑器工具</strong>）里选 <strong># MCP Agent 调试服务器</strong>，可看到端口并停止或启动它。第一次点这个菜单会先弹出模组制作协议，同意后再点一次才打开 GM 窗口。默认端口 19840，被占用时使用下一个空闲端口。</li>
+<li>安装 Node.js 18 或更新版本（<code>unity_focus</code> 工具另需 <code>PATH</code> 中有 <code>python</code>），在 <code>Packages/Sdk/com.shanghaiwindy.middlelayer/Tools~/mcp-unity-debug</code> 里执行一次 <code>npm ci</code>。</li>
+<li>SDK 根目录的 <code>.mcp.json</code> 已登记服务器 <code>unity-debug</code>，环境变量 <code>UNITY_DEBUG_PROJECT</code> 指向 <code>UnityProject</code>。在 SDK 根目录启动读取 <code>.mcp.json</code> 的客户端；其他客户端手动配置同一条命令和环境变量。</li>
+<li>先打开工程并等编译结束，再启动客户端。工具列表来自运行中的编辑器，调用 <code>unity_reload_tools</code> 会重新读取；<code>unity_focus</code> 把编辑器切到前台，传 <code>compile=true</code> 时等待编译结果，仅支持 Windows。</li>
+</ol>
+<p>下一步：<a href="set-steam-game-folder.html">设置 Steam 游戏资源路径</a>，然后开始<a href="vehicle-basics.html">第一辆坦克</a>或<a href="aircraft-import.html">第一架飞机</a>。</p>
 
 </article>
           </div>

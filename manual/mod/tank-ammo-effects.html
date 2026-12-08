@@ -137,10 +137,11 @@
 }
 </code></pre>
 </details>
-<p>先完成<a href="tank-fire-settings.html">主炮配置</a>。本例用 SDK 内的 76 mm AP 教学弹，把弹种数据、游戏内弹道和效果资源分别核对。</p>
+<p>前置：<a href="tank-fire-settings.html">坦克火炮、开火与装填</a> 的主炮配置。</p>
+<p>本例用一发 76 mm AP 教学弹（按第 1 节自己创建），把弹种数据、游戏内弹道和效果资源分别核对。</p>
 <h2 id="1-创建并绑定一发可试射的弹药">1. 创建并绑定一发可试射的弹药</h2>
 <ol>
-<li>在 Project 找一份已能开火的 <strong>Penetrate Bullet</strong>，按 <strong>Ctrl+D</strong> 复制。也可在 <strong>Create</strong> 的装甲纷争炮弹分类下选 <strong>Penetrate - 穿甲弹</strong>，然后核对同类型样例。用明确的文件名，保持 <code>warhead</code> 为 <strong>AP</strong>。</li>
+<li>在 Project 找一份已能开火的 <strong>Penetrate Bullet</strong>，按 <strong>Ctrl+D</strong> 复制。也可在 <code>Create &gt; A Panzer War - 装甲纷争 &gt; B Bullet - 炮弹 &gt; Penetrate - 穿甲弹</code> 新建，然后核对同类型样例。用明确的文件名，保持 <code>warhead</code>（<strong>弹头信息 - Warhead</strong>）为 <strong>AP</strong>。</li>
 <li>在新资产的 Inspector 填入下表。先保存，再把资产拖入当前主炮实际读取的 <strong>弹药数组</strong>。有共享主炮时在对应的 <strong>SharedGunData</strong> 上替换。弹药切换后重打包，并确认测试车使用最新包。</li>
 <li>准备多种弹药时，为每种弹分别创建资产，给列表中的弹药配置易区分的名称和图标。</li>
 </ol>
@@ -153,32 +154,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>caliber</code></td>
+<td><code>caliber</code>（口径）</td>
 <td>76 mm，用于口径相关计算。</td>
 </tr>
 <tr>
-<td><code>velocity</code></td>
+<td><code>velocity</code>（最大飞行速度）</td>
 <td>650 m/s，决定出膛速度。</td>
 </tr>
 <tr>
-<td><code>gravityDamper</code></td>
+<td><code>gravityDamper</code>（坠落重力加速度）</td>
 <td>9.8 m/s²，控制弹道下坠。</td>
 </tr>
 <tr>
-<td><code>damage</code></td>
+<td><code>damage</code>（标伤）</td>
 <td>100，是血条模式中伤害计算的基础值。</td>
 </tr>
 <tr>
-<td><code>penetration</code></td>
+<td><code>penetration</code>（穿深）</td>
 <td>90 mm，是该穿甲弹的基础穿深。实际结果还看命中角度和距离。</td>
 </tr>
 <tr>
-<td><code>isDeclineByDistance</code></td>
+<td><code>isDeclineByDistance</code>（随距离衰减穿深）</td>
 <td>教学弹启用随距离衰减。先做近距离基准测试，再比较远距离表现。</td>
 </tr>
 <tr>
-<td><code>maxCapability</code></td>
-<td>0 表示沿用载具给出的上限。需要单独限制某弹种时填正数。</td>
+<td><code>maxCapability</code>（最大载弹量 (0 为载具默认)）</td>
+<td>0 表示不单独限制该弹种，使用按载弹量平均分配的数量；填正数时该弹种最多带这么多发。</td>
 </tr>
 </tbody>
 </table>
@@ -249,9 +250,9 @@
 </details>
 <h2 id="2-分配飞行和命中特效">2. 分配飞行和命中特效</h2>
 <ol>
-<li>在 Project 复制一份现有 <strong>BulletVFX</strong>，把副本拖到炮弹资产的 <strong>炮弹特效</strong>（<code>bulletVFX</code>）对象槽。</li>
+<li>在 Project 复制一份现有 <strong>BulletVFX</strong>（也可从 <code>Create &gt; A Panzer War - 装甲纷争 &gt; B Bullet - 炮弹 &gt; VFX - 炮弹效果</code> 新建），把副本拖到炮弹资产的 <strong>炮弹特效</strong>（<code>bulletVFX</code>）对象槽。</li>
 <li>打开 <strong>BulletVFX</strong>，从对象池键下拉框设置下表中的条目。确认相应特效资源随包加载。</li>
-<li>按需设置 <code>isOverrideSprite</code> 和 <code>bulletSprite</code>，使玩家能在 HUD 中识别该弹。炮口火焰和开火音效仍在火炮参数里配置。</li>
+<li>按需设置 <code>isOverrideSprite</code>（<strong>是否重载炮弹图标</strong>）和 <code>bulletSprite</code>（<strong>炮弹图标</strong>），使玩家能在 HUD 中识别该弹。炮口火焰和开火音效仍在火炮参数里配置。</li>
 </ol>
 <table>
 <thead>
@@ -278,8 +279,12 @@
 <td><code>hitArmorRicochet</code> 与 <code>overrideHitArmorRicochets</code></td>
 </tr>
 <tr>
+<td>VT 爆炸</td>
+<td><code>vtExplode</code> 与 <code>overrideVtExplodes</code></td>
+</tr>
+<tr>
 <td>入水</td>
-<td><code>hitWater</code> 与 <code>overrideHitWaters</code>，水体交互设为可手动配置的类型时可见。</td>
+<td><code>hitWater</code> 与 <code>overrideHitWaters</code>，只在 <code>waveInteractType</code>（<strong>波浪交互类型</strong>）不为 <strong>自动 - Auto</strong> 时显示。</td>
 </tr>
 </tbody>
 </table>
@@ -377,6 +382,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="fixed-angle-reload.html">定角装填配置</a>。</p>
 
 </article>
           </div>

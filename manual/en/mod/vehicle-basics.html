@@ -226,6 +226,7 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: <a href="get-started.html">project setup</a>, <a href="set-steam-game-folder.html">Steam game resource folder</a> (needed for the test drive).</p>
 <p>Start with a Blender model, then build, package, and test-drive a single-turret tracked tank named <code>Tutorial-Tank</code>. The tables give values you can use for a first test. The KV-2 illustrations show the same hierarchy and asset relationships on a finished vehicle.</p>
 <h2 id="1-prepare-the-project-model-and-sounds">1. Prepare the project, model, and sounds</h2>
 <ol>
@@ -282,7 +283,7 @@
 </code></pre>
 <h2 id="3-set-materials-and-physical-collision-in-unity">3. Set materials and physical collision in Unity</h2>
 <ol>
-<li>Import the visual FBX, damage FBX, and textures into <strong>Project</strong>. In the visual FBX's <strong>Model</strong> tab, start with <strong>Scale Factor = 1</strong>. Keep the FBX units and hierarchy and leave <strong>Generate Colliders</strong> off. Enable <strong>Read/Write</strong> in the damage FBX's <strong>Model</strong> tab so the damage mesh can be read. Click <strong>Apply</strong>, then check that the root instance scale is <code>1, 1, 1</code> and the muzzle points along +Z. Compare the hull with a one-metre reference cube.</li>
+<li>Import the visual FBX, damage FBX, and textures into <strong>Project</strong>. In the visual FBX's <strong>Model</strong> tab, start with <strong>Scale Factor = 1</strong>. Keep the FBX units and hierarchy and leave <strong>Generate Colliders</strong> off. Enable <strong>Read/Write</strong> in the damage FBX's <strong>Model</strong> tab (packing also makes the damage meshes readable by itself). Click <strong>Apply</strong>, then check that the root instance scale is <code>1, 1, 1</code> and the muzzle points along +Z. Compare the hull with a one-metre reference cube.</li>
 <li>In Project choose <strong>Create → Material</strong> and select a compatible vehicle shader. Assign the color texture to <strong>Base Map</strong>. Import the normal texture as <strong>Normal map</strong>, then assign that texture in the material. Set the hull, wheel, and track slots under <strong>Mesh Renderer → Materials</strong>. If the material appears pink, check its shader and the project's render pipeline.</li>
 <li>Expand the model in Hierarchy. Add a <strong>Box Collider</strong> to the solid hull and turret meshes, with <strong>Is Trigger</strong> off. Use <strong>Edit Collider</strong> to size each <strong>Center</strong> and <strong>Size</strong>. Check the shape from the front and side. Cover the solid hull and leave clearance above the road wheels' ground contact points.</li>
 <li>Drag the model root into the <strong>Collision</strong> folder to create a prefab. Use this prefab for <strong>MainModel</strong> later. The separate damage model supplies the penetration hitboxes.</li>
@@ -328,9 +329,9 @@
 </details>
 <h2 id="4-create-and-locate-the-vehicle-assets">4. Create and locate the vehicle assets</h2>
 <ol>
-<li>In Unity, open <strong>Framework - 框架 → 0. Home Page</strong> and select the <strong>Vehicle Creation Guide</strong>. Use <strong>Open</strong> on the first step to reach <strong>Vehicle → Vehicle Creation</strong> in the GM Editor. You can also navigate directly to that section.</li>
-<li>Choose <strong>Ground</strong> and enter a unique internal name such as <code>Tutorial-Tank</code>. The current tool accepts uppercase and lowercase English letters, digits, and hyphens. You can add a prefix and assign a separate display name later. Click <strong>Create Vehicle</strong> and confirm.</li>
-<li>In Project, open <code>Assets/Res/Vehicles/Ground/Data/Vehicle/Tutorial-Tank/</code> and find the assets below. Enter the same internal name in the guide to jump to each file.</li>
+<li>In Unity, open <strong>Framework - 框架 → 0. Home Page</strong> and select <strong>Vehicle Creation Guide</strong>. Use <strong>Open</strong> on the first step to select the <strong>02. Vehicle → ♥ Vehicle Creation</strong> command in the GM Editor. You can also open that command from the GM Editor list directly.</li>
+<li>Choose <strong>Ground</strong> as <strong>Vehicle Type</strong> and enter a unique internal name such as <code>Tutorial-Tank</code>. The current tool accepts uppercase and lowercase English letters, digits, and hyphens and rejects anything else with <code>命名错误 - Invalid Name</code>. <strong>Prefix</strong> keeps the last value entered in the editor, even from another project, and is joined as <code>{prefix}-{name}</code>, so leave it empty to create exactly <code>Tutorial-Tank</code>. The display name is set separately later. Click <strong>Create Vehicle</strong> and confirm the dialog.</li>
+<li>In Project, open <code>Assets/Res/Vehicles/Ground/Data/Vehicle/Tutorial-Tank/</code> and find the assets below. Type the same internal name into the guide's <strong>Vehicle Name</strong> field; each step then shows a status badge and a <strong>Select</strong> button that pings and selects that file. The damage prefab is written to a shared folder later, not into this directory.</li>
 </ol>
 <table>
 <thead>
@@ -347,6 +348,10 @@
 <tr>
 <td><code>Tutorial-Tank_VehicleHitBox.asset</code></td>
 <td>Assign external armor, internal modules, and the generated damage prefab.</td>
+</tr>
+<tr>
+<td><code>Tutorial-Tank_VehicleHitBox.prefab</code> (<code>Assets/Res/Vehicles/Data/HitBox/</code>)</td>
+<td>The damage prefab written by <strong>Create Prefab</strong> in section 5.</td>
 </tr>
 <tr>
 <td><code>Tutorial-Tank_VehicleTextData.asset</code></td>
@@ -502,23 +507,23 @@
 </ol>
 <p><img src="../../mod/imgs/vehicle-basics-armor.en.png" alt="VehicleHitBox with the external and internal source fields and the Create Prefab button"></p>
 <ol start="2">
-<li>Click <strong>Create Prefab</strong>, then <strong>Open Edit Mode</strong>. Check that Unity opened this vehicle in Prefab Mode. In the lower part of the separate <strong>HitBox Editor</strong> window, click <strong>Generate External Armor</strong>. If you assigned an internal FBX, click <strong>Generate Internal Armor</strong> as well. Both buttons add objects to the current prefab. For a reimport, back up the prefab and remove the existing nodes you intend to replace first.</li>
+<li>Click <strong>生成预制 - Create Prefab</strong>, then <strong>编辑模式 - Open Edit Mode</strong>. Check that Unity opened this vehicle in Prefab Mode. In the lower part of the separate <strong>HitBox Editor</strong> window, click <strong>外部装甲模型 - Generate External Armor</strong>; it needs <strong>External Armor Model</strong> assigned and otherwise reports <code>未配置外部模型 - Mot config external model</code>. If you assigned an internal FBX, click <strong>内部模块模型 - Generate Internal Armor</strong> as well. Both buttons add objects to the current prefab and ask you to drag the imported parts to the matching parent node. For a reimport, back up the prefab and remove the existing nodes you intend to replace first.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-basics-hitbox-controls.en.png" alt="Generate armor, generate internal modules, update ammo caches, and assign HP in the HitBox Editor"></p>
 <h3 id="52-check-the-armor-plates-and-module-hierarchy">5.2 Check the armor plates and module hierarchy</h3>
 <ol>
-<li>Expand <code>HitBox/Main</code> in Hierarchy and select the teaching tank's <code>HullFront_65</code>. Check the armor type and the <strong>65 mm</strong> thickness in its <strong>HitBox</strong> component. Check that <code>HitBox/Main</code>, <code>HitBox/Turret</code>, <code>HitBox/Gun</code>, and <code>HitBox/Dym</code> correspond to the hull, turret, gun elevation, and recoil respectively. Source groups such as <code>HitBox_Main</code> and <code>HitBox_Turret</code> can be matched automatically. If a mesh stays under the newly imported root, drag it into the corresponding group while keeping its position relative to the vehicle. See <a href="hitbox-naming-conventions.html">damage-model naming and import</a>.</li>
+<li>Expand <code>HitBox/Main</code> in Hierarchy and select the teaching tank's <code>HullFront_65</code>. The import adds the <strong>HitBox</strong> component and a mesh collider, and reads the armor thickness from the node name; check <strong>装甲类型 - Armor Type</strong> and <strong>装甲厚度 - Armor</strong> (<code>65</code>). Check that <code>HitBox/Main</code>, <code>HitBox/Turret</code>, <code>HitBox/Gun</code>, and <code>HitBox/Dym</code> correspond to the hull, turret, gun elevation, and recoil respectively. Source groups named <code>HitBox_Main</code>, <code>HitBox_Turret</code>, <code>HitBox_Gun</code>, and <code>HitBox_Dym</code> are matched automatically only when they are direct children of the imported model root; anything nested deeper is left where it is. If a mesh stays under the newly imported root, drag it into the corresponding group while keeping its position relative to the vehicle. See <a href="hitbox-naming-conventions.html">damage-model naming and import</a>.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-basics-plate.en.png" alt="HitBox component for HullFront_65, with a thickness of 65 mm"></p>
 <p>For plates that record which areas have already been used after a hit, configure the corresponding <strong>HitBox</strong> using the <a href="reactive-armor.html">reactive armor guide</a>.</p>
 <ol start="2">
-<li>In the HitBox Editor, select a module type and a preset, place it, and move it into position. Use the same four groups under <code>InternalModule</code>. The internal source model can use <code>Module_Main</code>, <code>Module_Turret</code>, and the equivalent group names for automatic placement. Set individual HP values in each <strong>InternalModule</strong> component. To assign HP in bulk, set the total and any per-type overrides on <strong>VehicleHitBox</strong>, then click <strong>Auto Assign Internal Module Hit Points</strong> in the editor. Recheck any individual values you want to keep.</li>
+<li>In the HitBox Editor, select a module type and a preset, place it, and move it into position. Use the same four groups under <code>InternalModule</code>. The internal source model can use <code>Module_Main</code>, <code>Module_Turret</code>, and the equivalent group names for automatic placement. Set individual HP values in each <strong>InternalModule</strong> component. To assign HP in bulk, set <strong>Total HitPoints for auto assign</strong> and any <strong>Override Module Hit Points</strong> entries on <strong>VehicleHitBox</strong>, then click <strong>自动设置模块血量 - Auto Assign Internal Module Hit Points</strong> in the editor. The note on that field recommends about 50 for tiers 1–3, and crew modules take their HP from <strong>CrewWearType</strong> instead (10 for <code>None</code>). Recheck any individual values you want to keep.</li>
 <li>Tick the roles on the crew modules. For module mode on a tracked vehicle, check for commander, driver, gunner, radio operator, and either loader or autoloader. You can leave module mode off for the first drive test and enable it after configuring the interior below.</li>
 <li>Press <strong>Ctrl+S</strong> in Prefab Mode to save. After leaving Prefab Mode, confirm that the generated prefab field in the <strong>VehicleHitBox</strong> Inspector points to the prefab you just edited.</li>
 </ol>
 <h3 id="configure-the-internal-modules">Configure the internal modules</h3>
 <ol>
-<li>Open the generated damage prefab and select a mesh under <code>InternalModule</code>. In its <strong>InternalModule</strong> component, check <strong>Module Type</strong>, <strong>Module Armor</strong> (mm), and <strong>Hit Point</strong> (module HP). For FBX import, use the node names in the first column. For a manually placed preset, enter the values and role flags in the Inspector.</li>
+<li>Open the generated damage prefab and select a mesh under <code>InternalModule</code>. In its <strong>InternalModule</strong> component, check <strong>模块类型 - Module Type</strong>, <strong>Module Armor (No effective armor)</strong> in mm, and <strong>伤害点数 - Hit Point</strong> (module HP). The importer reads the type, HP, armor and crew roles from the node name, so use the first column's names; for a manually placed preset, enter the values and role flags in the Inspector.</li>
 </ol>
 <table>
 <thead>
@@ -569,9 +574,9 @@
 </tbody>
 </table>
 <ol start="2">
-<li>Select <code>InternalModule/Main/AmmoShell_25_5</code>, set <strong>Max Ammo Capacity</strong> to <strong>30</strong>, and leave <strong>Is Ready Rack</strong> off. The importer may have created the first bound. Check <strong>CurrentID = 1</strong> and look for the box in Scene View. If there is no box, click <strong>Add new bound</strong> and use its Scene handles to enclose the ammo mesh. Click <strong>Create Ammo Cache</strong> after editing. The sample in the screenshot shows <strong>Cached Mesh Count 1</strong>. For a rack with several visual fill steps, set the bounds separately and rebake. To process several racks, use <strong>Multi-Update Ammo Model Cache</strong> in the HitBox Editor and check the result for each rack.</li>
-<li>To connect a damaged module to a specific gun or turret, check <strong>Connectable Vehicle Module</strong> at the bottom of the component. Copy the corresponding GUID from <strong>VehicleTextData → Module Guid</strong> into <strong>Connected Vehicle Module Guids</strong>. The hierarchy controls where the mesh moves. The GUID identifies the system affected when the module is damaged.</li>
-<li>Save the damage prefab with <strong>Ctrl+S</strong>. Enable <strong>Is Module Ready</strong> on <strong>VehicleInfo</strong>, repack, and choose <strong>Module Based</strong> in the playground. Check that the vehicle can drive, aim, and fire. Switch to the interior view and confirm that the driver stays with the hull and the gunner follows the turret. Shoot a known module with an opposing vehicle and check its HP or damage state.</li>
+<li>Select <code>InternalModule/Main/AmmoShell_25_5</code>, set <strong>Max Ammo Capacity</strong> to <strong>30</strong>, and leave <strong>Is Ready Rack</strong> off. For an AmmoShell node the importer already added the first bound and its cache, so the component shows <strong>缓存模型数 - Cached Mesh Count 1</strong>. Check <strong>当前编辑ID - CurrentID = 1</strong> and look for the box in Scene View. If the count is <code>0</code>, click <strong>增加新边界 - Add new bound</strong> and use its Scene handles to enclose the ammo mesh. Click <strong>创建弹药架模型缓存 - Create Ammo Cache</strong> after editing. For a rack with several visual fill steps, set the bounds separately and rebake. To process several racks, use <strong>批量更新弹药架模型缓存 - Multi-Update Ammo Model Cache</strong> in the HitBox Editor and check the result for each rack.</li>
+<li>To connect a damaged module to a specific gun or turret, read <strong>可相连载具模块 - Connectable Vehicle Module</strong> at the bottom of the component: it lists the vehicle module types this module can drive (ammo reload, auto reloader, breech, barrel, elevator, traversing). Copy the matching GUID from <strong>VehicleTextData → Module Guid</strong> into <strong>连接载具模块标识 - Connected Vehicle Module Guids</strong>. The hierarchy controls where the mesh moves. The GUID identifies the system affected when the module is damaged.</li>
+<li>Save the damage prefab with <strong>Ctrl+S</strong>. Enable <strong>Is Module Ready</strong> on <strong>VehicleInfo</strong>, repack, and set <strong>Damage Mode</strong> to <code>ModuleBased</code> on the <code>EditorModeStartup</code> object of the playground scene before Play. In module mode a pick list hides vehicles that have this flag off. Check that the vehicle can drive, aim, and fire. Switch to the interior view and confirm that the driver stays with the hull and the gunner follows the turret. Shoot a known module with an opposing vehicle and check its HP or damage state.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-basics-module.en.png" alt="Teaching ammo rack armor, HP, and capacity"></p>
 <details class="tutorial-mcp">
@@ -677,9 +682,9 @@
 </details>
 <h2 id="6-set-vehicle-information-shells-audio-and-parameters">6. Set vehicle information, shells, audio, and parameters</h2>
 <ol>
-<li>In <strong>VehicleInfo</strong>, set the display name to <code>Tutorial Tank</code> and the rank to <code>3</code>. Under <strong>Spawn Policy</strong>, choose <strong>Player Pick</strong>. Check this when copying a radar or summoned unit. Match the nation in <strong>VehicleTextData → Base</strong>. Packing copies the nation from the detailed parameters. Add a picture with <a href="vehicle-thumbnail.html">Vehicle thumbnails</a>.</li>
-<li>For the first test, assign compatible <strong>VehicleEngineFmodSoundData</strong> and <strong>BulletFmodSound</strong> assets. To make your own, import the recordings into a compatible FMOD project. Author engine start and running events with idle and acceleration sounds, and configure the firing event for near and distant sounds. Build and refresh the banks, then bind events with the picker. <strong>Fire Near</strong> and <strong>Fire Far</strong> were fields on the old audio assets. <a href="fmod-project-setup.html">FMOD project setup</a></li>
-<li>Open the bullet editor at the bottom of <strong>VehicleTextData</strong>. Create a penetrating shell named <code>Tutorial-76mm-AP</code>, choose warhead <strong>AP</strong>, and set <strong>Caliber = 76 mm</strong>, <strong>Velocity = 650 m/s</strong>, <strong>Penetration = 90 mm</strong>, and <strong>Damage = 100</strong>. Under <strong>Module</strong>, enter a projectile mass of <strong>6.5 kg</strong>. This solid shot uses <code>0</code> for fuse delay and TNT equivalent. Assign a matching AP <strong>Bullet VFX</strong>, then add this shell as the only entry in the <strong>Fire</strong> tab's ammo list.</li>
+<li>In <strong>VehicleInfo</strong>, set <strong>Default Name</strong> to <code>Tutorial Tank</code> and <strong>Rank</strong> to <code>3</code>. <strong>出生方式 - Spawn Policy</strong> already defaults to <strong>玩家选择 (Player Pick)</strong>, which is what a driveable tank needs; check it when copying a radar or summoned unit. Set the same value in <strong>VehicleTextData → Base → Nation Type</strong> and in <strong>VehicleInfo → 国籍 - Nation</strong>: assembling the vehicle copies the detailed nation into <strong>VehicleInfo</strong>, so a nation set only there is overwritten. Add a picture with <a href="vehicle-thumbnail.html">Vehicle thumbnails</a>.</li>
+<li>For the first test, assign compatible <strong>VehicleEngineFmodSoundData</strong> and <strong>BulletFmodSound</strong> assets. Both hold FMOD <strong>EventReference</strong> events rather than clips: the engine asset takes a start event plus running, interior and AI running events, surface and track events, and the bullet asset takes exterior, interior and AI fire events. To make your own, import the recordings into a compatible FMOD project, author those events with idle, acceleration, and near and distant firing sounds, build and refresh the banks, then pick each event with the <strong>EventReference</strong> picker. <a href="fmod-project-setup.html">FMOD project setup</a></li>
+<li>Click <strong>打开炮弹编辑器 - Open Bullet Editor</strong> at the bottom of <strong>VehicleTextData</strong>. Type <code>Tutorial-76mm-AP</code> into <strong>新炮弹名称 - Bullet New Name</strong>, then click <strong>创建 (Create) Penetrate - 穿甲弹</strong>: the shell becomes a sub-asset of <code>VehicleTextData</code> and is added to the ammo list automatically. Confirm <strong>弹头信息 - Warhead</strong> is <strong>AP</strong>, then set <strong>口径 - Caliber = 76</strong>, <strong>Velocity (m/s) = 650</strong>, <strong>Penetration = 90</strong>, and <strong>Damage = 100</strong>. Under <strong>模块 - Module → 模块数据 - Module Data</strong>, set <strong>Mass (kg) = 6.5</strong>, and keep <strong>Fuse Delay (m)</strong> and <strong>TNT(g)</strong> at <code>0</code> for this solid shot. Creation fills a default <code>APBulletVFX</code>; replace <strong>Bullet VFX</strong> with <code>AP-BulletVFX-M</code> in the muzzle effects steps below, and keep this shell as the only entry in <strong>开火效果 - Muzzle Effects → Bullet Data</strong>.</li>
 <li>Set the <strong>VehicleTextData</strong> values below. Save, reselect the asset, and check the values and references. This sample uses local gun and turret parameters. If a shared asset hides those settings, clear <strong>Shared Gun Data</strong> or <strong>Shared Turret Data</strong> first.</li>
 </ol>
 <table>
@@ -691,24 +696,24 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Base</strong> · <code>PSParameter</code></td>
-<td><strong>Health 600</strong> and <strong>View Range 360 m</strong>. Leave the custom sight point off until the orientation and muzzle position pass your test.</td>
+<td><strong>Base</strong> · <code>PSParameter</code> (<strong>Player State Params</strong>)</td>
+<td><strong>HP 600</strong> and <strong>View Range 360</strong>. Leave <strong>Is Custom Sight (P3 Camera Near Follow Point)</strong> off until the orientation and muzzle position pass your test.</td>
 </tr>
 <tr>
-<td><strong>Movement</strong> · <code>PTCParameter</code></td>
-<td>Use the track controller. Set mass to <strong>30,000 kg</strong>, forward and reverse caps to <strong>35 and 10 km/h</strong>, forward and reverse torque to <strong>3500 and 2600</strong>, and brake torque to <strong>5000</strong>. Use torque-curve points <code>(0, 1)</code> and <code>(35, 0.35)</code>. Assign working engine audio, then check <strong>TankWheelCollider</strong> and <strong>Track Data</strong> in section 8. See <a href="tank-engine-rpm.html">engine, gears and RPM</a> to tune the curve, shift thresholds, or RPM input for audio.</td>
+<td><strong>Mobility</strong> · <code>PTCParameter</code> (<strong>Track Params</strong>)</td>
+<td>Use the track controller. Set <strong>Mass</strong> to <strong>30,000 kg</strong>, <strong>Max Speed</strong> and <strong>Min Speed</strong> to <strong>35</strong> and <strong>10 km/h</strong>, <strong>Engine Torque</strong> and <strong>Reverse Engine Torque</strong> to <strong>3500</strong> and <strong>2600</strong>, and <strong>Brake Torque</strong> to <strong>5000</strong>. Use torque-curve points <code>(0, 1)</code> and <code>(35, 0.35)</code>. Assign working engine audio, then check <strong>Wheel Collider</strong> and <strong>Track Data</strong> in section 8. See <a href="tank-engine-rpm.html">engine, gears and RPM</a> to tune the curve, shift thresholds, or RPM input for audio.</td>
 </tr>
 <tr>
-<td><strong>Fire</strong> · <code>TFParameter</code></td>
-<td>Choose <strong>Standard</strong>, reload time <strong>6 s</strong>, total ammo <strong>30</strong>, and leave <strong>Has Slot</strong> off. Use a shot interval of <code>0</code>, recoil scale <code>1</code>, one AP shell, and a firing sound. Set base <code>dispersion</code> to <code>0.003</code>. Expand <strong>Spread</strong> and enter the default settings below for 76 mm. The caliber comes from the shell asset.</td>
+<td><strong>Fire</strong> · <code>TFParameter</code> (<strong>Tank Fire Params</strong>)</td>
+<td>Choose <strong>标准 (Standard)</strong>, <strong>Reload Time</strong> <strong>6 s</strong>, <strong>Ammo Count</strong> <strong>30</strong>, and leave <strong>Has Slot</strong> off. Use <strong>Fire Cycle Time</strong> <code>0</code> (the recoil animation cycle; <code>0</code> runs as 1 s), <strong>Fire Dym Scale</strong> <code>1</code>, one AP shell, and a firing sound. Set <strong>Dispersion</strong> to <code>0.003</code>. Expand <strong>Spread</strong> and enter the default settings below for a 76 mm gun. The caliber comes from the shell asset.</td>
 </tr>
 <tr>
-<td><strong>Turret</strong> · <code>MTParameter</code></td>
-<td>Set the symmetric traverse limit to <strong>180°</strong>, turret speed to <strong>18°/s</strong>, and gun elevation speed to <strong>12°/s</strong>. Enter <strong>20°</strong> of elevation and <strong>6°</strong> of depression as positive values. Leave direction-specific overrides empty initially. See <a href="tank-turret-settings.html">turret traverse, elevation and stabilizers</a> to set asymmetric limits, clear the hull, or configure stabilization.</td>
+<td><strong>Turret</strong> · <code>MTParameter</code> (<strong>Turret Params</strong>)</td>
+<td>Set <strong>Max Turret Angle</strong> to <strong>180°</strong>, <strong>Turret Degrees Per Second</strong> to <strong>18°/s</strong>, and <strong>Gun Degrees Per Second</strong> to <strong>12°/s</strong>. Enter <strong>Elevate Angle</strong> <strong>20°</strong> and <strong>Depression Angle</strong> <strong>6°</strong> as positive values. Leave <strong>Override Ranges</strong> empty initially. See <a href="tank-turret-settings.html">turret traverse, elevation and stabilizers</a> to set asymmetric limits, clear the hull, or configure stabilization.</td>
 </tr>
 </tbody>
 </table>
-<p>The aiming values in <strong>Spread</strong> are separate from base <code>dispersion</code>. The defaults for 76 mm are spread <code>0.35</code>, aim time <code>1.92</code> s, movement and turret traverse coefficients <code>0.14</code> each, gun movement coefficient <code>0.11</code>, after-shot coefficient <code>3</code>, and damaged coefficient <code>2</code>. Save and check that the Inspector has cleared the spread and projectile damage warnings.</p>
+<p>The aiming values in <strong>Spread</strong> are separate from <strong>Dispersion</strong>. <code>FireSpreadParameter.GetDefault</code> derives them from the caliber; a 76–88 mm gun gets <strong>Dispersion</strong> <code>0.35</code>, <strong>Aim Time</strong> <code>1.92</code> s, <strong>Move Coff</strong> and <strong>Traverse Spread</strong> <code>0.14</code> each, <strong>Gun Spread</strong> <code>0.11</code>, <strong>Fire Spread</strong> <code>3</code>, and <strong>Damaged Coff</strong> <code>2</code>. Save and check that the Inspector no longer shows <code>请设置炮管的散布信息 - Please set up the spread information of gun</code> or <code>未正确设置开火音效 - Fire sound is not set correctly</code>.</p>
 <p>See <a href="tank-fire-settings.html">gun setup, firing and reloading</a> for magazines, drums, and energy weapons. If the barrel needs to return to a particular angle for reloading, see <a href="fixed-angle-reload.html">fixed-angle reload</a>.</p>
 <p>These Inspector screenshots come from the same teaching tank. They show movement, fire, turret, and projectile settings.</p>
 <p><img src="../../mod/imgs/vehicle-basics-mobility.en.png" alt="Teaching tank mass, wheel collider, and track reference"></p>
@@ -785,7 +790,7 @@
 <h3 id="set-up-muzzle-flash-projectile-and-impact-effects">Set up muzzle flash, projectile, and impact effects</h3>
 <ol>
 <li>In <strong>VehicleTextData → Fire → Muzzle Effects</strong>, set <strong>Muzzle Fire</strong> to <strong>Muzzle Middle</strong>. The flash appears at <code>EffectStart</code>, positioned in section 7. Leave <strong>Override Muzzle Fires</strong> empty to start. The flash should stay in front of the muzzle when the turret turns.</li>
-<li>Select <code>Tutorial-76mm-AP</code>, assign the SDK's <code>AP-BulletVFX-M</code> in <strong>Bullet VFX</strong>, and open the referenced asset. For impact overrides, the game uses the first registered key in the list, then the base key if none is available. This preset leaves the ricochet key empty. Use <strong>Hit Armor Ricochet</strong> to assign a specific ricochet effect.</li>
+<li>Select <code>Tutorial-76mm-AP</code>, assign the SDK's <code>AP-BulletVFX-M</code> in <strong>Bullet VFX</strong>, and open the referenced asset. Each impact has a base key field and an override array: the game uses the first key in the array that is registered in the object pool, then the base key when none is available. This preset leaves <strong>Hit Armor Ricochet</strong> empty; fill it to give ricochets their own effect.</li>
 </ol>
 <table>
 <thead>
@@ -797,24 +802,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Projectile</td>
+<td><strong>Weapon Projectile Effect</strong> / <strong>Override Weapon Projectile Effect</strong></td>
 <td><code>WeaponProjectile</code></td>
 <td>Empty</td>
 </tr>
 <tr>
-<td>Hit Ground</td>
+<td><strong>Hit Ground</strong> / <strong>Hit Ground</strong></td>
 <td><code>FireExplosionHitOnGround</code></td>
 <td><code>AP-HitOnGround-M</code></td>
 </tr>
 <tr>
-<td>Hit Armor</td>
+<td><strong>Hit Armor</strong> / <strong>Override Hit Armor</strong></td>
 <td><code>FirePenetrateHitOnArmor</code></td>
 <td><code>AP-HitOnArmor-M</code></td>
 </tr>
 </tbody>
 </table>
 <ol start="3">
-<li>For custom effects, duplicate a <strong>BulletVFX</strong> asset. Register the particle prefab in a <strong>Pool Resource</strong> under a unique name, then pick the same name in the copied asset. Add the Pool Resource to the build pipeline. If the effects are in a separate package, add its GUID to the vehicle package dependencies. Leave the legacy projectile GameObject override off to use the pool. <a href="vfx-mod.html">Effect assets and dependencies</a></li>
+<li>For custom effects, duplicate a <strong>BulletVFX</strong> asset. Register the particle prefab in a <strong>Pool Resource</strong> under a unique name, then pick the same name in the copied asset. Add the Pool Resource to the build pipeline. If the effects are in a separate package, add its GUID to the <strong>Dependency GUID</strong> list on the vehicle's <strong>ModPackageData</strong>. Keep <strong>Is Override Weapon Projectile Effect</strong> off to use the pool; it is the deprecated instantiate path. <a href="vfx-mod.html">Effect assets and dependencies</a></li>
 <li>In the playground, shoot a patch of ground and then a target vehicle. If the flash is offset, check <code>EffectStart</code> first. If you see the flash but no visible projectile, check its key. If the effect is missing only on impact, check the hit type, the override key, and whether the effects package loaded.</li>
 </ol>
 <p><img src="../../mod/imgs/vehicle-basics-muzzle.en.png" alt="Medium muzzle flash in the main gun Fire tab"></p>
@@ -844,8 +849,8 @@
 <p>The optional Tanks.gg tools are still in <strong>VehicleTextData</strong>. Set <code>tanksGGName</code> and use <strong>Import spread data from tank gg</strong> to retrieve dispersion data. The broader override changes several existing settings, so save the asset in Git or make a backup first. The service may be unavailable. Review the imported values and fill in the remaining fields. <a href="../component/vehicle-text-data.html">VehicleTextData fields and screenshots</a></p>
 <h2 id="7-bind-the-main-model-and-position-the-firing-nodes">7. Bind the main model and position the firing nodes</h2>
 <ol>
-<li>Select <strong>VehicleData</strong>. Assign the collision prefab from section 3 to <strong>Model Data → MainModel</strong>. Check that <strong>VehicleTextData</strong> and <strong>HitBox</strong> refer to this vehicle's assets.</li>
-<li>Click <strong>Edit</strong> to show the orange node icons in Scene View. Press <strong>K</strong> to save each group of adjustments. Check sideways alignment from the front, height from the side, and orientation from a three-quarter view.</li>
+<li>Select <strong>VehicleData</strong>. Assign the collision prefab from section 3 to <strong>Model Data → Main Model</strong>. Check that <strong>VehicleTextData</strong> and <strong>Vehicle HitBox</strong> refer to this vehicle's assets.</li>
+<li>Click <strong>Edit</strong>. It replaces the open scene with a preview assembly of this vehicle, in which every node listed below exists as an orange icon at the position stored in the asset. Move the nodes, then press <strong>K</strong> in the Scene view: one press writes the local position and rotation of every one of these nodes back to <strong>VehicleData</strong>. Check sideways alignment from the front, height from the side, and orientation from a three-quarter view.</li>
 </ol>
 <p>| Node | Position |
 | --- | --- |
@@ -853,7 +858,7 @@
 | <code>CenterOfGravity</code> | Inside the hull, centered between the wheel rows. The teaching model uses <code>(0, 0.78, 0)</code>. Recheck this if the suspension sinks or the hull pitches unusually on takeoff. |
 | <code>MainCameraFollowTarget</code>, <code>MainCameraGunner</code> | Put the third-person follow point above the hull. Put the gunner view at the forward-facing sight. |
 | <code>EngineSound</code>, <code>EngineSmoke</code> | Put the first in the engine bay and the second at the exhaust. Reopen the editor to confirm that the positions were saved. |
-3. Click <strong>Unlock Inspector</strong>. Check the selected asset and reopen the editor if needed to confirm that the positions were saved.</p>
+3. If the Inspector shows <strong>In Editor Mode</strong>, click <strong>Unlock Inspector</strong>. Check that the selected asset is still <code>Tutorial-Tank_VehicleData</code> and open <strong>编辑 - Edit</strong> again to confirm that the positions were saved.</p>
 <p><img src="../../mod/imgs/vehicle-basics-bindings.en.png" alt="Main model and vehicle parameters assigned in VehicleData"></p>
 <p>To give the gunner view additional magnification settings, see <a href="zoom-ratio-config.html">vehicle zoom profiles</a>.</p>
 <h3 id="optional-vehicle-attachments">Optional vehicle attachments</h3>
@@ -864,7 +869,7 @@
 </ul>
 <h2 id="8-set-up-wheel-colliders-and-moving-tracks">8. Set up wheel colliders and moving tracks</h2>
 <ol>
-<li>Find the template at <strong>VehicleTextData → Movement → TankWheelCollider</strong>. Open it in Prefab Mode and select the root with the <strong>Wheel Collider</strong> component. Use a scene instance alongside the visual model to compare the wheel pivots. If you edit that instance, use <strong>Overrides → Apply</strong> to save the values to the same prefab.</li>
+<li>Find the template at <strong>VehicleTextData → 移动 - Mobility → Track Params → Wheel Collider</strong>. It is <code>Tutorial-Tank_WheelCollider.prefab</code>, one wheel template for the whole vehicle. Open it in Prefab Mode and select the root with the <strong>Wheel Collider</strong> component. Use a scene instance alongside the visual model to compare the wheel pivots. If you edit that instance, use <strong>Overrides → Apply</strong> to save the values to the same prefab.</li>
 <li>Enter the values in the table. Expand <strong>Suspension Spring</strong>, <strong>Forward Friction</strong>, and <strong>Sideways Friction</strong> to find their child fields. Return to the vehicle and confirm that it still refers to the saved template.</li>
 </ol>
 <table>
@@ -908,13 +913,13 @@
 </tr>
 </tbody>
 </table>
-<p>Leave the template's <strong>Wheel Damping Rate</strong> and <strong>Layer Overrides</strong> at their defaults to start. The track controller sets damping and collision layers at runtime. Align the pivots, radius, and track path first. Change one suspension or friction parameter at a time, repack, and compare runs on the same flat ground and gentle slope. <a href="https://docs.unity3d.com/2022.3/Documentation/Manual/class-WheelCollider.html">Unity WheelCollider reference</a> · <a href="physics-wheels.html">Wheeled vehicles</a></p>
+<p>Suspension, friction, and force application values in the table are what the generated template already contains; radius and mass are teaching values to replace with the art's real wheel. Leave <strong>Wheel Damping Rate</strong> and <strong>Layer Overrides</strong> at their defaults to start: the track controller overwrites the damping every tick and sets <strong>Include Layers</strong> to the vehicle rig layer at runtime. Align the pivots, radius, and track path first. Change one suspension or friction parameter at a time, repack, and compare runs on the same flat ground and gentle slope. <a href="https://docs.unity3d.com/2022.3/Documentation/Manual/class-WheelCollider.html">Unity WheelCollider reference</a> · <a href="physics-wheels.html">Wheeled vehicles</a></p>
 <p><img src="../../mod/imgs/vehicle-basics-wheel.en.png" alt="Unity WheelCollider properties on the road-wheel template"></p>
 <ol start="3">
-<li>Select <strong>VehicleTrackData</strong> and assign one track-link prefab to <strong>TrackMesh</strong>. Use <strong>LeftTrackMesh</strong> if the left side uses a different shape. Start with the default <strong>TrackDistance</strong> of <code>0.12</code> and adjust it against the actual link length. Leave the generated suspension data in place.</li>
-<li>Click <strong>Edit Track</strong> in the <strong>VehicleData</strong> Inspector. If you opened the track asset's editor directly, assign the vehicle edit object to <strong>Target Edit Object</strong>, then click <strong>Load Suspension Data</strong>. If the edit object is missing, return to <strong>VehicleData</strong> and enter edit mode to generate it again.</li>
-<li>View the wheels from the side. Use <strong>Create Node</strong> in order around the loop, under the road wheels, over the return rollers, and around both ends. Temporarily hide damage geometry or static tracks if they obscure the path.</li>
-<li>Click <strong>Preview Track</strong> and check link orientation, corners, and spacing on both sides. Use <strong>Update Preview</strong> after changes. Finish with <strong>Save</strong> and <strong>Unlock Inspector</strong> and check the track reference on the vehicle. <a href="track-ik-suspension.html">Track IK and suspension guide</a></li>
+<li>Select <strong>VehicleTrackData</strong> and assign one track-link prefab to <strong>TrackMesh</strong>. Use <strong>LeftTrackMesh</strong> if the left side uses a different shape; both fields are hidden while <strong>Use Track Mesh List</strong> is on. Start with the default <strong>TrackDistance</strong> of <code>0.12</code> and adjust it against the actual link length. Leave the generated suspension data in place.</li>
+<li>Click <strong>Edit Track</strong> in the <strong>VehicleData</strong> Inspector. It assembles the vehicle in a fresh scene, opens the <strong>履带编辑器 - Track Editor</strong>, fills <strong>Target Edit Object</strong> and loads the suspension. If you opened the track asset's own <strong>进入编辑模式 - Enter Edit Mode</strong> instead, assign the assembled vehicle to <strong>Target Edit Object</strong>, then click <strong>读取悬挂信息 - Load Suspension Data</strong>; it needs <code>VehicleDynamics</code>, <code>LeftWheel</code>, <code>RightWheel</code>, <code>LeftTrack</code>, and <code>RightTrack</code> on the model. If the edit object is missing, return to <strong>VehicleData</strong> and click <strong>Edit Track</strong> again.</li>
+<li>View the wheels from the side. Use <strong>创建节点 - Create Node</strong> in order around the loop, under the road wheels, over the return rollers, and around both ends; each click places the next node under the next wheel, so adjust the placed nodes in the scene. <strong>Mirror</strong> copies the current side to the other and <strong>归一化 X 轴 - Normalize X Axis</strong> averages the sideways offset. Temporarily hide damage geometry or static tracks if they obscure the path.</li>
+<li>Click <strong>预览悬挂 - Preview Track</strong> and check link orientation, corners, and spacing on both sides. Use <strong>更新预览 - Update Preview</strong> after changes and <strong>取消预览 - Close Preview</strong> to remove the preview again. Finish with <strong>保存数据 - Save</strong> and check the track reference on the vehicle; if the Inspector still shows <strong>In Editor Mode</strong>, click <strong>Unlock Inspector</strong> there. <a href="track-ik-suspension.html">Track IK and suspension guide</a></li>
 </ol>
 <p>The KV-2 example below uses the track data from the vehicle project. Orange dots mark the path nodes and the cyan line connects them into a loop. The guide is shifted slightly outward for visibility. On your own vehicle, run the path along the bottom of the road wheels, around both end wheels, and across the top to close the loop.</p>
 <p><img src="../../mod/imgs/vehicle-basics-kv2-track.en.png" alt="Side view of the KV-2 track nodes and cyan path loop in Unity Scene View"></p>
@@ -1088,14 +1093,15 @@
 </code></pre>
 </details>
 <h2 id="9-cook-the-vehicle-prefab">9. Cook the vehicle prefab</h2>
-<p>Select <strong>VehicleData</strong> and click <strong>Pack</strong>. <strong>Cooked Output</strong> controls whether the generated prefab goes into the shared Cooked folder or beside the data asset. Check that <strong>VehicleInfo</strong> resolves to the output. Pack again after changing the visual model, colliders, damage model, wheel setup, or positions of the edit nodes. Confirm that the prefab exists before building the mod.</p>
+<p>Select <strong>VehicleData</strong> and click <strong>打包 - Pack</strong>, then <strong>继续 - Continue</strong> in the confirmation. <strong>烘焙输出位置 - Cooked Output</strong> controls whether the generated prefab goes into the shared <code>Assets/res/Cooked</code> folder or beside the data asset. The prefab is named <code>&lt;Asset GUID&gt;_pre.prefab</code> after the <strong>Asset GUID</strong> that packing writes into <strong>VehicleInfo</strong>, and <strong>烘焙目录 - Cooked Directory</strong> on <strong>VehicleInfo</strong> records the folder it went to, so open <strong>VehicleInfo</strong> to check the output. Pack again after changing the visual model, colliders, damage model, wheel setup, the positions of the edit nodes, or any <strong>VehicleTextData</strong> value. While the Inspector reports a missing reference (<code>vehicleData.modelData.HitBox.HitBoxPrefab is Missing</code>, <code>...TFParameter.bulletData is Missing</code>, <code>...bulletData.bulletVFX is Missing</code>, <code>...TankWheelCollider is Missing</code>), the <strong>打包 - Pack</strong> and <strong>编辑 - Edit</strong> buttons are hidden; fix the reported reference first, then confirm that the prefab exists before building the mod.</p>
 <p><a id="create-mod-package-打包模组"></a></p>
 <h2 id="10-build-install-and-test-the-mod">10. Build, install, and test the mod</h2>
+<p>This section walks the teaching tank through once. For every platform, installation and publishing, see <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>.</p>
 <ol>
-<li>In the GM Editor, open <strong>Mod Build → Create Mod Package</strong>. Use a distinct name such as <code>Vehicle-Tutorial-Tank</code>. Open <strong>ModPackageBuildPiplineData</strong> and drag this vehicle's <strong>VehicleInfo</strong> into <strong>Linked Objects</strong>. Verify the associated <strong>Linked Mod Package</strong>.</li>
-<li>Use <strong>File → Build Settings</strong> or <strong>Ctrl+Shift+B</strong> and switch to the target platform. Verify the active platform, then build the linked resources from the pipeline. In <strong>ModPackageData</strong>, fill in the name, description, author, and version, then click <strong>Package Now</strong>. Rebuild the linked objects and package again whenever you change platforms.</li>
-<li>Find the resulting <code>.modpack</code> under <code>Build/Mod-Package/&lt;platform&gt;/</code>. Check the target and follow <a href="../gameplay/install-mods.html">Install mods</a>. Use the Windows build for a Windows driving test. Check the build result for the exact file path.</li>
-<li>In the SDK you can first select <strong>VehicleData → Drive (Repack)</strong> to open the <a href="vehicle-playground.html">Vehicle Playground</a>. For an exterior-only test, select <strong>Health Based</strong>. Select <code>Tutorial Tank</code> and check that it spawns on the ground. Switch to <strong>Module Based</strong> after you finish the interior.</li>
+<li>In the GM Editor, open <strong>04. Mod &amp; Build → ♥ Mod Package Creation</strong>. Use a distinct name such as <code>Vehicle-Tutorial-Tank</code>; the guide requires the <code>Vehicle-XXXX</code> form and warns that a package named after the bare vehicle name fails to load. Open the created <strong>ModPackageBuildPiplineData</strong> in <code>Assets/ModManager/</code> and drag this vehicle's <strong>VehicleInfo</strong> into <strong>Linked Objects</strong> (a vehicle needs only that asset). Verify the associated <strong>Linked Mod Package</strong> points to the matching <strong>ModPackageData</strong> asset.</li>
+<li>Use <strong>File → Build Settings</strong> or <strong>Ctrl+Shift+B</strong> and switch to the target platform. Both Inspectors show the active target; click <strong>Build Linked Objects to AssetBundle</strong> on the pipeline and wait for it to reveal the bundle folder. In <strong>ModPackageData</strong>, fill in <strong>Mod Name</strong>, <strong>Description</strong>, <strong>Author</strong>, and <strong>Version</strong>, then click <strong>打包模组包 - Package Mod Now</strong>; that button warns when the current platform has no bundle build yet. Rebuild the linked objects and package again whenever you change platforms.</li>
+<li>The archive is <code>Build/Mod-Package/&lt;BuildTarget&gt;/&lt;package name&gt;/&lt;BuildTarget&gt;_&lt;package name&gt;.modpack</code>, for example <code>Build/Mod-Package/StandaloneWindows64/Vehicle-Tutorial-Tank/StandaloneWindows64_Vehicle-Tutorial-Tank.modpack</code>. It becomes <code>.umodpack</code> when <strong>是否启用模组包加密 - Is Authorize Owner Ship</strong> is on. Check the target and follow <a href="../gameplay/install-mods.html">Install mods</a>. Use the Windows build for a Windows driving test.</li>
+<li>In the SDK you can first select <strong>VehicleData → Drive (Repack)</strong> to open the <a href="vehicle-playground.html">Vehicle Playground</a>. It asks to save the open scene, builds this vehicle into <code>Build/TemporarilyBuild</code>, and enters Play mode. For an exterior-only test, set <strong>Damage Mode</strong> on the scene's <code>EditorModeStartup</code> object to <code>HealthBased</code> before Play. Select <code>Tutorial Tank</code> and check that it spawns on the ground. Switch it to <code>ModuleBased</code> after you finish the interior.</li>
 <li>Use the movement controls to drive forward, reverse, and turn both ways. Release them and check that the tank slows. Watch the wheel contact and the direction and fit of the tracks. Aim away from the hull heading and check traverse and elevation. In the range, fire the first shell. It should leave the muzzle, use one round, and reload in about six seconds. Finally, check the hit feedback.</li>
 <li>If an installed package is missing from the selection list, check <strong>Player Pick</strong>, the damage mode, and the vehicle types supported by the map. If the tank spawns but will not move, check the torque and <strong>TankWheelCollider</strong>. If the muzzle moves out of place as you turn the turret, recheck the <code>Gun → Dym</code> hierarchy and firing point from section 7 before repacking.</li>
 </ol>
@@ -1282,6 +1288,7 @@
 </tbody>
 </table>
 <p>The old example values illustrate the controls. Tune them for your own mod after testing. For a new multi-turret vehicle, see <a href="../component/vehicle-text-data.html">the current fire-system fields in VehicleTextData</a>. For hull steering, fixed mounts, or hydraulic suspension, see <a href="spg-td-hydraulic-suspension.html">SPG, tank destroyer and Strv setup</a>. If the model is invisible, the gun points the wrong way, or the vehicle is missing after installation, see <a href="vehicle-dev-qa.html">vehicle development troubleshooting</a>.</p>
+<p>Next: <a href="tank-fire-settings.html">tank gun, firing and reloading</a>. To release it to players, see <a href="pack-and-install-mod.html">Pack, install and test a Mod</a>.</p>
 
 </article>
           </div>

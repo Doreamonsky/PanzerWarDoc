@@ -110,13 +110,14 @@
 }
 </code></pre>
 </details>
+<p>Prerequisites: the model you import in <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 <p>Use these steps when a model needs a different local rotation basis. Work on a copy.</p>
 <h2 id="1-adjust-the-rotation-and-export">1. Adjust the rotation and export</h2>
 <ol>
 <li>Select the affected object in Unity's Scene view. Set the tool orientation to <strong>Local</strong> and the handle position to <strong>Pivot</strong>. Record a known hull dimension and check whether Z points forward and Y points up.</li>
 <li>Work on a copy in Blender <strong>Object Mode</strong>. Select the object whose local rotation basis needs fixing. Press <code>R</code>, <code>X</code>, <code>-90</code>, then Enter.</li>
 <li>Press <strong>Ctrl+A</strong> and choose <strong>Rotation</strong>. Check that the rotation values read zero after applying it.</li>
-<li>Press <code>R</code>, <code>X</code>, <code>90</code>, then Enter. Choose <strong>File → Export → FBX</strong>. Use <strong>Scale 1.00</strong>, <strong>Apply Scalings → FBX Units Scale</strong>, <strong>Forward → −Z Forward</strong>, and <strong>Up → Y Up</strong>. Import the FBX into a test folder in Unity.</li>
+<li>Press <code>R</code>, <code>X</code>, <code>90</code>, then Enter. Do not press <strong>Ctrl+A</strong> again here: applying would bake this 90° into the mesh and return the model to its state before the correction. Choose <strong>File → Export → FBX</strong>. Use <strong>Scale 1.00</strong>, <strong>Apply Scalings → FBX Units Scale</strong>, <strong>Forward → −Z Forward</strong>, and <strong>Up → Y Up</strong>. Import the FBX into a test folder in Unity.</li>
 </ol>
 <p>The Blender script regenerates the teaching example. The Unity MCP recipe below imports the resulting sample FBX.</p>
 <pre><code class="lang-sh">blender --background --factory-startup --python-exit-code 1 --python Tools/ManualMcp/BlenderAxisFix/build_model.py -- Tutorial_AxisCheck.fbx
@@ -180,6 +181,7 @@
 </code></pre>
 </details>
 <p>For other axis issues, check the source model's local axes, FBX export options and Unity import settings. See <a href="vehicle-basics.html">vehicle basics</a> for hierarchy setup.</p>
+<p>Next: <a href="vehicle-basics.html">Build your first tank from scratch</a>.</p>
 
 </article>
           </div>

@@ -226,7 +226,8 @@
 }
 </code></pre>
 </details>
-<p>本教程从 Blender 模型开始，制作、打包并试开一辆单炮塔履带车 <code>Tutorial-Tank</code>。参数表给出了首轮可照填的教学值。KV-2 的实图展示同一套节点与资产关系，最后可用它做试车对照。</p>
+<p>前置：<a href="get-started.html">项目初始化</a>、<a href="set-steam-game-folder.html">设置 Steam 游戏资源路径</a>（试驾需要）。</p>
+<p>本教程从 Blender 模型开始，制作、打包并试开一辆单炮塔履带车 <code>Tutorial-Tank</code>。参数表给出了首轮可照填的教学值。KV-2 的实图展示同一套节点与资产关系。</p>
 <h2 id="1-准备工程模型和声音">1. 准备工程、模型和声音</h2>
 <ol>
 <li>按 <a href="get-started.html">项目初始化</a> 安装并打开 SDK 工程。使用 <a href="unity-engine-requirements.html">SDK 要求的 Unity 版本</a>，等待 Console 中的编译错误解决后再打开模组工具。找不到工具菜单时先检查这一项。</li>
@@ -282,7 +283,7 @@
 </code></pre>
 <h2 id="3-在-unity-中绑定材质和物理碰撞">3. 在 Unity 中绑定材质和物理碰撞</h2>
 <ol>
-<li>将显示 FBX、伤害 FBX 和贴图拖进 <strong>Project</strong>。选中显示 FBX，在 Inspector 的 <strong>Model</strong> 页从 <strong>Scale Factor = 1</strong> 开始。沿用 FBX 文件单位，关闭 <strong>Generate Colliders</strong>，保留子节点层级。伤害 FBX 在 <strong>Model</strong> 页启用 <strong>Read/Write</strong>，便于生成伤害网格。点 <strong>Apply</strong> 后检查实例根缩放为 <code>1, 1, 1</code>，车头沿 +Z、炮口朝前。用长 1 米的参考立方体核对比例。</li>
+<li>将显示 FBX、伤害 FBX 和贴图拖进 <strong>Project</strong>。选中显示 FBX，在 Inspector 的 <strong>Model</strong> 页从 <strong>Scale Factor = 1</strong> 开始。沿用 FBX 文件单位，关闭 <strong>Generate Colliders</strong>，保留子节点层级。伤害 FBX 在 <strong>Model</strong> 页启用 <strong>Read/Write</strong>（打包时也会自动把伤害网格设为可读）。点 <strong>Apply</strong> 后检查实例根缩放为 <code>1, 1, 1</code>，车头沿 +Z、炮口朝前。用长 1 米的参考立方体核对比例。</li>
 <li>在 Project 右键 <strong>Create → Material</strong>，选工程支持的载具材质。把基本色图放进 <strong>Base Map</strong>，把法线贴图在导入设置中设为 <strong>Normal map</strong> 后填入法线槽。展开模型的 <strong>Mesh Renderer → Materials</strong> 按槽绑定车体、轮组和履带材质。载具表面应显示正常贴图。若为粉色，先查当前渲染管线与材质 Shader。</li>
 <li>在 Hierarchy 展开模型。分别给车体和炮塔的实体网格添加 <strong>Box Collider</strong>，关闭 <strong>Is Trigger</strong>，点 <strong>Edit Collider</strong> 调整 <strong>Center</strong> 和 <strong>Size</strong>。从正面及侧面检查盒体：覆盖硬质车体，底边高于负重轮接地点，炮口与轮子留给各自的节点控制。</li>
 <li>把模型根对象拖回 Project 的 <strong>Collision</strong> 文件夹，保存为预制体。后续 <strong>MainModel</strong> 引用这个预制体。用于击穿判定的板件由独立的伤害模型提供。</li>
@@ -328,9 +329,9 @@
 </details>
 <h2 id="4-创建并核对载具数据">4. 创建并核对载具数据</h2>
 <ol>
-<li>在 Unity 顶部打开 <strong>Framework - 框架 → 0. Home Page</strong>，点击<strong>载具制作引导</strong>。在引导的创建步骤点击<strong>打开</strong>，进入 GM 编辑器的<strong>载具 → 载具创建</strong>。也可直接在 GM 编辑器选择这个分类。</li>
-<li>类型选择 <strong>Ground</strong>，输入唯一内部名，例如 <code>Tutorial-Tank</code>。当前创建工具接受英文大小写、数字和短横线。前缀可选，显示名稍后单独设置。点击<strong>创建载具</strong>，确认创建。</li>
-<li>在 Project 打开 <code>Assets/Res/Vehicles/Ground/Data/Vehicle/Tutorial-Tank/</code>。对照下表核对生成的资产。把内部名填回制作向导可跳转到相应文件。</li>
+<li>在 Unity 顶部打开 <strong>Framework - 框架 → 0. Home Page</strong>，点击<strong>载具制作向导（Vehicle Creation Guide）</strong>。在引导第一步点<strong>打开（Open）</strong>，在 GM 编辑器选中 <strong>02. 载具 → ♥ 载具创建</strong>。也可直接在 GM 编辑器的分类列表打开该命令。</li>
+<li><strong>载具类型</strong>选 <strong>Ground</strong>，输入唯一内部名，例如 <code>Tutorial-Tank</code>。当前创建工具只接受英文大小写、数字和短横线，其他字符会弹出 <code>命名错误 - Invalid Name</code>。<strong>前缀</strong>会记住编辑器上次填写的值（换工程也会带过来），并按 <code>前缀-名称</code> 拼接，想要 <code>Tutorial-Tank</code> 就把前缀留空。显示名稍后单独设置。点<strong>创建载具</strong>，在确认框中继续。</li>
+<li>在 Project 打开 <code>Assets/Res/Vehicles/Ground/Data/Vehicle/Tutorial-Tank/</code>。把内部名填进向导的<strong>载具名称</strong>栏：每一步会显示状态标记和**选择（Select）**按钮，点击后定位并选中对应文件。伤害预制体稍后写到共享目录，不在这个文件夹里。</li>
 </ol>
 <table>
 <thead>
@@ -347,6 +348,10 @@
 <tr>
 <td><code>Tutorial-Tank_VehicleHitBox.asset</code></td>
 <td>绑定外部装甲、内部模块和生成的伤害预制体。</td>
+</tr>
+<tr>
+<td><code>Tutorial-Tank_VehicleHitBox.prefab</code>（<code>Assets/Res/Vehicles/Data/HitBox/</code>）</td>
+<td>第 5 节 <strong>生成预制 - Create Prefab</strong> 写出的伤害预制体。</td>
 </tr>
 <tr>
 <td><code>Tutorial-Tank_VehicleTextData.asset</code></td>
@@ -502,23 +507,23 @@
 </ol>
 <p><img src="imgs/vehicle-basics-armor.zh-CN.png" alt="VehicleHitBox 中的外部装甲模型、内部模块模型与生成预制按钮"></p>
 <ol start="2">
-<li>点击 <strong>生成预制 - Create Prefab</strong>，再点 <strong>编辑模式 - Open Edit Mode</strong>。确认 Unity 已进入这辆车的 Prefab Mode。到独立的 <strong>伤害模型编辑器</strong> 窗口下半区，点击 <strong>外部装甲模型 - Generate External Armor</strong>。已绑定内构 FBX 时，再点 <strong>内部模块模型 - Generate Internal Armor</strong>。两个按钮会在当前预制体中新增对象。需要重新导入时，先备份预制体，再清理准备替换的旧节点。</li>
+<li>点击 <strong>生成预制 - Create Prefab</strong>，再点 <strong>编辑模式 - Open Edit Mode</strong>。确认 Unity 已进入这辆车的 Prefab Mode。到独立的 <strong>伤害模型编辑器</strong> 窗口下半区，点击 <strong>外部装甲模型 - Generate External Armor</strong>；它要求先填好 <strong>外部装甲模型</strong>，否则提示 <code>未配置外部模型 - Mot config external model</code>。已绑定内构 FBX 时，再点 <strong>内部模块模型 - Generate Internal Armor</strong>。两个按钮会在当前预制体中新增对象，并提示把导入的部件拖到对应父节点。需要重新导入时，先备份预制体，再清理准备替换的旧节点。</li>
 </ol>
 <p><img src="imgs/vehicle-basics-hitbox-controls.zh-CN.png" alt="伤害模型编辑器中的外部装甲生成、内部模块生成、批量更新缓存和自动分配血量按钮"></p>
 <h3 id="52-检查装甲板和内构层级">5.2 检查装甲板和内构层级</h3>
 <ol>
-<li>在 Hierarchy 展开 <code>HitBox/Main</code>，选中教学车的 <code>HullFront_65</code>。在 <strong>HitBox</strong> 组件中确认装甲类型与厚度 <strong>65 mm</strong>。依次检查 <code>HitBox/Main</code>、<code>HitBox/Turret</code>、<code>HitBox/Gun</code>、<code>HitBox/Dym</code> 分别对应车体、炮塔、俯仰和后坐。源模型中的 <code>HitBox_Main</code>、<code>HitBox_Turret</code> 等组能自动匹配。如果网格仍留在新导入的根节点内，把它拖进对应组，保持相对整车的位置。详见<a href="hitbox-naming-conventions.html">伤害模型命名与导入</a>。</li>
+<li>在 Hierarchy 展开 <code>HitBox/Main</code>，选中教学车的 <code>HullFront_65</code>。导入会给每块板件加上 <strong>HitBox</strong> 组件与网格碰撞，并从节点名读取装甲厚度。确认 <strong>装甲类型 - Armor Type</strong> 与 <strong>装甲厚度 - Armor</strong>（<code>65</code>）。依次检查 <code>HitBox/Main</code>、<code>HitBox/Turret</code>、<code>HitBox/Gun</code>、<code>HitBox/Dym</code> 分别对应车体、炮塔、俯仰和后坐。源模型中的 <code>HitBox_Main</code>、<code>HitBox_Turret</code>、<code>HitBox_Gun</code>、<code>HitBox_Dym</code> 组只有作为导入模型根节点的直接子物体时才会自动匹配，更深层的节点保持原位。如果网格仍留在新导入的根节点内，把它拖进对应组，保持相对整车的位置。详见<a href="hitbox-naming-conventions.html">伤害模型命名与导入</a>。</li>
 </ol>
 <p><img src="imgs/vehicle-basics-plate.zh-CN.png" alt="HullFront_65 的 HitBox 组件，装甲厚度为 65 mm"></p>
 <p>如果外部板件需要记录命中后已消耗的区域，按<a href="reactive-armor.html">反应装甲配置</a>设置对应的 <strong>HitBox</strong>。</p>
 <ol start="2">
-<li>在伤害模型编辑器选择模块类型和预设，放置后移动到实际位置。在 <code>InternalModule</code> 下按同样的四组归位。内构源模型用 <code>Module_Main</code>、<code>Module_Turret</code> 等组自动匹配。通过 <strong>InternalModule</strong> 组件设置单个模块的 HP。批量调整时，在 <strong>VehicleHitBox</strong> 填写总体 HP 和所需的按类型覆盖，再回到窗口点击 <strong>自动设置模块血量</strong>。批量分配后复查需要保留的单个数值。</li>
+<li>在伤害模型编辑器选择模块类型和预设，放置后移动到实际位置。在 <code>InternalModule</code> 下按同样的四组归位。内构源模型用 <code>Module_Main</code>、<code>Module_Turret</code> 等组自动匹配。通过 <strong>InternalModule</strong> 组件设置单个模块的 HP。批量调整时，在 <strong>VehicleHitBox</strong> 填写 <strong>总体的 HitPoint (用于自动分配各个模块的 HitPoint)</strong> 和所需的 <strong>Override Module Hit Points</strong> 覆盖，再回到窗口点击 <strong>自动设置模块血量 - Auto Assign Internal Module Hit Points</strong>。该字段的提示建议 1–3 级车总量用 50 左右；乘员模块的血量来自 <strong>CrewWearType</strong>（<code>None</code> 时为 10），不受总量影响。批量分配后复查需要保留的单个数值。</li>
 <li>对乘员勾选其岗位。准备支持模块模式的履带载具时，检查车长、驾驶员、炮手、通讯员，以及装填手或自动装填模块。首轮验证基础车时可先关闭模块模式，完成下方内构配置后再启用。</li>
 <li>在 Prefab Mode 按 <strong>Ctrl+S</strong> 保存。退出后，回到 <strong>VehicleHitBox</strong> 的 Inspector，确认 <strong>伤害模型预制体（自动生成）</strong> 已指向刚编辑的预制体。</li>
 </ol>
 <h3 id="内构模块怎么填">内构模块怎么填</h3>
 <ol>
-<li>打开生成的伤害预制体。选中 <code>InternalModule</code> 下的网格，在它的 <strong>InternalModule</strong> 组件里确认 <strong>模块类型</strong>、<strong>模块装甲</strong>（mm）和<strong>伤害点数</strong>（模块 HP）。用 FBX 导入时可直接采用第一列的名字，手动放预设时需要自己填写数值与岗位。</li>
+<li>打开生成的伤害预制体。选中 <code>InternalModule</code> 下的网格，在它的 <strong>InternalModule</strong> 组件里确认 <strong>模块类型 - Module Type</strong>、<strong>模块装甲 (不计算等效)</strong>（mm）和<strong>伤害点数 - Hit Point</strong>（模块 HP）。导入器会从节点名读取类型、血量、装甲和岗位，所以直接采用第一列的名字；手动放预设时需要自己填写数值与岗位。</li>
 </ol>
 <table>
 <thead>
@@ -569,9 +574,9 @@
 </tbody>
 </table>
 <ol start="2">
-<li>选中 <code>InternalModule/Main/AmmoShell_25_5</code>，把<strong>最大可携带炮弹数量</strong>填为 <strong>30</strong>，关闭<strong>是否待发弹</strong>。导入器可能已经建立一个边界，先检查 <strong>当前编辑 ID = 1</strong> 和 Scene 视图中边框的位置。没有边界时点<strong>增加新边界</strong>，用 Scene 手柄围住弹药网格。改边界后点<strong>创建弹药架模型缓存</strong>。图中的教学弹药架应显示 <strong>缓存模型数 1</strong>。制作分段弹药架时，每段单独圈出再重建。要处理多个弹药架，回到伤害模型编辑器点<strong>批量更新弹药架模型缓存</strong>，再逐个核对结果。</li>
-<li>若要让内构损坏联动指定的火炮或炮塔，可在组件底部查看<strong>可相连载具模块</strong>，再从 <strong>VehicleTextData → 模块标识</strong>复制对应主炮或炮塔的 GUID，填入 <strong>Connected Vehicle Module Guids</strong> 列表。节点路径决定模块跟谁移动，GUID 决定损坏后关联哪个系统。</li>
-<li>按 <strong>Ctrl+S</strong> 保存伤害预制体。回到 <strong>VehicleInfo</strong> 打开 <strong>Is Module Ready</strong>，重打包，在测试场选 <strong>Module Based</strong>。检查发动车体、瞄准和开火；再切换内构视图，确认驾驶员在车体、炮手随炮塔走。用对方车辆射击一个已知模块，检查对应模块的 HP 或损坏状态。</li>
+<li>选中 <code>InternalModule/Main/AmmoShell_25_5</code>，把<strong>最大可携带炮弹数量</strong> 填为 <strong>30</strong>，关闭<strong>是否待发弹</strong>。AmmoShell 节点导入时会自动建立第一个边界和缓存，组件里应显示 <strong>缓存模型数 - Cached Mesh Count 1</strong>。先检查 <strong>当前编辑ID - CurrentID = 1</strong> 和 Scene 视图中边框的位置。数量为 <code>0</code> 时点<strong>增加新边界 - Add new bound</strong>，用 Scene 手柄围住弹药网格。改边界后点<strong>创建弹药架模型缓存 - Create Ammo Cache</strong>。制作分段弹药架时，每段单独圈出再重建。要处理多个弹药架，回到伤害模型编辑器点<strong>批量更新弹药架模型缓存 - Multi-Update Ammo Model Cache</strong>，再逐个核对结果。</li>
+<li>若要让内构损坏联动指定的火炮或炮塔，可在组件底部查看<strong>可相连载具模块 - Connectable Vehicle Module</strong>：它列出该模块能驱动的载具模块类型（弹药装填、自动装填、炮尾、炮管、俯仰、回转）。再从 <strong>VehicleTextData → 模块标识</strong> 复制对应主炮或炮塔的 GUID，填入<strong>连接载具模块标识 - Connected Vehicle Module Guids</strong> 列表。节点路径决定模块跟谁移动，GUID 决定损坏后关联哪个系统。</li>
+<li>按 <strong>Ctrl+S</strong> 保存伤害预制体。回到 <strong>VehicleInfo</strong> 勾选 <strong>是否已配置模块化信息</strong>，重打包，并在进入 Play 前把测试场场景中 <code>EditorModeStartup</code> 对象的 <strong>Damage Mode</strong> 设为 <code>ModuleBased</code>。模块模式下未勾选此标记的载具不会出现在选车列表。检查发动车体、瞄准和开火；再切换内构视图，确认驾驶员在车体、炮手随炮塔走。用对方车辆射击一个已知模块，检查对应模块的 HP 或损坏状态。</li>
 </ol>
 <p><img src="imgs/vehicle-basics-module.zh-CN.png" alt="教学弹药架的耐久、装甲和容量"></p>
 <details class="tutorial-mcp">
@@ -677,9 +682,9 @@
 </details>
 <h2 id="6-设置载具信息炮弹音效和参数">6. 设置载具信息、炮弹、音效和参数</h2>
 <ol>
-<li>打开 <strong>VehicleInfo</strong>，显示名称填 <code>Tutorial Tank</code>、等级填 <code>3</code>。找到 <strong>出生方式 - Spawn Policy</strong>，设为 <strong>玩家选择（Player Pick）</strong>。如果从雷达或召唤物复制，尤其要检查这个字段。将国家与 <strong>VehicleTextData → 基础</strong>保持一致，打包会同步国家。用 <a href="vehicle-thumbnail.html">载具缩略图</a> 设置列表图片。</li>
-<li>项目中已有适用音效时，先用现成的 <strong>VehicleEngineFmodSoundData</strong> 和 <strong>BulletFmodSound</strong>。自制音效时，将录音导入匹配的 FMOD 工程，给引擎的启动和运行事件安排怠速与加速声音，并配置开火的近、远听感以及相应事件。构建并刷新 Bank 后，用事件选择器绑定资源。旧教程中的 <code>Fire Near</code>、<code>Fire Far</code> 是旧音频资产的字段。<a href="fmod-project-setup.html">FMOD 工程配置</a></li>
-<li>打开 <strong>VehicleTextData</strong>，从 Inspector 底部点<strong>打开炮弹编辑器</strong>，新建穿甲弹 <code>Tutorial-76mm-AP</code>。首轮填 <strong>Caliber = 76 mm</strong>、<strong>Velocity = 650 m/s</strong>、<strong>Penetration = 90 mm</strong>、<strong>Damage = 100</strong>，弹头选 <strong>AP</strong>。在 <strong>模块</strong>中填入弹体质量 <strong>6.5 kg</strong>。这发实心弹的引信延迟和 TNT 当量均为 <code>0</code>。选择匹配的 AP <strong>Bullet VFX</strong>，再把资产拖入 <strong>开火 → 炮弹列表</strong>。第一轮只留这一项。</li>
+<li>打开 <strong>VehicleInfo</strong>，<strong>载具显示名称</strong> 填 <code>Tutorial Tank</code>、<strong>等级</strong> 填 <code>3</code>。<strong>出生方式 - Spawn Policy</strong> 默认就是 <strong>玩家选择 (Player Pick)</strong>，可驾驶坦克保持此项即可；如果从雷达或召唤物复制，尤其要检查这个字段。<strong>VehicleTextData → 基础 → 国家类型</strong> 与 <strong>VehicleInfo → 国籍 - Nation</strong> 填同一个值：组装载具时会把详细数据里的国家写进 <strong>VehicleInfo</strong>，只改后者会被覆盖。用 <a href="vehicle-thumbnail.html">载具缩略图</a> 设置列表图片。</li>
+<li>项目中已有适用音效时，先用现成的 <strong>VehicleEngineFmodSoundData</strong> 和 <strong>BulletFmodSound</strong>。两者存放的是 FMOD <strong>EventReference</strong> 事件而不是音频片段：引擎资产包含启动、运行、内构运行、AI 运行、地面与履带事件，炮弹资产包含外听、内听和 AI 开火事件。自制音效时，将录音导入匹配的 FMOD 工程，按这些事件安排怠速、加速以及近、远开火听感，构建并刷新 Bank 后，用 <strong>EventReference</strong> 选择器绑定每个事件。<a href="fmod-project-setup.html">FMOD 工程配置</a></li>
+<li>打开 <strong>VehicleTextData</strong>，从 Inspector 底部点<strong>打开炮弹编辑器 - Open Bullet Editor</strong>。在<strong>新炮弹名称 - Bullet New Name</strong> 填 <code>Tutorial-76mm-AP</code>，再点<strong>创建 (Create) Penetrate - 穿甲弹</strong>：炮弹成为 <code>VehicleTextData</code> 的子资产，并自动加入弹药数组。确认<strong>弹头信息 - Warhead</strong> 为 <strong>AP</strong>，填 <strong>口径 - Caliber = 76</strong>、<strong>最大飞行速度 = 650</strong>、<strong>穿深 = 90</strong>、<strong>标伤 = 100</strong>。在 <strong>模块 - Module → 模块化信息</strong> 里填 <strong>千克 = 6.5</strong>，这发实心弹的<strong>引爆延迟距离</strong> 和<strong>相对TNT爆炸当量</strong> 都保持 <code>0</code>。创建时会填入默认的 <code>APBulletVFX</code>，在下面的炮口特效步骤里把<strong>炮弹特效</strong> 换成 <code>AP-BulletVFX-M</code>，<strong>开火效果 - Muzzle Effects → 弹药数组</strong> 第一轮只留这一项。</li>
 <li>按表配置 <strong>VehicleTextData</strong>。修改后保存并重新选中，确认字段和引用都保留。教学车使用本地炮和炮塔设置。若栏位被共享资产隐藏，先清空 <strong>Shared Gun Data</strong> 或 <strong>Shared Turret Data</strong>，再编辑本地值。</li>
 </ol>
 <table>
@@ -691,24 +696,24 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>基础</strong> · <code>PSParameter</code></td>
-<td><strong>Health 600</strong>、<strong>View Range 360 m</strong>。先关闭自定义瞄准点，待前向和开火点通过试车后再配置。</td>
+<td><strong>基础</strong> · <code>PSParameter</code>（<strong>基础数据</strong>）</td>
+<td><strong>血量 600</strong>、<strong>观察范围 360</strong>。先关闭<strong>是否自定义观察镜位置 (P3 相机近跟随位)</strong>，待前向和开火点通过试车后再配置。</td>
 </tr>
 <tr>
-<td><strong>移动</strong> · <code>PTCParameter</code></td>
-<td>保持履带控制器。质量 <strong>30,000 kg</strong>，前进／倒车限速 <strong>35／10 km/h</strong>，正向／倒车扭矩 <strong>3500／2600</strong>、制动扭矩 <strong>5000</strong>。扭矩曲线的示例点是 <code>(0, 1)</code>、<code>(35, 0.35)</code>。绑定有效的引擎音效，在第 8 节检查 <strong>TankWheelCollider</strong> 与 <strong>Track Data</strong>。需要调整扭矩曲线、换挡阈值或音效的转速输入时，见<a href="tank-engine-rpm.html">引擎、挡位和 RPM</a>。</td>
+<td><strong>移动</strong> · <code>PTCParameter</code>（<strong>履带参数</strong>）</td>
+<td>保持履带控制器。<strong>质量</strong> <strong>30,000 kg</strong>，<strong>前进最大速度</strong>／<strong>倒车最大速度</strong> <strong>35／10 km/h</strong>，<strong>引擎力矩</strong>／<strong>倒车力矩</strong> <strong>3500／2600</strong>、<strong>刹车力矩</strong> <strong>5000</strong>。扭矩曲线的示例点是 <code>(0, 1)</code>、<code>(35, 0.35)</code>。绑定有效的引擎音效，在第 8 节检查<strong>轮子属性</strong> 与<strong>履带数据</strong>。需要调整扭矩曲线、换挡阈值或音效的转速输入时，见<a href="tank-engine-rpm.html">引擎、挡位和 RPM</a>。</td>
 </tr>
 <tr>
-<td><strong>开火</strong> · <code>TFParameter</code></td>
-<td><strong>标准（Standard）</strong>，装填 <strong>6 秒</strong>，主炮总弹数 <strong>30</strong>，关闭 <strong>Has Slot</strong>。射击间隔 <code>0</code>，后坐比例 <code>1</code>，保留一项 AP 弹和有效开火音效。基础 <code>dispersion</code> 用 <code>0.003</code>。展开 <strong>Spread</strong>，按 76 mm 的默认值填下段参数。口径从炮弹资产读取。</td>
+<td><strong>开火</strong> · <code>TFParameter</code>（<strong>主炮参数</strong>）</td>
+<td><strong>标准（Standard）</strong>，<strong>装弹时间</strong> <strong>6 秒</strong>，<strong>载弹量</strong> <strong>30</strong>，关闭<strong>是否连发</strong>。<strong>炮管伸缩周期时间</strong> 用 <code>0</code>（后坐动画周期，<code>0</code> 实际按 1 秒运行），<strong>炮管伸缩比例</strong> <code>1</code>，保留一项 AP 弹和有效开火音效。<strong>百米精度</strong> 用 <code>0.003</code>。展开<strong>散布</strong>，按 76 mm 的默认值填下段参数。口径从炮弹资产读取。</td>
 </tr>
 <tr>
-<td><strong>炮塔</strong> · <code>MTParameter</code></td>
-<td>对称回转半角 <strong>180°</strong>，炮塔 <strong>18°/s</strong>，炮管俯仰 <strong>12°/s</strong>，最大仰角 <strong>20°</strong>、最大俯角 <strong>6°</strong>。俯角这里填正数。先留空各方向的覆盖范围。需要限制左右回转、避让车体或设置稳定器时，见<a href="tank-turret-settings.html">炮塔、俯仰和稳定器</a>。</td>
+<td><strong>炮塔</strong> · <code>MTParameter</code>（<strong>炮塔参数</strong>）</td>
+<td><strong>炮塔最大转动角度</strong> <strong>180°</strong>，<strong>炮塔每秒转动速度</strong> <strong>18°/s</strong>，<strong>炮管每秒转动速度</strong> <strong>12°/s</strong>，<strong>仰角</strong> <strong>20°</strong>、<strong>俯角</strong> <strong>6°</strong>。俯角这里填正数。先留空<strong>特殊的俯角，仰角设置</strong>。需要限制左右回转、避让车体或设置稳定器时，见<a href="tank-turret-settings.html">炮塔、俯仰和稳定器</a>。</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Spread</strong> 中的缩圈数据和基础 <code>dispersion</code> 是两组设置。76 mm 的默认缩圈数据为散布 <code>0.35</code>、瞄准时间 <code>1.92</code> 秒、移动／炮塔转向系数各 <code>0.14</code>、炮管移动系数 <code>0.11</code>，开火后系数 <code>3</code>、损毁系数 <code>2</code>。保存后检查 Inspector 已消除散布和炮弹后效提示。</p>
+<p><strong>散布</strong> 中的缩圈数据和<strong>百米精度</strong> 是两组设置。<code>FireSpreadParameter.GetDefault</code> 按口径取值：口径大于 20 mm、不超过 88 mm（含 76 mm）时，默认缩圈数据为<strong>百米散布</strong> <code>0.35</code>、<strong>瞄准时间</strong> <code>1.92</code> 秒、<strong>移动系数</strong> 与<strong>转向系数</strong> 各 <code>0.14</code>、<strong>炮管系数</strong> <code>0.11</code>、<strong>开火系数</strong> <code>3</code>、<strong>损坏系数</strong> <code>2</code>。保存后检查 Inspector 不再出现 <code>请设置炮管的散布信息 - Please set up the spread information of gun</code> 或 <code>未正确设置开火音效 - Fire sound is not set correctly</code>。</p>
 <p>需要配置弹夹、弹鼓或能量武器时，见<a href="tank-fire-settings.html">火炮、开火与装填</a>。如果装填时炮管必须回到特定角度，见<a href="fixed-angle-reload.html">定角装填配置</a>。</p>
 <p>下面四张 Inspector 图来自同一辆教学车，依次对应移动、开火、炮塔和炮弹资产。</p>
 <p><img src="imgs/vehicle-basics-mobility.zh-CN.png" alt="教学车的质量、轮碰撞器和履带引用"></p>
@@ -785,7 +790,7 @@
 <h3 id="配置炮口弹道和命中特效">配置炮口、弹道和命中特效</h3>
 <ol>
 <li>在 <strong>VehicleTextData → 开火 → 开火效果</strong>将 <strong>Muzzle Fire</strong> 选为<strong>中 (Muzzle Middle)</strong>。它在第 7 节的 <code>EffectStart</code> 生成炮口火焰。先留空 <strong>Override Muzzle Fires</strong>。转动炮塔后火焰仍应出现在炮口前方。</li>
-<li>选中 <code>Tutorial-76mm-AP</code>，在 <strong>Bullet VFX</strong> 选中 SDK 的 <code>AP-BulletVFX-M</code>，点击引用定位到该资产。下面是教学弹读回的特效键。命中覆盖列表按顺序选择第一个已注册的键，找不到覆盖时使用同一行的基础键。这个预设未指定跳弹键，需要专门的跳弹效果时再填写 <strong>击中装甲跳弹</strong>。</li>
+<li>选中 <code>Tutorial-76mm-AP</code>，在<strong>炮弹特效</strong> 选中 SDK 的 <code>AP-BulletVFX-M</code>，点击引用定位到该资产。每个命中分支都有基础键字段和覆盖数组：命中覆盖列表按顺序选择第一个已注册到对象池的键，找不到覆盖时使用同一行的基础键。这个预设未指定<strong>击中装甲跳弹</strong>，需要专门的跳弹效果时再填写。</li>
 </ol>
 <table>
 <thead>
@@ -797,24 +802,24 @@
 </thead>
 <tbody>
 <tr>
-<td>弹道</td>
+<td><strong>弹道</strong>／<strong>重载弹道</strong></td>
 <td><code>WeaponProjectile</code></td>
 <td>留空</td>
 </tr>
 <tr>
-<td>击中地面</td>
+<td><strong>击中地面</strong>／<strong>重载击中地面</strong></td>
 <td><code>FireExplosionHitOnGround</code></td>
 <td><code>AP-HitOnGround-M</code></td>
 </tr>
 <tr>
-<td>击中装甲</td>
+<td><strong>击中装甲</strong>／<strong>重载击中装甲</strong></td>
 <td><code>FirePenetrateHitOnArmor</code></td>
 <td><code>AP-HitOnArmor-M</code></td>
 </tr>
 </tbody>
 </table>
 <ol start="3">
-<li>要改成自己的特效时，复制一份 <strong>BulletVFX</strong>，将粒子 prefab 注册到 <strong>Pool Resource</strong> 的独立特效名，再从复制品的字段下拉框选择相同名字。把 Pool Resource 加入构建管线。如果特效单独打包，给载具包添加该特效包的 GUID 依赖。保留<strong>是否用物品重载弹道</strong>为关闭，使用当前对象池路径。<a href="vfx-mod.html">特效资源与依赖配置</a></li>
+<li>要改成自己的特效时，复制一份 <strong>BulletVFX</strong>，将粒子 prefab 注册到 <strong>Pool Resource</strong> 的独立特效名，再从复制品的字段下拉框选择相同名字。把 Pool Resource 加入构建管线。如果特效单独打包，给载具 <strong>ModPackageData</strong> 的 <strong>Dependency GUID</strong> 列表添加该特效包的 GUID。保留<strong>是否用物品重载弹道</strong> 为关闭，使用当前对象池路径；该字段是已弃用的 Instantiate 路径。<a href="vfx-mod.html">特效资源与依赖配置</a></li>
 <li>在试车场分别对空地和靶车射击。只有炮口位置错时先查 <code>EffectStart</code>。有炮口火焰但没有弹道时查 <strong>弹道</strong>键。弹道可见但命中无效果时，核对命中分支、覆盖键与包的加载状态。</li>
 </ol>
 <p><img src="imgs/vehicle-basics-muzzle.zh-CN.png" alt="开火页签里的中型炮口火焰"></p>
@@ -845,7 +850,7 @@
 <h2 id="7-绑定主模型并定位开火节点">7. 绑定主模型并定位开火节点</h2>
 <ol>
 <li>选中 <strong>VehicleData</strong>。将第 3 节的碰撞预制体拖进 <strong>Model Data → MainModel</strong>。确认 <strong>VehicleTextData</strong> 和 <strong>HitBox</strong> 分别指向这辆车的详细数据和伤害资产。</li>
-<li>点击 <strong>编辑</strong>进入变换编辑。Scene 视图中会出现橙色节点。每改好一组，在 Scene 视图按 <strong>K</strong> 保存。用前视核对横向，侧视核对高度，再从斜前方检查节点朝向。</li>
+<li>点击 <strong>编辑</strong>进入变换编辑。Scene 视图中会出现橙色节点（局部坐标取自资产里保存的值）。改好节点后在 Scene 视图按一次 <strong>K</strong>，这些节点的位置和旋转会一起写回 <strong>VehicleData</strong>。用前视核对横向，侧视核对高度，再从斜前方检查节点朝向。</li>
 </ol>
 <p>| 节点 | 应放的位置 |
 | --- | --- |
@@ -864,7 +869,7 @@
 </ul>
 <h2 id="8-调整负重轮与履带">8. 调整负重轮与履带</h2>
 <ol>
-<li>在 <strong>VehicleTextData → 移动 → TankWheelCollider</strong> 点击引用找到预制体。双击它进入 Prefab Mode，选中带 <strong>Wheel Collider</strong> 的根节点。在场景副本里可同时对照显示模型的轮轴。若改的是场景实例，通过 <strong>Overrides → Apply</strong> 把值写回同一份预制体。</li>
+<li>在 <strong>VehicleTextData → 移动 - Mobility → 履带参数 → 轮子属性</strong> 点击引用找到预制体 <code>Tutorial-Tank_WheelCollider.prefab</code>，它是整车共用的单个轮模板。双击它进入 Prefab Mode，选中带 <strong>Wheel Collider</strong> 的根节点。在场景副本里可同时对照显示模型的轮轴。若改的是场景实例，通过 <strong>Overrides → Apply</strong> 把值写回同一份预制体。</li>
 <li>按下表录入。展开 <strong>Suspension Spring</strong>、<strong>Forward Friction</strong> 和 <strong>Sideways Friction</strong> 查看子字段。切回载具，确认仍引用刚保存的模板。</li>
 </ol>
 <table>
@@ -908,13 +913,13 @@
 </tr>
 </tbody>
 </table>
-<p>模板里的 <strong>Wheel Damping Rate</strong> 与 <strong>Layer Overrides</strong> 可先保留默认，履带控制器会设置运行时阻尼和碰撞层。试车时先对齐轮轴、半径和履带节点，再分别改弹簧、阻尼或摩擦。每次改变一个字段，重打包后走同一段平地和小坡对比。<a href="https://docs.unity3d.com/cn/2022.3/Manual/class-WheelCollider.html">Unity WheelCollider 字段说明</a> · <a href="physics-wheels.html">轮式载具设置</a></p>
+<p>表中弹簧、摩擦和受力点数值就是生成的模板里已有的值；半径和质量是教学值，要换成美术实际轮子的数值。模板里的 <strong>Wheel Damping Rate</strong> 与 <strong>Layer Overrides</strong> 可先保留默认：履带控制器每帧会重写阻尼，并在运行时把 <strong>Include Layers</strong> 设为 <code>VehicleRig</code> 层。试车时先对齐轮轴、半径和履带节点，再分别改弹簧、阻尼或摩擦。每次改变一个字段，重打包后走同一段平地和小坡对比。<a href="https://docs.unity3d.com/cn/2022.3/Manual/class-WheelCollider.html">Unity WheelCollider 字段说明</a> · <a href="physics-wheels.html">轮式载具设置</a></p>
 <p><img src="imgs/vehicle-basics-wheel.zh-CN.png" alt="负重轮模板的 Unity WheelCollider 属性"></p>
 <ol start="3">
-<li>选中 <strong>VehicleTrackData</strong>，为**履带模型（TrackMesh）**绑定单节履带预制体。左右形状不同时还可设置左履带模型。**履带长度（手动设置）**对应字段 <code>TrackDistance</code>，可先从默认 <code>0.12</code> 开始，按实际履带节长度调整。保留编辑器生成的悬挂数据。</li>
-<li>在 <strong>VehicleData</strong> 点击**编辑悬挂（Edit Track）**打开编辑器。若直接从履带资产进入编辑模式，把已有的载具编辑对象填给 <strong>Target Edit Object</strong> 后点击 <strong>读取悬挂信息</strong>。编辑对象还未生成时，回到 VehicleData 进入编辑模式，生成后再来编辑履带。</li>
-<li>从侧面观察轮组，按绕履带一圈的顺序点击 <strong>创建节点</strong>并放置节点。把路径放到负重轮下方、托带轮上方和前后转折处，检查每一侧形成闭环。可以临时隐藏伤害模型或静态履带，便于观察。</li>
-<li>点击 <strong>预览悬挂（Preview Track）</strong>，检查履带节的方向、转角与间距。调整后使用 <strong>更新预览</strong>，完成后点击 <strong>保存数据</strong>与<strong>解锁视图</strong>。检查履带数据仍绑定在这辆车。<a href="track-ik-suspension.html">履带 IK 与悬挂图示</a></li>
+<li>选中 <strong>VehicleTrackData</strong>，为<strong>履带模型</strong> 绑定单节履带预制体。左右形状不同时还可设置<strong>左履带模型</strong>；开启<strong>使用履带列表</strong> 时这两个字段会隐藏。<strong>履带长度(手动设置)</strong> 可先从默认 <code>0.12</code> 开始，按实际履带节长度调整。保留编辑器生成的悬挂数据。</li>
+<li>在 <strong>VehicleData</strong> 点击<strong>编辑悬挂</strong> 打开编辑器。它会在新场景里组装载具，打开<strong>履带编辑器 - Track Editor</strong>，自动填好<strong>目标编辑对象</strong> 并读取悬挂。若用履带资产自带的<strong>进入编辑模式 - Enter Edit Mode</strong> 进入，先把组装好的载具对象填给<strong>目标编辑对象</strong>，再点击<strong>读取悬挂信息 - Load Suspension Data</strong>；这需要模型上有 <code>VehicleDynamics</code>、<code>LeftWheel</code>、<code>RightWheel</code>、<code>LeftTrack</code> 和 <code>RightTrack</code>。编辑对象还未生成时，回到 VehicleData 再点一次<strong>编辑悬挂</strong>。</li>
+<li>从侧面观察轮组，按绕履带一圈的顺序点击<strong>创建节点 - Create Node</strong>并放置节点；每次点击会在下一个轮子下方放置，放置后再在场景里调整。<strong>镜像</strong> 把当前一侧复制到另一侧，<strong>归一化 X 轴 - Normalize X Axis</strong> 把横向偏移取平均。把路径放到负重轮下方、托带轮上方和前后转折处，检查每一侧形成闭环。可以临时隐藏伤害模型或静态履带，便于观察。</li>
+<li>点击 <strong>预览悬挂（Preview Track）</strong>，检查履带节的方向、转角与间距。调整后使用<strong>更新预览</strong>，用<strong>取消预览</strong>移除预览。完成后点击<strong>保存数据</strong>；若 Inspector 仍显示<strong>编辑模式中</strong>，再点击<strong>解锁视图</strong>。检查履带数据仍绑定在这辆车。<a href="track-ik-suspension.html">履带 IK 与悬挂图示</a></li>
 </ol>
 <p>下面用载具工程的 KV-2 数据展示履带环路。橙点是路径节点，青线依次把它们连成闭环，整条示意线向外移开一点以便观察。自己的车也应沿负重轮底部绕过两端轮，再从上方闭合。</p>
 <p><img src="imgs/vehicle-basics-kv2-track.zh-CN.png" alt="KV-2 履带节点和青色闭环的 Unity Scene View 侧视图"></p>
@@ -1088,14 +1093,15 @@
 </code></pre>
 </details>
 <h2 id="9-生成载具预制体">9. 生成载具预制体</h2>
-<p>选中 <strong>VehicleData</strong>，点击 <strong>打包（Pack）</strong>，确认生成载具预制体。<strong>烘焙输出位置</strong>决定使用共享 Cooked 目录，还是保存到 VehicleData 同目录。检查 <strong>VehicleInfo</strong> 能定位到生成物。修改显示模型、物理碰撞、伤害模型、轮组或关键节点后，再打包一次。成功生成预制体后再继续构建模组。</p>
+<p>选中 <strong>VehicleData</strong>，点击<strong>打包 - Pack</strong>，在确认框里选<strong>继续 - Continue</strong>。<strong>烘焙输出位置 - Cooked Output</strong> 决定使用共享的 <code>Assets/res/Cooked</code> 目录，还是保存到 VehicleData 同目录。预制体名取自打包写入 <strong>VehicleInfo</strong> 的<strong>资产唯一ID</strong>，即 <code>&lt;Asset GUID&gt;_pre.prefab</code>；<strong>VehicleInfo</strong> 的<strong>烘焙目录 - Cooked Directory</strong> 记录实际目录，打开 <strong>VehicleInfo</strong> 即可核对生成位置。修改显示模型、物理碰撞、伤害模型、轮组、关键节点或任何 <strong>VehicleTextData</strong> 参数后，再打包一次。Inspector 报出缺失引用时（<code>vehicleData.modelData.HitBox.HitBoxPrefab is Missing</code>、<code>...TFParameter.bulletData is Missing</code>、<code>...bulletData.bulletVFX is Missing</code>、<code>...TankWheelCollider is Missing</code>），<strong>打包 - Pack</strong> 与<strong>编辑 - Edit</strong> 按钮会被隐藏，先修好对应引用；确认预制体生成后再继续构建模组。</p>
 <p><a id="create-mod-package-打包模组"></a></p>
 <h2 id="10-构建安装和验收你的模组">10. 构建、安装和验收你的模组</h2>
+<p>本节按教学车走一遍。各平台打包、安装和发布的完整说明见<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>。</p>
 <ol>
-<li>在 GM 编辑器打开<strong>模组打包 → 创建模组包</strong>，用清楚的包名，例如 <code>Vehicle-Tutorial-Tank</code>。打开创建的 <strong>ModPackageBuildPiplineData</strong>，将这辆车的 <strong>VehicleInfo</strong> 拖入 <strong>Linked Objects</strong>。检查 <strong>Linked Mod Package</strong> 已引用相应的 <strong>ModPackageData</strong>。</li>
-<li>在 <strong>File → Build Settings</strong> 或 <strong>Ctrl+Shift+B</strong> 选定目标平台，并完成平台切换。检查当前活动平台，再在构建管线里构建链接的资源。在 <strong>ModPackageData</strong> 填写名称、简介、作者和版本，执行 <strong>Package Now</strong>。每次更换平台都重新构建资源并打包。</li>
-<li>在工程的 <code>Build/Mod-Package/&lt;平台&gt;/</code> 下找到生成的 <code>.modpack</code>，核对平台后按<a href="../gameplay/install-mods.html">安装模组</a>导入。Windows 产物用于 Windows 试车。以实际输出路径和文件扩展名为准。</li>
-<li>在 SDK 中也可先选 <strong>VehicleData → 试驾（重打包）</strong>，使用<a href="vehicle-playground.html">载具测试场</a>验证当前工程。初次只验证外装甲时选 <strong>Health Based</strong>，确认能选中 <code>Tutorial Tank</code> 并生成在地面。完成内部模块后，再以 <strong>Module Based</strong> 测试。</li>
+<li>在 GM 编辑器打开<strong>04. 模组与打包 → ♥ 创建模组包</strong>，包名用 <code>Vehicle-载具名</code> 的形式（不要直接用载具名，否则加载错误），例如 <code>Vehicle-Tutorial-Tank</code>。打开创建的 <strong>ModPackageBuildPiplineData</strong>，将这辆车的 <strong>VehicleInfo</strong> 拖入<strong>资源数组</strong>（载具只需这一项资产）。检查<strong>链接模组包</strong> 已引用相应的 <strong>ModPackageData</strong>。</li>
+<li>在 <strong>File → Build Settings</strong> 或 <strong>Ctrl+Shift+B</strong> 选定目标平台。两个 Inspector 都会显示当前活动平台；点击<strong>编译相关资源</strong> 构建链接资源。在 <strong>ModPackageData</strong> 填写<strong>模组名称</strong>、<strong>介绍</strong>、<strong>作者</strong> 和<strong>模组版本</strong>，执行<strong>打包模组包 - Package Mod Now</strong>；当前平台还没有资源包时这个按钮会先给出警告。每次更换平台都重新构建资源并打包。</li>
+<li>产物路径是 <code>Build/Mod-Package/&lt;BuildTarget&gt;/&lt;包名&gt;/&lt;BuildTarget&gt;_&lt;包名&gt;.modpack</code>，例如 <code>Build/Mod-Package/StandaloneWindows64/Vehicle-Tutorial-Tank/StandaloneWindows64_Vehicle-Tutorial-Tank.modpack</code>；开启<strong>是否启用模组包加密 - Is Authorize Owner Ship</strong> 时扩展名为 <code>.umodpack</code>。核对平台后按<a href="../gameplay/install-mods.html">安装模组</a>导入。Windows 产物用于 Windows 试车。</li>
+<li>在 SDK 中也可先选 <strong>VehicleData → 试驾（重打包）</strong>，使用<a href="vehicle-playground.html">载具测试场</a>验证当前工程。它会先询问是否保存当前场景，把这辆车构建到 <code>Build/TemporarilyBuild</code>，然后进入 Play。初次只验证外装甲时，在 Play 前把场景中 <code>EditorModeStartup</code> 对象的 <strong>Damage Mode</strong> 设为 <code>HealthBased</code>，确认能选中 <code>Tutorial Tank</code> 并生成在地面。完成内部模块后，再改为 <code>ModuleBased</code>。</li>
 <li>用默认移动键测试前进、倒车和左右转向，松开后车辆应减速。观察负重轮接地、履带节是否反向或离开车轮。瞄准与车头不同方向的目标，检查炮塔回转和炮管俯仰。在靶场用第一个弹种开火，确认弹从炮口出现、弹数减一且约 6 秒后重新装填。最后测试命中反馈。</li>
 <li>若包已成功安装而列表找不到车，先查 <strong>Player Pick</strong>、测试场伤害模式及地图可用的载具类型。若能上车却不动，先查移动扭矩与 <strong>TankWheelCollider</strong>。若转向后炮口错位，回到第 7 节检查 <code>Gun → Dym</code> 层级与开火点，再重打包试驾。</li>
 </ol>
@@ -1282,6 +1288,7 @@
 </tbody>
 </table>
 <p>以上旧图读数用于理解界面，可按你的模组重新调校。新载具的多炮塔优先看 <a href="../component/vehicle-text-data.html">VehicleTextData 的多炮塔配置</a>。需要车体辅助转向、固定炮架或液压悬挂时，参考<a href="spg-td-hydraulic-suspension.html">自行火炮、坦克歼击车与 Strv 悬挂</a>。遇到模型不显示、开火方向错误或打包后找不到载具时，先查看<a href="vehicle-dev-qa.html">载具开发排查</a>。</p>
+<p>下一步：<a href="tank-fire-settings.html">坦克火炮、开火与装填</a>。发布给玩家见<a href="pack-and-install-mod.html">打包、安装与试驾模组</a>。</p>
 
 </article>
           </div>

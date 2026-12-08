@@ -114,9 +114,10 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 的 <strong>VehicleTextData</strong> 与炮塔节点。</p>
 <p>在 <strong>VehicleTextData</strong> 中为主炮塔选择动作资产。下面用独立的教学资产演示 TD、SPG 和 Strv 三种配置，以及 <strong>SharedTurretData</strong> 的优先级。</p>
 <h2 id="1-创建炮塔动作资产">1. 创建炮塔动作资产</h2>
-<p>在 Project 窗口选择 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Turret Action - 炮塔逻辑</code>，分别创建 <code>TD - 反坦</code>、<code>SPG - 火炮</code> 和 <code>Hydraulic - 液压</code> 资产。分别命名为 <code>Tutorial_TD</code>、<code>Tutorial_SPG</code> 和 <code>Tutorial_Hydraulic</code>。每个炮塔参数有一个 <code>actionData</code> 槽位。TD 资产用于启用车体辅助转向，资产本身没有额外参数。</p>
+<p>在 Project 窗口选择 <code>Create &gt; A Panzer War - 装甲纷争 &gt; G Ground Vehicle - 地面载具 &gt; Turret Action - 炮塔逻辑</code>，分别创建 <code>TD - 反坦</code>、<code>SPG - 火炮</code> 和 <code>Hydraulic - 液压</code> 资产。分别命名为 <code>Tutorial_TD</code>、<code>Tutorial_SPG</code> 和 <code>Tutorial_Hydraulic</code>。每个炮塔参数有一个 <code>actionData</code> 槽位。只要该槽非空，运行时就会加装车体辅助转向组件（<code>TurretHullSteerComponent</code>），并把对称射界的炮塔转动上限 <code>maxTurretAngle</code> 抬到至少 <code>2</code>（非对称射界不受影响）；TD 资产本身没有额外参数。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -209,7 +210,7 @@
 </tr>
 </tbody>
 </table>
-<p>Unity 校验资产时会取前三个值的绝对值，并将 <code>wheelElevateClamp</code> 限制在 <code>attackingSuspension</code> 以内。液压动作需要有 <code>TrackController</code> 和有效负重轮的履带底盘。</p>
+<p>Unity 校验资产时会取前三个值的绝对值，并将 <code>wheelElevateClamp</code> 限制在 <code>attackingSuspension</code> 以内。液压动作需要有 <code>TrackController</code> 和有效负重轮的履带底盘；底盘不是 <code>TrackController</code> 时游戏日志报 <code>StrvTurretAction requires a TrackController chassis; hydraulic suspension disabled.</code> 并跳过液压组件。</p>
 <p><img src="imgs/spg-td-hydraulic-suspension-strv.zh-CN.png" alt="Strv 悬挂与自动控制参数，带编号高亮"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -362,7 +363,7 @@
 </code></pre>
 </details>
 <h2 id="5-保存并核对动作引用">5. 保存并核对动作引用</h2>
-<p>保存资产后，确认本地 <code>actionData</code> 仍是 <code>Tutorial_SPG</code>。挂上共享资产后，生效的动作应为 <code>Tutorial_Hydraulic</code>，其 <code>wheelElevateClamp</code> 为 <code>0.45</code>。本例已在编辑器验证引用和值，车体转向、悬挂行程和瞄准手感留待试车确认。</p>
+<p>保存资产后，本地 <code>actionData</code> 应仍是 <code>Tutorial_SPG</code>（挂上共享资产后 Inspector 会隐藏本地 <code>MTParameter</code>，临时清空 <code>sharedTurretData</code> 才能查看，看完赋回）。挂上共享资产后，生效的动作应为 <code>Tutorial_Hydraulic</code>，其 <code>wheelElevateClamp</code> 为 <code>0.45</code>。本例已在编辑器验证引用和值，车体转向、悬挂行程和瞄准手感留待在<a href="vehicle-playground.html">载具测试场</a>试车确认。</p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
 <pre><code class="lang-json">[
@@ -396,6 +397,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="amphibious-vehicles.html">配置水陆两栖载具</a>。</p>
 
 </article>
           </div>

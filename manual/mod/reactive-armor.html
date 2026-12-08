@@ -110,6 +110,7 @@
 }
 </code></pre>
 </details>
+<p>前置：<a href="hitbox-naming-conventions.html">伤害模型命名规则</a> 中配置好的 <strong>HitBox</strong> 装甲部件。</p>
 <p>在载具伤害模型的 <strong>HitBox</strong> 上配置反应装甲。反应装甲会在有效命中点附近记录已消耗区域。</p>
 <h2 id="1-选择-hitbox">1. 选择 HitBox</h2>
 <p>打开载具的伤害模型 prefab，选中作为反应装甲的装甲部件。确认该物体有 <strong>HitBox</strong> 组件。教学配方新建一个独立的装甲样例。</p>
@@ -135,8 +136,8 @@
 </code></pre>
 </details>
 <h2 id="2-设置反应装甲参数">2. 设置反应装甲参数</h2>
-<p>将「装甲类型」设为「反应 - Reactive」。展开「反应装甲」，将「反应装甲区块大小」设为 <code>0.5</code>，「反应装甲最大防御穿深厚度」设为 <code>200</code>。本例使用源码默认值。</p>
-<p>区块大小是从已激活命中点量起的距离。后续命中落在该范围内时，该位置返回的装甲值为 <code>0</code>。未消耗位置使用配置的反应装甲值，是否击穿还取决于游戏的穿深计算。</p>
+<p>将「装甲类型」设为「反应 - Reactive」。展开「反应装甲 - React Armor」，将「反应装甲区块大小」设为 <code>0.5</code>，「反应装甲最大防御穿深厚度」设为 <code>200</code>。本例使用源码默认值。</p>
+<p>反应装甲板的有效装甲值取自 <code>reactiveMaxProtectPenetration</code>，这块板上 <strong>装甲厚度</strong>（<code>Armor</code>）的值不参与计算。区块大小是从已记录命中点量起的半径（米）：后续命中落在该半径内时，该位置返回的装甲值为 <code>0</code>；未消耗位置用 <code>reactiveMaxProtectPenetration</code> 当装甲值，是否击穿仍由游戏的穿深计算决定。只有该位置还留有装甲值时才记录命中点；修复后记录清空。</p>
 <p><img src="imgs/reactive-armor-armor.zh-CN.png" alt="反应装甲类型与参数"></p>
 <details class="tutorial-mcp">
 <summary><span class="tutorial-mcp-closed">点击展开 MCP 操作</span><span class="tutorial-mcp-open">点击收起 MCP 操作</span></summary>
@@ -199,6 +200,7 @@
 ]
 </code></pre>
 </details>
+<p>下一步：<a href="tank-active-protection.html">坦克主动防御系统</a>。</p>
 
 </article>
           </div>

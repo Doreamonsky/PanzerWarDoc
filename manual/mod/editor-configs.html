@@ -85,6 +85,7 @@
 <p>在仓库根目录运行以下命令，用本机 Unity MCP 回放本页示例。</p>
 <pre><code class="lang-sh">python Docs/Manual/manual/tools/tutorials.py run editor-configs
 </code></pre>
+<p>前置：<a href="vehicle-basics.html">从零制作你的第一辆坦克</a> 中创建的 <strong>VehicleHitBox</strong>，部件按<a href="hitbox-naming-conventions.html">伤害模型命名规则</a>命名。</p>
 <p>伤害模型编辑器里的模块预设列表来自两个内置目录和一个本地配置数组。按下面的顺序放好模型并登记根目录，就能在编辑器里直接选到自己的内构模型。</p>
 <h2 id="1-建立模块目录">1. 建立模块目录</h2>
 <p>在 SDK 工程里建立根目录和模块类型子目录，把模型直接放在子目录中：</p>
@@ -95,84 +96,15 @@
     CrewA.fbx
 </code></pre>
 <p>当前扫描逻辑只读取 <code>&lt;根目录&gt;/&lt;类型&gt;</code> 下的直接 <code>*.fbx</code> 和 <code>*.prefab</code> 文件，不递归子目录。类型目录名必须是 <code>EInternalModuleType</code> 的枚举成员名，区分大小写，例如 <code>Engine</code>、<code>Crew</code>、<code>AmmoShell</code>、<code>Breech</code>、<code>Transmission</code>；不是 Inspector 里显示的中文或 <code>E 引擎 (Engine)</code> 这类标题。</p>
-<table>
-<thead>
-<tr>
-<th>目录名</th>
-<th>模块</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Transmission</code></td>
-<td>传动</td>
-</tr>
-<tr>
-<td><code>Engine</code></td>
-<td>引擎</td>
-</tr>
-<tr>
-<td><code>HeatSink</code></td>
-<td>散热器</td>
-</tr>
-<tr>
-<td><code>OilTank</code></td>
-<td>油箱</td>
-</tr>
-<tr>
-<td><code>Traversing</code></td>
-<td>方向机</td>
-</tr>
-<tr>
-<td><code>Breech</code></td>
-<td>炮闩</td>
-</tr>
-<tr>
-<td><code>Elevator</code></td>
-<td>高低机</td>
-</tr>
-<tr>
-<td><code>Sighting</code></td>
-<td>观察镜</td>
-</tr>
-<tr>
-<td><code>AmmoShell</code></td>
-<td>弹药架</td>
-</tr>
-<tr>
-<td><code>Crew</code></td>
-<td>成员</td>
-</tr>
-<tr>
-<td><code>InternalArmor</code></td>
-<td>内部装甲</td>
-</tr>
-<tr>
-<td><code>Radiator</code></td>
-<td>雷达</td>
-</tr>
-<tr>
-<td><code>AutoReloader</code></td>
-<td>自动装弹机</td>
-</tr>
-<tr>
-<td><code>OilPipline</code></td>
-<td>滑油系统</td>
-</tr>
-<tr>
-<td><code>SurfaceControlRope</code></td>
-<td>舵面控制钢索</td>
-</tr>
-</tbody>
-</table>
+<p>模块类型表的完整成员和分类见<a href="hitbox-naming-conventions.html">伤害模型命名规则</a>，目录名照抄其中的代码。</p>
 <h2 id="2-准备模型">2. 准备模型</h2>
 <p>模型根节点需要有可用的 <strong>MeshFilter</strong> 和共享网格。选中预设时，如果模型没有碰撞体，<code>ModulePresetUtil.SetupModule</code> 会在根节点添加 <code>MeshCollider</code> 并引用该共享网格，同时添加运动学刚体。网格为空时碰撞体也无法生成。</p>
 <p>也可以把模块做成预制体，以 <code>.prefab</code> 放在同一类型目录下。文件名只用于显示，不影响分类。</p>
 <h2 id="3-把根目录写进本地配置">3. 把根目录写进本地配置</h2>
 <ol>
-<li>打开 <strong>Framework → 1. Editor Tools</strong>，在 <strong>01. ♥ Core Tools</strong> 中打开 <strong>Editor Config</strong>。</li>
+<li>打开 <strong>Framework → 1. Editor Tools</strong>，在 <strong>01. ♥ 核心工具</strong> 中打开 <strong>编辑器配置</strong>。</li>
 <li>在 <strong>模块预设文件夹</strong> 添加 <code>Assets/MyModulePresets</code>，只填写根目录。</li>
-<li>点击 <strong>Save</strong>，保存到当前 Unity 工程的 <code>Assets/EditorStorage.json</code>。</li>
+<li>点击 <strong>保存</strong>，保存到当前 Unity 工程的 <code>Assets/EditorStorage.json</code>。</li>
 </ol>
 <p>需要离线配置时，先退出 Unity，再备份并编辑这个文件。公开 SDK 中的路径是 <code>UnityProject/Assets/EditorStorage.json</code>。保留其他键，把根目录加到现有的 <code>modulePresetFolders</code> 数组：</p>
 <pre><code class="lang-json">{
@@ -189,7 +121,7 @@
 </ul>
 <h2 id="4-在伤害模型编辑器中使用">4. 在伤害模型编辑器中使用</h2>
 <ol>
-<li>用 <strong>伤害模型编辑器 - HitBox Editor</strong>（<code>VehicleHitBoxEditorWindow</code>）打开目标载具，并进入该伤害模型预制体的预制体编辑模式；窗口不在预制体模式时只显示提示。</li>
+<li>选中目标载具的 <strong>VehicleHitBox</strong>，在 Inspector 点 <strong>编辑模式 - Open Edit Mode</strong>：它会打开伤害模型预制体和 <strong>伤害模型编辑器 - HitBox Editor</strong>（<code>VehicleHitBoxEditorWindow</code>）；窗口不在预制体模式时只显示提示。</li>
 <li>点 <strong>刷新预设 - Refresh</strong>，让扫描重新读取目录。</li>
 <li>在 <strong>选择的模块类型 - Pick Module Type</strong> 里选目标类型。</li>
 <li>找到对应缩略图。点缩略图只会定位资源；点缩略图下方的 <strong>选择 - Pick</strong> 才会实例化到当前预制体。</li>
@@ -244,8 +176,9 @@
 </tbody>
 </table>
 <h2 id="现成的示例目录">现成的示例目录</h2>
-<p>当前代码还会扫描两个内置位置：<code>Assets/Res/InternalDamage/Preset/&lt;类型&gt;</code> 和 <code>Packages/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;类型&gt;</code>（包名常量 <code>PackageConst.MIDDLE_SHARED_RESOURCES</code>）。可以按其中的文件了解命名和结构；中间共享资源包是依赖包，本地 <code>Packages</code> 目录里不一定有它的源码。</p>
+<p>当前代码还会扫描两个内置位置：<code>Assets/Res/InternalDamage/Preset/&lt;类型&gt;</code> 和 <code>Packages/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;类型&gt;</code>（包名常量 <code>PackageConst.MIDDLE_SHARED_RESOURCES</code>）。可以按其中的文件了解命名和结构；公开 SDK 里这些文件在 <code>Packages/Sdk/com.shanghaiwindy.middlesharedresources/SharedInternalDamage/Preset/&lt;类型&gt;</code>。</p>
 <p>相关源码：<code>ModulePresetUtil.RefreshModuleMapping</code>、<code>ModulePresetUtil.AddModule</code>、<code>ModulePresetUtil.SetupModule</code>、<code>ModulePresetUtil.DrawModulePreset</code>、<code>EditorStorageInfo.modulePresetFolders</code>、<code>VehicleHitBoxEditorWindow.RefreshPresets</code>、<code>EInternalModuleType</code>。</p>
+<p>下一步：<a href="reactive-armor.html">配置反应装甲</a>。</p>
 
 </article>
           </div>
